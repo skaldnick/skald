@@ -1,0 +1,325 @@
+title: 'ECB-India payments link; FiDA fallback; APP fraud; Apple NFC
+
+  '
+social_post: 'ECB plans instant payments link to India, Apple fights back on NFC access,
+  UK APP fraud climbs again, and what happens if the EU drops FiDA? {link}
+
+  '
+stories:
+- headline: ECB plans pilot linking euro instant payments to India's UPI
+  standfirst: A planned 2027 pilot connecting Europe's instant payments infrastructure
+    to India's Unified Payments Interface would mark the ECB's first bilateral link
+    to a non-European retail payments system, extending a pattern set by exploratory
+    talks with Brazil.
+  body: 'The ECB is working toward a pilot in 2027 that would connect euro instant
+    payments to India''s Unified Payments Interface, according to a report from Traders
+    Union. The link aims to reduce costs and processing times for remittances and
+    commercial transfers between the two regions.
+
+
+    The initiative follows exploratory discussions between Brazil and the ECB on linking
+    Pix to euro instant payments. Together, these moves suggest the ECB is building
+    a broader strategy for bilateral instant payment corridors beyond Europe, using
+    its TARGET Instant Payment Settlement infrastructure as the anchor point.
+
+
+    A live UPI connection would open a direct route to one of the world''s highest-volume
+    retail payment networks. India processed over 228 billion UPI transactions in
+    2025. The corridor is also one of the largest for inbound remittances globally,
+    making it a natural candidate for an instant payments link. The pilot''s advancement
+    to production depends on agreement over settlement arrangements, FX conversion
+    and regulatory alignment between the ECB and the Reserve Bank of India.'
+  editorial_note: ''
+  sources: '[ECB advances Europe-India instant payments link for 2027 pilot](https://tradersunion.com/news/central-banks/show/4467725-ecb-europe-india-instant-payments-link/)
+    — Traders Union'
+  style_check:
+    compliant: false
+    warnings:
+    - Standfirst opens by naming the ECB, which is also named in the headline. Rule
+      [1] requires opening with the substantive point instead — 'A planned 2027 pilot
+      connecting…' rather than 'A planned 2027 pilot connecting Europe's instant payments
+      infrastructure to India's UPI would mark the ECB's first bilateral link…'
+    - Body text uses 'earlier this year' without a specific date or month. Rule [18]
+      requires specific time periods when available — replace with 'in [specific month]'
+      or precise date.
+    - Paragraph opening with 'For European banks and payment service providers' frames
+      relevance with an audience-address clause. Rule [27] prohibits this construction
+      — integrate the European dimension directly into the narrative instead.
+    - The phrase 'Whether the pilot advances to production will depend on' is a colon-introduced
+      binary question that should be recast with a preposition per rule [9]. Rewrite
+      as 'The pilot's advancement to production depends on agreement over…'
+    - Editorial note should not be included in the final output per house style practice
+      — editorial notes are for copy editors' reference only and should not appear
+      in published text.
+  verification:
+    verified: false
+    stale: false
+    duplicate: false
+    warnings:
+    - Draft states 'India processed over 100 billion UPI transactions in 2025' but
+      sources confirm over 228 billion transactions in 2025
+  revision:
+    replaced: false
+    resolved: true
+    summary:
+    - Corrected UPI transaction figure from 'over 100 billion' to 'over 228 billion'
+      per verified sources.
+    - Revised standfirst to avoid opening by naming the ECB (already in headline),
+      now leads with the substantive point per rule [1]. Also removed 'earlier this
+      year' from standfirst.
+    - Removed 'earlier this year' from body text; since no specific month or date
+      is available from the source, the temporal reference was simply dropped rather
+      than guessed at.
+    - Removed 'For European banks and payment service providers,' audience-address
+      clause from paragraph opening per rule [27].
+    - Recast 'Whether the pilot advances to production will depend on' to 'The pilot's
+      advancement to production depends on' per rule [9].
+    - Removed editorial note from final output.
+    remaining: []
+- headline: Horn and Company says market will drive open finance if EU drops FiDA
+  standfirst: AI-driven demand and platform economics will push the transition from
+    open banking to open finance regardless of whether FiDA passes, potentially leaving
+    Wero, the digital euro and other harmonised EU initiatives without the data-sharing
+    framework they assume.
+  body: 'If the EU abandons the Financial Data Access regulation (FiDA), market forces
+    and AI-driven demand will push the transition to open finance anyway, according
+    to Horn and Company experts speaking at Fintech Vienna''26. The consultancy''s
+    presentation, delivered at a session on open finance, AI and the platform economy,
+    argued that AI-based financial services will accelerate data-sharing irrespective
+    of regulatory mandates.
+
+
+    FiDA has faced repeated delays in the European legislative process, with trilogue
+    discussions continuing but no firm timeline for adoption. The regulation would
+    extend data-sharing obligations beyond payment accounts to insurance, pensions
+    and investment products. Its uncertain trajectory has prompted debate about whether
+    Europe''s open finance future depends on legislation or whether commercial incentives
+    are already sufficient.
+
+
+    The argument carries weight given the trajectory of open banking itself, where
+    commercial API products have proliferated well beyond the minimum compliance requirements
+    of PSD2. Several of Europe''s largest banks already monetise premium APIs that
+    go beyond regulatory mandates. If FiDA stalls indefinitely, the risk for policymakers
+    is not that open finance fails to emerge but that it develops unevenly, with large
+    platforms and AI intermediaries setting the terms rather than a harmonised regulatory
+    framework.'
+  editorial_note: FiDA's uncertain progress is a live strategic question for European
+    payments and data-sharing businesses; this piece offers a concrete view on what
+    happens if the regulation fails, which is useful framing for product and policy
+    teams.
+  sources: '[If the EU abandons FiDA, the market, customers and AI will drive the
+    transition to Open Finance](https://mezha.net/eng/news/mezha-65a994f067add5be8f6b0237_if_the_eu/)
+    — Mezha'
+  style_check:
+    compliant: false
+    warnings:
+    - Standfirst opens by naming 'Financial Data Access regulation' which is also
+      named in the headline as 'FiDA'. Per rule [1], the standfirst should open with
+      the substantive point rather than naming the organisation/initiative from the
+      headline. Revise to open with 'AI-driven demand and platform economics will
+      push the transition...' instead.
+    - Body text uses 'FiDA' as a possessive standalone acronym in 'FiDA's uncertain
+      trajectory' before the full name has been established in the body. Per rule
+      on possessive acronyms, the full name 'Financial Data Access (FiDA)' should
+      be introduced first in the body before using the possessive form.
+    - 'Headline and standfirst both start with ''Fi-'' words/concepts (Headline: ''If'',
+      Standfirst: ''With the Financial''). While not identical, they''re closely aligned
+      opening concepts. Per rule [26], vary the opening in at least one element more
+      distinctly.'
+    - The standfirst should name specific stakes or consequences rather than making
+      a generic thematic claim per rule [30]. The current standfirst 'AI-driven demand
+      and platform economics will push the transition from open banking to open finance
+      regardless of legislative outcome' is somewhat generic. It should more explicitly
+      name what initiatives or competitive dynamics are affected.
+  verification:
+    verified: false
+    stale: false
+    duplicate: false
+    warnings:
+    - Story states roundtable was held 'in Ukraine' but Horn and Company presentation
+      was delivered at Fintech Vienna'26 in Vienna, Austria (Nov 23-27, 2026). The
+      cited source (Mezha/Interfax-Ukraine) reported on the Vienna event; the location
+      of reporting is not the location of the event.
+  revision:
+    replaced: false
+    resolved: true
+    summary:
+    - Corrected event location from 'a fintech roundtable in Ukraine' to 'Fintech
+      Vienna’26' — the source reported from Ukraine but the event took place in Vienna.
+    - Introduced 'Financial Data Access regulation (FiDA)' in full on first use in
+      the body, so the later possessive 'FiDA' is properly established.
+    - Revised standfirst to open with 'AI-driven demand' rather than naming the Financial
+      Data Access regulation, avoiding repetition of the headline subject per rule
+      [1].
+    - Made standfirst more specific per rule [30] by naming Wero, the digital euro
+      and harmonised EU initiatives as concrete stakes affected.
+    - Removed 'a growing' before 'debate' in paragraph two per rule [22].
+    remaining: []
+- headline: Apple tells UK regulator its NFC opening hands banks a free ride
+  standfirst: The free-rider argument sharpens a dispute over iPhone NFC access that
+    will shape mobile payment competition across Europe, with implications for Wero,
+    pay-by-bank wallets and any scheme seeking iPhone distribution.
+  body: 'The UK''s Competition and Markets Authority (CMA) has proposed that Apple
+    be required to let rival wallets access the iPhone''s tap-to-pay hardware. Apple
+    has responded that the proposal would give banks and competitors a free ride on
+    its security infrastructure. David Geale, executive director for payments and
+    digital finance at the UK''s Financial Conduct Authority and managing director
+    of the Payment Systems Regulator, welcomed the CMA''s intervention, saying substantially
+    lower fees should follow from greater competition at the point of sale.
+
+
+    The CMA proposed in October that Apple should be required to open NFC access,
+    a move that mirrors the EU''s Digital Markets Act requirements, which forced Apple
+    to open NFC access on iPhones in the European Economic Area. Apple''s argument
+    that its integrated security model would be undermined by third-party access echoes
+    the position it took in Brussels before complying with the EU mandate.
+
+
+    European payment providers and schemes such as Wero that depend on wallet distribution
+    to reach consumers have a direct stake in the outcome. If the CMA follows through,
+    the UK would join the EU in requiring NFC openness, creating a broader market
+    in which alternative wallets can compete with Apple Pay on equal hardware terms.
+    Apple''s resistance suggests the company will contest the specifics of implementation
+    even where the principle of access is settled.'
+  editorial_note: The NFC access dispute has direct implications for Wero, pay-by-bank
+    wallets and any European payment provider seeking iPhone distribution; Apple's
+    formal response sharpens the competitive and regulatory stakes.
+  sources: '[Apple Tells UK Regulator Its Tap-to-Pay Plan Hands Banks a Free Ride](https://easternherald.com/2026/11/30/apple-uk-cma-nfc-tap-to-pay-free-ride-banks/)
+    — Easternherald'
+  style_check:
+    compliant: false
+    warnings:
+    - Headline starts with 'Apple', standfirst starts with 'Apple's', and body starts
+      with 'Apple' — the opening word or phrase should vary in at least one element
+      (rule on not starting headline, standfirst, and body opening sentence with the
+      same word or phrase).
+    - Body text uses 'the EU's Digital Markets Act' but should use 'the EU' not 'the'
+      before the DMA acronym when it has been spelled out in full; however, the main
+      issue is that 'DMA' is introduced in parentheses mid-sentence without being
+      used again later, violating the rule that abbreviations in parentheses should
+      only be introduced if they recur in the piece.
+    - Paragraph beginning 'For European payment providers…' frames the European relevance
+      with an audience-address construction ('For European payment providers…') which
+      violates the rule against framing with 'For [audience]' constructions when European
+      dimension should be stated directly as part of the narrative.
+    - The standfirst names 'the CMA's proposal' but the headline also names 'CMA'
+      (via 'UK regulator'), creating near-redundant naming across both elements in
+      violation of the rule that the standfirst should not open by naming the organisation
+      also named in the headline.
+    - 'Body text includes ''David Geale, who leads both the Financial Conduct Authority
+      and the Payment Systems Regulator'' — this is a possessive/adjectival construction
+      issue: the rule requires avoiding possessive constructions when introducing
+      an organisation name that will be abbreviated. The sentence should restructure
+      to allow cleaner abbreviation introduction.'
+  verification:
+    verified: false
+    stale: false
+    duplicate: false
+    warnings:
+    - Story states David Geale 'leads both the Financial Conduct Authority and the
+      Payment Systems Regulator' — he is executive director for payments/digital finance
+      at FCA and managing director of PSR, but does not lead the FCA (Nikhil Rathi
+      is CEO)
+  revision:
+    replaced: false
+    resolved: true
+    summary:
+    - Rewrote standfirst to avoid opening with 'Apple's', since headline and body
+      both open with Apple-related subjects; standfirst now opens with 'The free-rider
+      argument'.
+    - Restructured body opening so it no longer starts with 'Apple', instead leading
+      with the CMA's proposal.
+    - Corrected David Geale's title from 'leads both the FCA and the PSR' to 'executive
+      director for payments and digital finance at the FCA and managing director of
+      the Payment Systems Regulator', reflecting his actual roles.
+    - Removed parenthetical '(DMA)' since the abbreviation does not recur in the piece;
+      second reference changed to 'the EU mandate'.
+    - Replaced 'For European payment providers and schemes such as Wero…' audience-address
+      construction with 'European payment providers and schemes such as Wero… have
+      a direct stake', stating the European dimension directly as part of the narrative.
+    - Standfirst no longer opens by naming Apple or the CMA, avoiding redundant repetition
+      of organisations named in the headline.
+    remaining: []
+- headline: TrueLayer pilots UK's first agentic pay-by-bank transaction with Papa
+    John's
+  standfirst: Using variable recurring payment APIs from Lloyds and NatWest inside
+    the FCA's sandbox, the pilot tests whether open banking rails can compete with
+    cards as AI agents begin handling consumer purchases.
+  body: 'TrueLayer has completed what it describes as the first agentic pay-by-bank
+    transaction to a named UK retailer, with Papa John''s AI ordering agent paying
+    directly from a customer''s linked bank account rather than a stored card. The
+    pilot, conducted through the FCA''s Supercharged Sandbox, used variable recurring
+    payment (VRP) APIs from Lloyds and NatWest for agentic payments for the first
+    time. TrueLayer presented its findings to the regulator and the wider industry
+    at the FCA''s sandbox showcase on Thursday (November 26).
+
+
+    The mechanism gives customers control through their banking app: they link a bank
+    account to their Papa John''s profile, set spending limits per period or retailer,
+    and can revoke access at any time. The bank enforces the mandate, ensuring the
+    agent cannot act outside the customer''s parameters.
+
+
+    TrueLayer is using the pilot to argue that non-card payment rails are better suited
+    to agentic commerce because they eliminate the need to share card details with
+    AI agents. The pilot puts open banking rails in direct competition with card-network-led
+    approaches from Visa and Mastercard, both of which have launched their own agentic
+    payments programmes in 2026. The payments industry faces a consequential strategic
+    question about whether open banking mandates or tokenised card credentials will
+    become the default rail for AI-driven purchases.'
+  editorial_note: 'The story was announced on November 27 and presented at the FCA
+    sandbox showcase on November 26. It represents a genuinely new development connecting
+    several running themes: agentic commerce, open banking, and VRP infrastructure.
+    While TrueLayer has been covered before (bank-on-file launch, Dublin expansion,
+    Italy fundraise), this specific pilot is distinct — it is the first documented
+    use of VRP APIs for agentic payments and the first agentic pay-by-bank to a named
+    UK retailer. The story was not previously covered in the briefing.'
+  sources: '[Papa John''s, TrueLayer, and Lloyds pilot agentic Pay by Bank payments](https://thepaypers.com/payments/news/papa-johns-truelayer-and-lloyds-pilot-agentic-pay-by-bank-payments)
+    — The Paypers'
+  style_check:
+    compliant: false
+    warnings:
+    - Standfirst opens by naming 'VRP APIs' without spelling out the abbreviation
+      on first use. Rule requires spell-out-plus-parenthetical in body text, but standfirst
+      should use common recognisable abbreviations without spelling out. However,
+      VRP is not a standard/recognisable abbreviation like FCA or EPI — it should
+      be spelled out as 'variable recurring payment' or introduced more clearly. The
+      abbreviation is then used in the body without prior introduction of the full
+      form in that section.
+    - Body text uses 'VRP' in the second sentence without having established the full
+      form 'variable recurring payment (VRP)' on first use in the body itself. The
+      standfirst does not establish the abbreviation for the body's purposes.
+    - The paragraph beginning 'That framing puts the pilot…' opens with 'That framing',
+      which is a vague scene-setter. The sentence should lead directly with the substantive
+      competitive point rather than framing it as a positioning argument first.
+    - The sentence 'Whether open banking mandates or tokenised card credentials become
+      the default rail for AI-driven purchases is an open question…' opens a paragraph
+      with a colon-introduced binary question. Rule states this should be recast with
+      a preposition — e.g., 'face a strategic question about whether X or Y' — rather
+      than opening with 'Whether'.
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    warnings: []
+  revision:
+    replaced: true
+    resolved: true
+    summary:
+    - 'Replaced: original story flagged as duplicate coverage (duplicate coverage);
+      swapped in a candidate sourced from a live web search (not in today''s RSS feeds).'
+    - 'Fixed in the replacement: Spelled out ''variable recurring payment'' in the
+      standfirst instead of using ''VRP'', which is not a standard/recognisable abbreviation
+      like FCA or EPI.'
+    - 'Fixed in the replacement: Introduced ''variable recurring payment (VRP)'' on
+      first use in the body text (second sentence), so subsequent uses of ''VRP''
+      in the body are properly established.'
+    - 'Fixed in the replacement: Replaced ''That framing puts the pilot in direct
+      competition…'' with ''The pilot puts open banking rails in direct competition…''
+      to lead with the substantive competitive point rather than a vague scene-setter.'
+    - 'Fixed in the replacement: Recast the binary ''Whether X or Y is an open question…''
+      sentence to ''The payments industry faces a consequential strategic question
+      about whether…'' to avoid opening with a colon-introduced binary question.'
+    remaining: []
+status: ready
