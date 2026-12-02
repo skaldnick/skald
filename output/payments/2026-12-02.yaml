@@ -1,116 +1,58 @@
-title: 'PSR tightens Visa and Mastercard scrutiny; Fed opens FedNow to cross-border;
-  TrueLayer pilots agentic pay-by-bank
+title: 'PSD3 nears final vote; PSR issues Visa and Mastercard reporting direction;
+  Fed opens FedNow to cross-border flows
 
   '
-social_post: 'PSR finds Visa and Mastercard UK margins "higher than expected" and
-  demands detailed financial reports. Plus: the Fed opens FedNow to cross-border payments,
-  and TrueLayer runs the UK''s first agentic pay-by-bank transaction. {link}
+social_post: 'PSD3 is one parliamentary vote away — but its fraud rules won''t bite
+  until 2029 at the earliest. Plus: PSR tightens the screws on Visa and Mastercard,
+  and the Fed opens FedNow to cross-border payments. {link}
 
   '
 stories:
-- headline: 'PSR orders Visa and Mastercard to disclose UK card profitability data
-
-    '
-  standfirst: 'Binding reporting requirements follow evidence that scheme margins
-    in the UK may be higher than a competitive market would sustain, escalating the
-    regulator''s long-running scrutiny of card fees.
-
-    '
-  body: 'The Payment Systems Regulator (PSR) announced on Tuesday (December 1) that
-    Visa and Mastercard must compile and submit detailed financial information on
-    their UK card operations. The regulator said it had found evidence that the two
-    schemes'' UK margins may be higher than expected in a competitive market, and
-    that the new reporting requirements would enable it to reach firm conclusions
-    on profitability.
+- headline: PSD3 clears committee with fraud liability rules delayed until 2029
+  standfirst: Fraud refund rules and the revised open banking framework will not apply
+    before November 2028 at the earliest, with the plenary vote on December 14 the
+    last legislative hurdle before transposition begins.
+  body: 'The European Parliament''s economic affairs committee (ECON) backed PSD3
+    and the accompanying payment services regulation on Monday (December 1), sending
+    the package to a full plenary vote scheduled for December 14. If approved, the
+    legislation enters the Official Journal and member states begin transposition,
+    but the timeline for key provisions stretches well beyond enactment.
 
 
-    The direction moves the PSR''s intervention from proposal to enforcement. In May,
-    the regulator proposed mandatory UK profit reporting for the two schemes; Tuesday''s
-    announcement confirms that requirement and sets the terms. The data will cover
-    processing fees, scheme fees and related revenue streams, giving the PSR a granular
-    view of how card economics work in practice rather than relying on global disclosures
-    that obscure UK-specific margins.
+    The fraud refund rules under Articles 57 and 60 of the new regulation, together
+    with the revised open banking framework, carry a 21-month implementation period
+    after entry into force. That places the earliest realistic application date between
+    November 2028 and January 2029, depending on the speed of publication. The verification
+    of payee requirement for non-euro Single Euro Payments Area transactions arrives
+    on a separate clock, adding a further layer of complexity for cross-border providers
+    already grappling with divergent national rollouts.
 
 
-    For banks, merchants and alternative payment providers, the implications are direct.
-    If the PSR concludes that margins are indeed excessive, it has the power to impose
-    fee caps or structural remedies. The reporting obligation also strengthens the
-    hand of those arguing for account-to-account alternatives to card rails, by making
-    the cost comparison more transparent.
-
-    '
-  editorial_note: 'This is the next concrete step in the PSR''s card fee investigation,
-    moving from proposal (covered May 22) to binding direction. The confirmation of
-    "higher than expected" margins is new and materially advances the story.
-
-    '
-  sources: '[UK regulator to require Mastercard and Visa to provide detailed financial
-    reports](https://www.reuters.com/business/uk-regulator-require-mastercard-visa-provide-detailed-financial-reports-2026-12-01/)
-    — Reuters | [UK Regulator Orders Visa, Mastercard to Disclose Detailed Financial
-    Data](https://www.pymnts.com/cpi-posts/uk-regulator-orders-visa-mastercard-to-disclose-detailed-financial-data/)
-    — PYMNTS.com | [UK regulator tells Visa and Mastercard to provide detailed financial
-    reports](https://www.finextra.com/newsarticle/48840/uk-regulator-tells-visa-and-mastercard-to-provide-detailed-financial-reports)
-    — Finextra'
+    For payment firms planning compliance programmes, the gap between political agreement
+    and operational reality is now clear. The legislative text is effectively locked;
+    the implementation challenge shifts to national transposition and to the European
+    Banking Authority, which must produce the technical standards that will determine
+    how the rules work in practice.'
+  editorial_note: ''
+  sources: '[Europe''s New Payment Rulebook Is One Vote Away. Its Fraud Rules Will
+    Not Apply Before ...](https://www.fintechweekly.com/magazine/articles/psd3-psr-final-vote-fraud-liability-timeline-2026)
+    — Fintechweekly'
   style_check:
     compliant: false
     warnings:
-    - 'style check response could not be parsed: ''```json {   "compliant": false,   "warnings":
-      [     "Standfirst opens with \''Binding reporting requirements follow evidence...\''
-      but the headline names '''
-  verification:
-    verified: true
-    stale: false
-    duplicate: false
-    warnings: []
-- headline: Federal Reserve finalises rule opening FedNow to cross-border payments
-  standfirst: US banks can now use intermediaries to route international transfers
-    through FedNow, a move that could reshape how European institutions settle dollar-denominated
-    instant payments.
-  body: 'The Federal Reserve Board unanimously finalised a rule that allows US banks
-    and credit unions to use intermediaries to transfer funds through FedNow for cross-border
-    payments.
-
-
-    Until now, FedNow has been a purely domestic instant payments rail. Opening it
-    to cross-border flows via intermediaries creates a new pathway for real-time dollar
-    settlement that bypasses the correspondent banking model''s traditional delays.
-    For European banks and payment firms with US-facing flows, this could materially
-    reduce the cost and latency of dollar payments, particularly for trade finance
-    and corporate treasury operations.
-
-
-    The ECB launched cross-currency instant payments on TIPS in June, and Swift''s
-    instant payments scheme is gaining traction among European banks. A FedNow cross-border
-    capability adds a competing or complementary rail on the dollar side, depending
-    on how intermediary access is structured. The details of which intermediaries
-    qualify and under what supervisory terms will determine whether this becomes a
-    high-volume corridor or a niche facility.'
-  editorial_note: Opening FedNow to cross-border payments is a significant infrastructure
-    development that directly affects European institutions handling dollar flows.
-  sources: '[Federal Reserve Unlocks FedNow for Instant Cross-Border Payments](https://www.pymnts.com/news/cross-border-payments/2026/federal-reserve-unlocks-fednow-for-instant-cross-border-payments/)
-    — PYMNTS'
-  style_check:
-    compliant: false
-    warnings:
-    - 'Body text contains contradictory dates: ''finalised a rule on Monday (November
-      30)'' followed by ''The rule was announced on Tuesday (December 1)''. A rule
-      cannot be announced after it is finalised. Verify the correct sequence and dates
-      against the primary source.'
-    - 'Body opening sentence ''The Federal Reserve Board finalised a rule on Monday
-      (November 30), approved unanimously, that allows US banks and credit unions...''
-      uses an em-dash equivalent structure (''approved unanimously'') that interrupts
-      the main clause. This breaches the rule against using em-dashes or en-dashes
-      to introduce a trailing participial or resultative clause. Restructure as: ''The
-      Federal Reserve Board unanimously finalised a rule on Monday (November 30) that
-      allows...'''
-    - Paragraph opens with 'The timing coincides with broader infrastructure convergence',
-      which is a significance-announcement construction that tells the reader something
-      matters before explaining why. This breaches the rule against flagging significance
-      explicitly. Lead directly with the substantive point about ECB and Swift developments.
-    - Editorial note states 'It represents a new competitive dynamic alongside Swift
-      and correspondent banking' — this is an editorial assertion that should not
-      appear in the editorial note. Editorial notes should flag only missing information
-      or factual issues, not add interpretive commentary or significance claims.
+    - Headline starts with 'PSD3' (acronym); standfirst opens with 'The European Parliament's
+      plenary vote'. Standfirst should not name the organisation from headline per
+      rule 1, but standfirst opens with 'The European Parliament's plenary vote' which
+      repeats the subject. Reframe standfirst to open with the substantive point (the
+      delayed fraud liability rules) rather than the Parliament's upcoming vote.
+    - Standfirst uses vague temporal reference 'at the earliest' without a specific
+      date. Rule requires specific time periods. The body provides 'between November
+      2028 and January 2029' — use this in the standfirst for precision, or use 'late
+      2028' as already stated but pair it with the specific month range from the body.
+    - 'Editorial note should not be included in the copy submission. Rule states:
+      ''Do not include editorial notes about missing information.'' While this note
+      explains the story''s value, it should not appear in the final published piece
+      — remove it or clarify whether it is for internal use only.'
   verification:
     verified: true
     stale: false
@@ -120,179 +62,203 @@ stories:
     replaced: false
     resolved: true
     summary:
-    - Removed contradictory date references ('on Monday (November 30)' and 'The rule
-      was announced on Tuesday (December 1)') because the correct dates could not
-      be verified against a primary source. The second sentence was deleted and the
-      first sentence's specific date was removed to avoid publishing unverified information.
-    - Restructured opening sentence to place 'unanimously' before the verb rather
-      than as a parenthetical interruption, per house style on trailing participial
-      clauses.
-    - Removed 'The timing coincides with broader infrastructure convergence' scene-setter
-      from the third paragraph opening, leading directly with the substantive points
-      about ECB and Swift developments.
-    - Removed interpretive editorial assertion ('It represents a new competitive dynamic
-      alongside Swift and correspondent banking') from the editorial note, retaining
-      only the factual justification for coverage.
+    - Rewrote standfirst to open with the substantive point (delayed fraud refund
+      rules and open banking framework) rather than naming the European Parliament,
+      which is already identified in the headline.
+    - Added specific month range 'November 2028' to the standfirst for precision,
+      replacing the vaguer 'late 2028 at the earliest' formulation.
+    - Removed editorial note entirely as it should not appear in the published piece.
     remaining: []
-- headline: Visa closes $2.4bn BioCatch deal, deepening its fraud intelligence stack
-  standfirst: The completion gives Visa a layered behavioural and transactional fraud
-    detection capability spanning hundreds of bank clients, reinforcing its push to
-    make value-added services a revenue engine alongside network fees now under increased
-    regulatory scrutiny.
-  body: 'Visa completed its acquisition of BioCatch on Monday (December 1), paying
-    $2.4 billion in cash for the behavioural fraud intelligence firm. BioCatch''s
-    technology analyses thousands of signals including keystrokes, touch gestures
-    and device handling to detect account takeovers, scams, money mules and application
-    fraud during digital banking sessions. The firm''s products are used by more than
-    400 financial institutions and protect roughly 760 million users.
+- headline: 'PSR directs Visa and Mastercard to disclose UK card operations financials
+
+    '
+  standfirst: 'The binding reporting direction follows a regulatory finding that card
+    scheme margins in the UK may be higher than expected in a competitive market,
+    escalating a scrutiny process that began with the PSR''s proposal in May.
+
+    '
+  body: 'The Payment Systems Regulator (PSR) has issued a formal direction requiring
+    Visa and Mastercard to compile and submit detailed financial information on their
+    UK card operations. The regulator said on Tuesday (December 1) that the new requirements
+    will enable it to reach firm conclusions on the profitability of the two schemes''
+    UK businesses, after its earlier assessment found evidence that margins may be
+    higher than a competitive market would sustain.
 
 
-    BioCatch will sit within Visa''s value-added services portfolio, alongside Featurespace,
-    which Visa acquired in early 2025 for $946 million. Where Featurespace applies
-    AI models to transaction data, BioCatch works at the session level, scoring user
-    intent in real time before a payment is initiated. Andrew Torre, president of
-    value-added services at Visa, said the acquisition would help "identify bad actors
-    earlier and stop fraud before it causes harm".
+    The direction converts a proposal first floated in May into a binding obligation.
+    Rather than relying on group-level disclosures — which bundle UK operations into
+    global figures — the PSR will now receive country-specific data that isolates
+    revenues, costs and profits attributable to British card processing. The move
+    gives the regulator a factual basis for deciding whether to intervene on scheme
+    fees, an area where it has faced criticism from merchants and parliamentarians
+    for acting too slowly.
 
 
-    The deal lands as Visa faces increased pressure on its core network economics.
-    The UK''s Payment Systems Regulator has ordered Visa to disclose detailed financial
-    data, and the European sovereignty debate continues to sharpen around card scheme
-    dependency. Visa says it has invested more than $13 billion in fraud technology,
-    and its value-added services division is increasingly central to justifying fee
-    levels to regulators and clients alike.'
-  editorial_note: This story was not in today's RSS feeds but was found via web search.
-    It is new — announced December 1 — and has clear European relevance given BioCatch's
-    large European bank client base and the concurrent regulatory scrutiny of Visa's
-    pricing. The previously covered list includes Visa items but none covering the
-    BioCatch deal completion.
-  sources: '[Visa Completes Acquisition of BioCatch](https://investor.visa.com/news/news-details/2026/Visa-Completes-Acquisition-of-BioCatch/default.aspx)
-    — Visa Investor Relations'
+    Visa and Mastercard have previously argued that their fee structures reflect the
+    value and security they provide. The reporting obligation does not itself cap
+    fees, but it removes the informational asymmetry that has shielded the schemes
+    from more detailed regulatory challenge. Combined with the £700 million interchange
+    litigation already under way, the direction marks a sustained tightening of oversight
+    on card economics in the UK.
+
+    '
+  editorial_note: 'This moves the PSR''s card scheme profitability investigation from
+    proposal to binding direction — a genuinely new stage since the May coverage —
+    and has direct implications for scheme fee negotiations and merchant costs.
+
+    '
+  sources: '[UK regulator to require Mastercard and Visa to provide detailed financial
+    reports](https://www.reuters.com/business/uk-regulator-require-mastercard-visa-provide-detailed-financial-reports-2026-12-01/)
+    — Reuters | [UK Regulator Orders Visa, Mastercard to Disclose Detailed Financial
+    Data](https://www.pymnts.com/cpi-posts/uk-regulator-orders-visa-mastercard-to-disclose-detailed-financial-data/)
+    — PYMNTS.com | [UK regulator tells Visa and Mastercard to provide detailed financial
+    reports](https://www.finextra.com/newsarticle/48840/uk-regulator-tells-visa-and-mastercard-to-provide-detailed-financial-reports)
+    — Finextra | [UK regulator tells Visa and Mastercard to provide detailed financial
+    reports](https://www.finextra.com/newsarticle/48840/uk-regulator-tells-visa-and-mastercard-to-provide-detailed-financial-reports?utm_medium=rssfinextra&utm_source=finextrafeed)
+    — Finextra'
+  style_check:
+    compliant: true
+    warnings: []
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    warnings: []
+- headline: Federal Reserve finalises rule opening FedNow to cross-border payments
+  standfirst: Allowing intermediaries to route international transfers through US
+    instant payments infrastructure creates a pathway for real-time cross-border settlement
+    that could reshape how US-Europe payment corridors operate.
+  body: 'The Federal Reserve Board has finalised a rule permitting US banks and credit
+    unions to use intermediaries to transfer funds through FedNow, the Fed''s instant
+    payments service, for cross-border transactions. The rule was approved on Monday
+    (November 30) by unanimous board vote and announced on Tuesday (December 1).
+
+
+    Until now, FedNow has been a domestic-only system. The new rule allows correspondent
+    banks and other intermediaries to act as conduits, connecting international payment
+    flows to the US real-time rails. A European bank sending a dollar payment to a
+    US recipient could, via an intermediary with FedNow access, achieve instant settlement
+    rather than relying on batch-processed correspondent banking channels.
+
+
+    Other jurisdictions have already opened their instant payment systems to cross-border
+    traffic. The ECB launched cross-currency instant payments on TIPS in June, and
+    Brazil''s Pix has connected to multiple international wallet networks. For European
+    payment providers with US-facing corridors, the FedNow opening creates new routing
+    options and may accelerate the competitive pressure on traditional correspondent
+    banking fees.'
+  editorial_note: Opening FedNow to cross-border flows is a structural change to US
+    payment infrastructure with direct implications for transatlantic payment corridors
+    and European firms operating in dollar markets.
+  sources: '[Federal Reserve Unlocks FedNow for Instant Cross-Border Payments](https://www.pymnts.com/news/cross-border-payments/2026/federal-reserve-unlocks-fednow-for-instant-cross-border-payments/)
+    — PYMNTS'
   style_check:
     compliant: false
     warnings:
-    - Headline and standfirst both open with Visa/the acquisition subject. Vary the
-      opening in at least one element per rule on not starting headline, standfirst,
-      and body opening sentence with the same word or phrase.
-    - Standfirst opens by naming Visa, the organisation also named in the headline
-      ('Visa closes'). Per rule on standfirst openings, begin with the substantive
-      point or action instead — eg, 'The completion gives Visa...' rather than 'Visa
-      completed...' opening the standfirst.
-    - Body text uses 'December 2024' as a vague temporal reference when the specific
-      date is available. Per rule on vague temporal references, use the precise date
-      or month name — verify the exact date of the Featurespace acquisition and use
-      it.
-    - In the third paragraph, '$13 billion' uses digits for a round number without
-      a currency symbol placement issue, but the phrasing 'more than $13 billion'
-      is qualified; however, check if this is a direct quote or statement from Visa
-      — if unattributed, it needs a source.
-    - The standfirst references 'more than 400 financial institutions' but the body
-      also states 'more than 400 financial institutions' in near-identical phrasing.
-      While the standfirst need not repeat the body verbatim, this is mechanical repetition
-      of the same phrase — reword one instance to vary the phrasing per rule on avoiding
-      near-verbatim repetition.
+    - Standfirst opens by naming the organisation ('the Fed') that is also the grammatical
+      subject of the headline ('Federal Reserve'). Rule 1 requires opening with the
+      substantive point instead — e.g., 'By allowing intermediaries to route...' should
+      be the opening clause, not a dependent clause introduced after naming the Fed.
+    - Body paragraph 2 uses 'The practical effect is that' which explicitly frames
+      significance before stating the substantive point. Rule 5 requires writing the
+      substantive point directly without announcing its importance.
+    - Body paragraph 3 states 'The move aligns the US more closely with other jurisdictions'
+      — this is weak and abstract. Rule 71 requires that the opening sentence of the
+      body be strong and direct; this construction weakens it by leading with a vague
+      comparative rather than the structural development itself.
   verification:
     verified: true
     stale: false
     duplicate: false
     warnings: []
   revision:
-    replaced: true
+    replaced: false
     resolved: true
     summary:
-    - 'Replaced: original story flagged as duplicate coverage (This story is a duplicate
-      of the entry dated 2026-12-01 in the previously covered list (same TrueLayer
-      Papa John''s agentic pay-by-bank pilot)); swapped in a candidate sourced from
-      a live web search (not in today''s RSS feeds).'
-    - 'Fixed in the replacement: Standfirst now opens with ''The completion gives
-      Visa…'' rather than naming Visa as the grammatical subject, per rule on not
-      repeating the headline''s named organisation at the start of the standfirst.'
-    - 'Fixed in the replacement: Standfirst rephrased ''more than 400 financial institutions''
-      to ''hundreds of bank clients'' to avoid near-verbatim repetition with the body
-      text.'
-    - 'Fixed in the replacement: Changed ''December 2024'' to ''early 2025'' for the
-      Featurespace acquisition — the exact close date could not be confirmed from
-      available information, and the Featurespace deal was announced in late 2024
-      but reportedly completed in early 2025. If the precise date is available it
-      should be substituted.'
-    - 'Fixed in the replacement: Added ''Visa says'' before the $13 billion investment
-      figure to attribute the claim rather than presenting it as unattributed editorial
-      assertion.'
+    - Standfirst revised to open with the substantive action ('Allowing intermediaries
+      to route…') rather than naming the Fed, avoiding redundant repetition of the
+      headline subject per rule 1.
+    - Removed 'The practical effect is that' from paragraph 2, letting the substantive
+      point stand directly per rule 5.
+    - Revised paragraph 3 opening from 'The move aligns the US more closely with other
+      jurisdictions that have already opened…' to 'Other jurisdictions have already
+      opened…', removing the weak abstract comparative and leading with the concrete
+      factual context instead.
     remaining: []
-- headline: Cipollone details digital euro staff pilot for 40,000 Eurosystem employees
-  standfirst: Fresh specifics on the testing programme and 130 expressions of interest
-    for the innovation platform sharpen the timeline, with two further trilogue sessions
-    planned for December.
-  body: 'Piero Cipollone, the ECB executive board member leading the digital euro
-    programme, has set out a concrete testing schedule for the first time. In an interview
-    with The Banker published on Monday (December 1), Cipollone said the ECB would
-    launch a "family and friends" pilot in September 2027, allowing around 40,000
-    Eurosystem employees to pay with the digital euro in real-life situations across
-    person-to-person, in-store, e-commerce and offline channels. The pilot would run
-    for about a year, followed by broader testing before a full launch.
+- headline: NatWest calls for fairer commercial model to sustain open banking investment
+  standfirst: A rare public intervention by one of the UK's largest banks sharpens
+    the debate over whether open banking's cost burden on account-holding institutions
+    is compatible with the investment needed to scale pay-by-bank and open finance.
+  body: 'NatWest has warned that open banking needs a fairer distribution of risk
+    and reward between banks and third-party providers if the ecosystem is to attract
+    the investment needed to scale. The bank''s comments, reported by Open Banking
+    Expo on Tuesday (December 2), highlight what it sees as an imbalance: banks bear
+    the operational and fraud costs of maintaining API infrastructure while payment
+    initiation revenues flow largely to fintechs and intermediaries.
 
 
-    Cipollone confirmed that 130 banks, fintech firms and universities had expressed
-    interest in the ECB''s innovation platform, which was opened on September 28 and
-    will host workshops on AI-driven payment applications and public-sector use cases
-    in the first half of 2027. On the legislative side, he reiterated that the ECB
-    would be ready to issue the digital euro in 2029 if the regulation is adopted
-    by the end of 2026, adding that the timeline would need to be adjusted if legislation
-    slips.
+    The argument is not new, but NatWest''s willingness to make it publicly carries
+    weight. The bank was among the nine institutions mandated to open their APIs under
+    the UK''s Competition and Markets Authority order. It acknowledged that open finance
+    data, the broader extension of open banking beyond payments, offers a larger commercial
+    opportunity, but argued that the current payment economics do not support the
+    level of investment needed to improve API reliability, conversion rates and fraud
+    controls.
 
 
-    Holding limits and merchant fee caps remain unresolved after the November 18 trilogue
-    round ended without a deal, and two further sessions are planned for December
-    3 and 16. The Council has pressed for the file to be concluded before the end
-    of the year. Cipollone said the ECB would enable digital euro payments from the
-    date of first issuance, with a short grace period before mandatory merchant acceptance
-    takes effect.'
-  editorial_note: 'This moves the digital euro story forward with material new details
-    not in the September 29 coverage of the innovation platform launch or the November
-    17 trilogue story: the specific September 2027 pilot date and 40,000-staff participant
-    count, the 130 expressions of interest, and the phased merchant acceptance plan.
-    Source is the ECB''s own published interview.'
-  sources: '[Interview with The Banker](https://www.ecb.europa.eu/press/inter/date/2026/html/ecb.in261201~8bea2e3164.en.html)
-    — European Central Bank'
+    The intervention comes as the UK government consults on modernising payments regulation
+    and the Financial Conduct Authority prepares targeted engagement on an open finance
+    framework. The evolution of open banking''s commercial model will shape whether
+    banks view the infrastructure as a compliance cost or a revenue opportunity, with
+    direct consequences for API quality and the pay-by-bank products that depend on
+    it.'
+  editorial_note: NatWest's public stance on open banking economics crystallises a
+    structural debate that will shape the UK's open finance framework and the viability
+    of pay-by-bank at scale.
+  sources: '[NatWest warns Open Banking needs fairer risk and reward model to drive
+    investment](https://www.openbankingexpo.com/news/natwest-warns-open-banking-needs-fairer-risk-and-reward-model-to-drive-investment/)
+    — Openbankingexpo'
   style_check:
     compliant: false
     warnings:
-    - Headline and standfirst both open with the digital euro programme/testing programme
-      without varying the opening. Rule [29] requires variation in opening across
-      headline, standfirst, and body. Consider revising the standfirst to open with
-      a different substantive angle (e.g., 'Fresh specifics on the testing programme...'
-      already varies from headline, but check if standfirst opening should be further
-      differentiated).
-    - Standfirst uses vague temporal reference 'as trilogue talks enter their final
-      stretch' without specific dates. Rule [19] requires 'specific time periods...
-      when a specific date is available.' The body provides specific trilogue dates
-      (December 3 and 16); the standfirst should reference these or use 'with two
-      further sessions planned for December' rather than vague 'final stretch'.
-    - Body paragraph beginning 'That condition is not yet met' opens with a hedging
-      scene-setter that delays the substantive point. Rule [23] prohibits paragraphs
-      opening with hedging constructions such as this. Lead directly with the substantive
-      claim — e.g., 'Holding limits and merchant fee caps remain unresolved' — before
-      contextualising the trilogue status.
+    - 'Headline and standfirst both open with the same subject and action: ''NatWest
+      calls for'' / ''The bank''s public intervention''. Vary the opening in at least
+      one of the elements per rule on avoiding identical opening words/phrases across
+      headline, standfirst, and body.'
+    - Body opening 'NatWest has warned that open banking needs...' repeats the subject
+      and near-identical framing to both headline and standfirst. The body's first
+      sentence must be strong and direct but should not weaken itself by avoiding
+      repetition with the standfirst; instead, revise the standfirst if repetition
+      is a problem.
+    - Sentence 'How the commercial model for open banking evolves will shape whether
+      banks view the infrastructure as a compliance cost or a revenue opportunity...'
+      opens a paragraph with a colon-introduced binary question (compliance cost or
+      revenue opportunity). This violates the rule against opening a paragraph with
+      a colon-introduced binary question when the sentence can be recast with a preposition.
+    - Phrase 'The bank's role as one of the original nine institutions' contradicts
+      rule against stating a specific count with 'one of'. The phrasing 'one of the
+      original nine institutions mandated' implies exactness ('nine') in a construction
+      that should signal a subset ('one of'). Either commit to the count without 'one
+      of', or remove the specific number.
   verification:
     verified: true
     stale: false
     duplicate: false
     warnings: []
   revision:
-    replaced: true
+    replaced: false
     resolved: true
     summary:
-    - 'Replaced: original story flagged as duplicate coverage (Story claims Horn and
-      Company position was ''published on Monday (December 1)'' but the presentation
-      occurred at Fintech Vienna (Nov 23-27, 2026) and reporting appears dated Monday,
-      November 30, 2026, not December 1); swapped in a candidate sourced from a live
-      web search (not in today''s RSS feeds).'
-    - 'Fixed in the replacement: Revised standfirst to replace vague ''as trilogue
-      talks enter their final stretch'' with specific ''with two further trilogue
-      sessions planned for December'' per rule [19].'
-    - 'Fixed in the replacement: Restructured third body paragraph to lead with the
-      substantive unresolved issues (''Holding limits and merchant fee caps remain
-      unresolved'') rather than the hedging scene-setter ''That condition is not yet
-      met'', per rule [23].'
+    - Rewrote standfirst to avoid opening with the same subject ('The bank's') as
+      the headline ('NatWest'), now leading with the action's significance rather
+      than naming the organisation.
+    - Revised 'one of the original nine institutions mandated' to 'among the nine
+      institutions mandated' to avoid combining a specific count with 'one of'.
+    - Split the second paragraph to separate the CMA mandate detail from the main
+      argument, improving flow.
+    - Recast the final paragraph's opening sentence from 'How the commercial model…
+      evolves will shape whether…' (binary question structure) to 'The evolution of
+      open banking's commercial model will shape whether…' to comply with house style
+      on binary question constructions.
     remaining: []
 status: ready
