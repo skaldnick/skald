@@ -106,3 +106,30 @@ def site_section(beat: str) -> str:
 
 def site_post(beat: str, date_str: str) -> str:
     return f"site/content/{site_section(beat)}/{date_str}.md"
+
+
+# --- source exclusion ---
+def excluded_domains(beat: str) -> list[str]:
+    """Domains a beat must never use as a source: the config's `exclude_domains`
+    plus any in the SKALD_EXCLUDE_DOMAINS environment variable (comma-separated,
+    set as a GitHub Actions secret). The secret is for exclusions that shouldn't
+    appear in this public repo. Applied to feed entries after Google redirects
+    are unwrapped, and passed to every web_search call as blocked_domains."""
+    import os
+
+    domains = list(load_beat(beat).get("exclude_domains") or [])
+    domains += os.environ.get("SKALD_EXCLUDE_DOMAINS", "").split(",")
+    cleaned = []
+    for d in domains:
+        d = d.strip().lower().removeprefix("www.")
+        if d and d not in cleaned:
+            cleaned.append(d)
+    return cleaned
+
+
+def is_excluded(url: str, domains: list[str]) -> bool:
+    """True if url's host is one of domains or a subdomain of one."""
+    from urllib.parse import urlparse
+
+    host = (urlparse(url).hostname or "").lower()
+    return any(host == d or host.endswith("." + d) for d in domains)

@@ -68,6 +68,9 @@ jobs:
         if: steps.guard.outputs.skip != 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Comma-separated domains no beat may source from; a secret so the
+          # list stays out of this public repo (see generator/beats.py)
+          SKALD_EXCLUDE_DOMAINS: ${{ secrets.SKALD_EXCLUDE_DOMAINS }}
         run: python -m generator.client ${{ steps.guard.outputs.args }}
 
       # !cancelled(): when one beat fails, generator.client still finishes the

@@ -22,7 +22,9 @@ def fetch_feed(url: str, source_name: str) -> list[dict]:
         feed = feedparser.parse(url)
         entries = []
         for entry in feed.entries:
-            published_parsed = entry.get("published_parsed")
+            # Some Atom feeds (eg, Insurance Business Asia) only carry <updated>;
+            # without this fallback every entry was dropped by filter_recent
+            published_parsed = entry.get("published_parsed") or entry.get("updated_parsed")
             if published_parsed:
                 published_dt = datetime(*published_parsed[:6], tzinfo=timezone.utc)
             else:
@@ -32,7 +34,7 @@ def fetch_feed(url: str, source_name: str) -> list[dict]:
                 "title": entry.get("title", "").strip(),
                 "url": entry.get("link", ""),
                 "summary": entry.get("summary", "").strip(),
-                "published": entry.get("published", ""),
+                "published": entry.get("published") or entry.get("updated", ""),
                 "published_dt": published_dt,
             })
         return entries
@@ -69,7 +71,7 @@ def _split_title_publisher(title: str) -> tuple[str, str | None]:
     return title, None
 
 
-_GENERIC_SUBDOMAINS = {"www", "app", "m", "amp", "web", "go", "news"}
+_GENERIC_SUBDOMAINS = {"www", "app", "m", "amp", "web", "go", "news", "en", "english", "finance"}
 
 
 def _domain_label(url: str) -> str:
@@ -100,6 +102,20 @@ def resolve_display_sources(entries: list[dict]) -> list[dict]:
         entry["source"] = publisher or _domain_label(real_url)
         entry["summary"] = _strip_html(entry["summary"])
     return entries
+
+
+def filter_excluded(entries: list[dict], domains: list[str]) -> list[dict]:
+    """Drop entries whose article URL is on an excluded domain (see
+    generator.beats.excluded_domains). Run after resolve_display_sources, so a
+    Google Alert entry is judged by its real article URL, not the redirect."""
+    from generator.beats import is_excluded
+
+    if not domains:
+        return entries
+    kept = [e for e in entries if not is_excluded(e["url"], domains)]
+    if len(kept) < len(entries):
+        print(f"  Source exclusion: {len(entries) - len(kept)} entries dropped")
+    return kept
 
 
 def filter_recent(entries: list[dict], days: int = 3) -> list[dict]:

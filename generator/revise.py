@@ -21,6 +21,7 @@ from generator.client import (
     log_cache_usage,
     load_prompts,
     load_style_rules,
+    web_search_tool,
 )
 from generator import beats
 from generator.style_check import check_story
@@ -280,7 +281,7 @@ def generate_web_replacement(
             model=MODEL,
             max_tokens=MAX_TOKENS,
             system=_web_replacement_system_prompt(house_style_system, beats.label(beat_name)),
-            tools=[{"type": "web_search_20250305", "name": "web_search"}],
+            tools=[web_search_tool(beat_name)],
             messages=[{"role": "user", "content": user_prompt}],
         )
         log_cache_usage("revise_web_replace", message)
@@ -289,7 +290,11 @@ def generate_web_replacement(
         if data is None or data.get("no_candidate"):
             return None
         source_url = str(data.get("source_url", ""))
-        if not source_url.startswith(("http://", "https://")) or source_url in excluded_urls:
+        if (
+            not source_url.startswith(("http://", "https://"))
+            or source_url in excluded_urls
+            or beats.is_excluded(source_url, beats.excluded_domains(beat_name))
+        ):
             print(f"Warning: web replacement cited an invalid or already-used URL: {source_url!r}")
             return None
         source_title = str(data.get("source_title", ""))
@@ -369,7 +374,7 @@ def _replace_story(
             continue
         candidate["style_check"] = check_story(candidate, style_rules, client=client)
         candidate["verification"] = verify_story(
-            candidate, client=client, recently_covered=recently_covered, beat_label=beats.label(beat_name),
+            candidate, client=client, recently_covered=recently_covered, beat_name=beat_name,
         )
         cv = candidate["verification"]
         if cv.get("stale") or cv.get("duplicate"):

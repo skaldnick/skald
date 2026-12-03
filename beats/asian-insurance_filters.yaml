@@ -1,0 +1,76 @@
+# Keyword filter config — edit and re-run tools/test_filters.py to see results.
+# Match is a case-insensitive substring; at least one keyword must appear in the
+# title or summary. Global keywords apply to every source unless it sets
+# passthrough: true; per-source keywords are added to (OR'd with) the global list.
+
+global:
+  # Asia-Pacific geography and regulators. Worldwide feeds (Reinsurance News,
+  # Artemis, Insurance Journal) only pass stories that mention the region.
+  keywords:
+    - Asia
+    - APAC
+    - Pacific
+    - Asean
+    - Australia
+    - New Zealand
+    - Hong Kong
+    - Singapore
+    - Japan
+    - China
+    - Chinese
+    - India
+    - Indonesia
+    - Malaysia
+    - Thailand
+    - Vietnam
+    - Philippine
+    - Korea
+    - Taiwan
+    - Macau
+    - Pakistan
+    - Bangladesh
+    - Sri Lanka
+    - Labuan
+    - Gift City
+    - Greater Bay Area
+    - Lloyd's Asia
+    - typhoon
+    - IRDAI
+    - APRA
+    - Monetary Authority of Singapore
+    - Insurance Authority
+    - Bank Negara
+    - OJK
+    - NFRA
+  exclude:
+    # Consumer-advice and personal-finance pieces, not trade news
+    - how to choose
+    - best travel insurance
+    - compare quotes
+
+sources:
+  # Already Asia-specific: the feed, and the alerts whose queries name the region
+  Insurance Business Asia:
+    passthrough: true
+  "Google Alert — reinsurance Asia":
+    passthrough: true
+  "Google Alert — Lloyd's OR MGA Singapore insurance":
+    passthrough: true
+  "Google Alert — insurer Singapore OR Hong Kong":
+    passthrough: true
+  "Google Alert — insurer Japan OR Korea OR Taiwan":
+    passthrough: true
+  "Google Alert — insurer Australia OR New Zealand":
+    passthrough: true
+  "Google Alert — AM Best OR Fitch OR Moody's insurance Asia":
+    passthrough: true
+  "Google Alert — insurance regulator India OR Indonesia OR Malaysia":
+    passthrough: true
+  # "Google Alert — insured losses ..." is worldwide, so it stays on the
+  # global geography keywords
+
+  # The regulator's whole English news feed: keep only insurance items
+  FSA Japan:
+    keywords:
+      - insurance
+      - insurer

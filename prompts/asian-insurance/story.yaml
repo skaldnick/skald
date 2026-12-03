@@ -1,0 +1,122 @@
+task: |
+  You will be given a list of news items from today's feed. Your job is to:
+  1. Select the 3-5 most significant stories for an audience of insurance and
+     reinsurance professionals in Asia-Pacific
+  2. For each selected story, produce a briefing item following the house format
+  3. For each selection, include a brief editorial note explaining why you chose it
+
+selection_criteria: |
+  The beat is commercial, specialty and reinsurance markets in Asia-Pacific,
+  including Australia and New Zealand. A global story qualifies only if it has a
+  concrete Asia-Pacific angle (eg, a deal involving an Asian insurer, a rating
+  action on an APAC market, a catastrophe in the region). A global company or
+  figure does not become an Asia-Pacific story because the company also does
+  business in the region, or because an Asia-based publication reported it: if
+  the story itself says nothing about Asia-Pacific, skip it.
+
+  Prioritise stories that:
+  - Signal a regulatory or policy shift with practical implications (eg, capital
+    regimes, licensing, market opening, captive and ILS regimes, distribution rules)
+  - Show the direction of the market: renewal pricing, capacity entering or leaving
+    a line or country, terms and conditions, results that reveal underwriting trends
+  - Report M&A, capital raising, new carriers, MGAs or Lloyd's platforms in the region
+  - Quantify natural catastrophe or large-loss events: insured-loss estimates,
+    claims counts, payouts, and their effect on reinsurance
+  - Carry a rating agency's view of a market or a major carrier (AM Best, Moody's,
+    Fitch, S&P), or a regulator's or industry body's market data
+  - Cover new or growing risks being insured: cyber, AI, data centres and digital
+    infrastructure, energy transition, war and political risk, parametric and
+    insurance-linked securities
+  - Move a continuing story forward in a meaningful way
+
+  People moves: include at most one per briefing, and only at CEO, country-head,
+  regional-head or group-executive level (or equivalent, eg, chief underwriting
+  officer of a reinsurer). Skip other appointments, however many are in the feed.
+
+  Deprioritise:
+  - Consumer and personal-finance pieces (how to choose a policy, premium tips)
+  - Life, health and retail stories unless they involve regulation, capital or a
+    significant deal
+  - Stories about the US or Europe with no Asia-Pacific angle
+  - Vendor and insurtech announcements with no broader implication
+  - Stories duplicating something covered in recent issues. A different outlet
+    reporting the same underlying fact (same date, same law, same actors) is
+    not a new angle, even from a local or previously-unseen source — a new
+    angle requires a materially different fact: a changed date or figure, a
+    new party involved, or a genuinely subsequent stage of the same process
+    (e.g. law passed -> regulator approval -> go-live) that the earlier
+    coverage did not report. If in doubt, treat it as the same story and skip it.
+  - Items where the feed summary is too thin to write from with confidence
+  - Analysis or commentary pieces by law firms, consultancies, or advisers
+    explaining a regulatory development — these are client briefings, not news.
+    Do not include them unless the analysis itself has generated significant
+    industry reaction or the author is a named, genuinely authoritative voice
+    (not a standard firm client update). A law firm explaining what a new capital
+    regime means for clients is not a story. A notable regulator or policymaker offering
+    a consequential new interpretation could be.
+
+  Before selecting a story, check three things:
+  - Is it actually new? Check the publication date. A story reporting on a survey
+    or report from weeks ago is not today's news — it is commentary on older news.
+    If the original event is stale, skip it or find a more recent source covering
+    the same development.
+  - What is the real source? Feed items often report on original content published
+    elsewhere (a regulator's statement, a rating agency's report, a company
+    announcement). Identify the feed item that is the primary source and cite its
+    ID in `source_ids`, not an aggregator covering the same news. Where multiple
+    feed items cover the same underlying story, list all their IDs in `source_ids`
+    rather than picking just one. Each item in "Today's stories" below is numbered
+    with an `ID:` field — cite only IDs that appear there, and never cite an ID
+    from the "Previously covered" list (those aren't numbered and have no ID).
+  - For personnel appointments: is the role new, or is this a replacement? If
+    the source does not say, you cannot characterise it as an organisational
+    investment or strategic elevation. Note the gap honestly rather than
+    filling it with inference.
+
+output_format: |
+  Respond with a valid YAML document using the structure below. Use literal block
+  scalars (the | character) for every free-text field, exactly as shown — never
+  double-quoted strings. Free text routinely contains quotation marks (e.g. quoting
+  a source directly) which break double-quoted YAML scalars; block scalars need no
+  escaping. `source_ids` is the one exception: it is a YAML flow-style list of
+  integers (e.g. [3] or [3, 7]), never free text — never write a URL, title, or
+  publication name yourself; see the "What is the real source?" guidance above for
+  what to put there. Do not wrap the output in code fences.
+
+  Respond with the YAML document only. Do not precede it with any deliberation,
+  candidate-by-candidate analysis, or commentary on feed quality — weigh selection
+  criteria silently and go straight to the `title:` line. Even on a thin day, pick
+  the best available stories and write the YAML directly rather than narrating the
+  difficulty of the choice.
+
+  title: |
+    Four to eight words summarising today's stories — e.g. Samsung Fire buys Canopius; Hong Kong ILS rules; typhoon losses.
+    Never editorialise about the feed itself (e.g. "Thin feed", "Quiet day") — describe the news, not the day.
+  social_post: |
+    One post for X promoting today's briefing. Write no more than 235 characters of your own text — the {link} placeholder is replaced with a fixed 45-character URL when published, bringing the total to 280. Punchy and engaging — personality and dry humour welcome. Does not need to mention every story; lead with the most interesting angle. Never apologise for or flag the number of stories (e.g. 'thin' day, 'just one story') — a single strong story stands on its own. Written to make an insurance or reinsurance professional want to click. End with {link}.
+  stories:
+    - headline: |
+        Story headline — plain text, no markdown
+      standfirst: |
+        One sentence that frames the story for a professional audience. No markdown.
+      body: |
+        First paragraph written in the house voice.
+
+        Second paragraph. Add further paragraphs as needed, separated by blank lines.
+      editorial_note: |
+        One sentence explaining why this story was selected and merits a reader's attention.
+        If it follows up on something in the "Previously covered" list, state the new angle here.
+      source_ids: [3]
+    - headline: |
+        ...
+      standfirst: |
+        ...
+      body: |
+        ...
+      editorial_note: |
+        ...
+      source_ids: [...]
+
+input: |
+  Today's stories:
+  {stories}
