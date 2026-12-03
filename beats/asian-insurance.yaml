@@ -59,3 +59,42 @@ sources:
   - url: https://www.fsa.go.jp/fsaEnNewsList_rss2.xml
     name: FSA Japan
     tier: regulatory
+  - url: https://www.ia.org.hk/en/rss/rss_news_en.xml
+    name: Hong Kong Insurance Authority
+    tier: regulatory
+    recency: working_day
+  - url: https://www.apra.gov.au/rss.xml
+    name: APRA
+    tier: regulatory
+    recency: working_day
+
+  # Press releases straight from the organisations, held to the past working day
+  # and the current one (recency: working_day), since a release older than that
+  # has usually been covered already
+  - url: https://aon.mediaroom.com/news-releases?pagetemplate=rss
+    name: Aon
+    tier: primary
+    recency: working_day
+  - url: https://www.tokiomarinehd.com/en/feed/news.xml
+    name: Tokio Marine Holdings
+    tier: primary
+    recency: working_day
+  - url: https://news.chubb.com/news-releases?pagetemplate=rss
+    name: Chubb
+    tier: primary
+    recency: working_day
+  # No RSS feed: read from its news page (see ingester/pages.py)
+  - type: page
+    url: https://www.guycarp.com/company/news-and-events/news/the-latest.html
+    link_pattern: https://www\.guycarp\.com/company/news-and-events/news/press-releases/.+
+    name: Guy Carpenter
+    tier: primary
+    recency: working_day
+  # The page's own filter (insurance and reinsurance, Asia-Pacific) is applied
+  # by AXA XL's server, so the list is already regional
+  - type: page
+    url: https://axaxl.com/press-releases?businessunit=insurance,reinsurance&region=asia-pacific
+    link_pattern: https://axaxl\.com/press-releases/[^?]+
+    name: AXA XL
+    tier: primary
+    recency: working_day

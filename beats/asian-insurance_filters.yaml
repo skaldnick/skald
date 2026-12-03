@@ -74,3 +74,23 @@ sources:
     keywords:
       - insurance
       - insurer
+
+  # Press-release sources. Aon, Chubb and Guy Carpenter are worldwide, so they use the
+  # global Asia-Pacific keywords. These three are regional already (AXA XL's
+  # page is filtered to Asia-Pacific by AXA XL itself):
+  Hong Kong Insurance Authority:
+    passthrough: true
+  Tokio Marine Holdings:
+    passthrough: true
+  AXA XL:
+    passthrough: true
+  # APRA also regulates banks and superannuation funds
+  APRA:
+    keywords:
+      - insur
+    exclude:
+      - deposit-taking
+      - superannuation
+      - ADI
+      - bank
+      - mortgage
