@@ -75,7 +75,7 @@ sources:
       - insurance
       - insurer
 
-  # Press-release sources. Aon and Guy Carpenter are worldwide, so they use the
+  # Press-release sources. Aon, Chubb and Guy Carpenter are worldwide, so they use the
   # global Asia-Pacific keywords. These three are regional already (AXA XL's
   # page is filtered to Asia-Pacific by AXA XL itself):
   Hong Kong Insurance Authority:

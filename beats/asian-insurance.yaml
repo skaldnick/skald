@@ -79,6 +79,10 @@ sources:
     name: Tokio Marine Holdings
     tier: primary
     recency: working_day
+  - url: https://news.chubb.com/news-releases?pagetemplate=rss
+    name: Chubb
+    tier: primary
+    recency: working_day
   # No RSS feed: read from its news page (see ingester/pages.py)
   - type: page
     url: https://www.guycarp.com/company/news-and-events/news/the-latest.html
