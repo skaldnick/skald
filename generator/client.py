@@ -418,6 +418,7 @@ def run_beat(beat_name: str) -> Path:
     from generator.style_check import check_briefing
     from generator.verify import verify_briefing
     from generator.revise import revise_briefing
+    from generator.dates import fix_briefing_weekdays
 
     print(f"=== {beat_name} ===")
     print("Fetching feeds...")
@@ -432,6 +433,7 @@ def run_beat(beat_name: str) -> Path:
 
     print("Generating briefing...")
     briefing, filtered_entries = generate_briefing(beat_name, entries)
+    fix_briefing_weekdays(briefing)
 
     print("Checking house style...")
     briefing = check_briefing(briefing, load_style_rules(beat_name))
@@ -445,6 +447,9 @@ def run_beat(beat_name: str) -> Path:
         briefing, filtered_entries, beat_name,
         recently_covered=recently_covered, recently_rejected=load_recently_rejected(beat_name),
     )
+
+    # Again after revise: fixes and replacements can reintroduce a wrong weekday
+    fix_briefing_weekdays(briefing)
 
     path = save_draft(beat_name, briefing)
     print(f"Draft saved to {path}")
