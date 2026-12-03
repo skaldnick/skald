@@ -178,6 +178,16 @@ def format_entry(i: int, e: dict) -> str:
         text += f"\nArticle text:\n{e['text']}"
     else:
         text += "\nArticle text: unavailable — write only what the summary supports"
+    # Where generator/trace.py found the publication this item reports
+    original = e.get("original")
+    if original:
+        published = original.get("published") or "unknown"
+        text += (
+            f"\nOriginal source: {original['originator']} ({original['kind']}), "
+            f"first published {published}"
+        )
+        if original.get("text"):
+            text += f"\nOriginal text:\n{original['text']}"
     return text
 
 
@@ -253,6 +263,12 @@ def _build_source_links(ids: list[int], by_id: dict[int, dict], headline: str = 
             continue
         links.append(f"[{entry['title']}]({entry['url']}) — {entry['source']}")
         urls.add(entry["url"])
+        # The original publication the entry reports, from generator/trace.py
+        original = entry.get("original") or {}
+        if original.get("url") and original["url"] not in urls:
+            title = original.get("title") or f"{original['originator']} {original['kind']}"
+            links.append(f"[{title}]({original['url']}) — {original['originator']}")
+            urls.add(original["url"])
     if not links:
         print(f"Warning: story {headline!r} has no resolvable sources")
     return " | ".join(links), urls
@@ -359,6 +375,15 @@ def generate_briefing(beat_name: str, entries: list[dict]) -> tuple[dict, list[d
 
         got = add_article_text([entries[i - 1] for i in ids])
         print(f"Shortlisted {len(ids)} of {len(entries)} entries; full text for {got}")
+
+        # Find the original publication behind each shortlisted item (see
+        # generator/trace.py), and drop items that are late write-ups of old news
+        from generator.trace import trace_entries
+
+        traced = trace_entries([entries[i - 1] for i in ids], beat_name, client)
+        fresh = [i for i in ids if not entries[i - 1].get("original_stale")]
+        print(f"Traced {traced} of {len(ids)} to an original; {len(ids) - len(fresh)} dropped as stale")
+        ids = fresh or ids
     user_prompt = build_user_prompt(story, entries, recently_covered, recently_rejected, ids=ids)
 
     last_error = None

@@ -112,10 +112,16 @@ def _source_texts(story: dict, entries: list[dict] | None) -> str:
     """The fetched article text of the feed entries a story cites, so a fix can
     be checked against the source instead of guessed."""
     urls = _source_urls(story.get("sources", ""))
-    texts = [
-        f"[{e['source']}] {e['title']}\n{e['text']}"
-        for e in entries or [] if e["url"] in urls and e.get("text")
-    ]
+    texts = []
+    for e in entries or []:
+        if e["url"] not in urls:
+            continue
+        if e.get("text"):
+            texts.append(f"[{e['source']}] {e['title']}\n{e['text']}")
+        original = e.get("original") or {}
+        if original.get("text"):
+            texts.append(f"[Original: {original['originator']} {original['kind']}] "
+                         f"{original.get('title', '')}\n{original['text']}")
     if not texts:
         return ""
     return "\n\nSource article text (the facts the story must stay within):\n\n" + "\n\n".join(texts)
@@ -358,6 +364,40 @@ def _apply_fix(
     return fixed["changes"] or ["Applied fixes for flagged issues."]
 
 
+def _trace_candidate(
+    candidate: dict, entries: list[dict], beat_name: str, client: anthropic.Anthropic,
+) -> tuple[str | None, list[str]]:
+    """Trace a feed replacement's cited entries to their original publications
+    (generator/trace.py), which only the shortlist had been through. Returns
+    (why it's stale, or None; fix instructions). A replacement was drafted
+    before its original was known, so where it doesn't name the originator,
+    the fix pass is told to credit it: the 2026-12-03 replacement credited Aon's
+    figures to a "Business Insurance survey"."""
+    from generator.trace import describe, trace_entries
+
+    urls = _source_urls(candidate.get("sources", ""))
+    cited = [e for e in entries if e["url"] in urls]
+    trace_entries(cited, beat_name, client)
+    warnings = []
+    text = " ".join(str(candidate.get(f, "")) for f in ("headline", "standfirst", "body"))
+    for e in cited:
+        original = e.get("original")
+        if not original:
+            continue
+        if e.get("original_stale"):
+            return (f"it is a late write-up of old news (original: {describe(original)})", [])
+        if original.get("url") and original["url"] not in candidate["sources"]:
+            title = original.get("title") or f"{original['originator']} {original['kind']}"
+            candidate["sources"] += f" | [{title}]({original['url']}) — {original['originator']}"
+        if original["originator"].lower() not in text.lower():
+            warnings.append(
+                f"This story is based on an original source ({describe(original)}), not "
+                f"{e['source']}'s own reporting. Attribute its findings to {original['originator']}, and "
+                "describe the publication only as the original source text describes it."
+            )
+    return None, warnings
+
+
 def _replace_story(
     story: dict,
     kind: str,
@@ -397,7 +437,8 @@ def _replace_story(
     tiers = [
         ("today's feed", lambda excluded: generate_replacement(
             beat_name,
-            [(i, e) for i, e in enumerate(entries, start=1) if e["url"] not in excluded],
+            [(i, e) for i, e in enumerate(entries, start=1)
+             if e["url"] not in excluded and not e.get("original_stale")],
             reason, recently_covered, recently_rejected, client=client,
         )),
         ("a live web search (not in today's RSS feeds)", lambda excluded: generate_web_replacement(
@@ -409,6 +450,16 @@ def _replace_story(
         candidate = make(excluded)
         if not candidate:
             continue
+        trace_warnings = []
+        if origin == "today's feed":
+            stale_note, trace_warnings = _trace_candidate(candidate, entries, beat_name, client)
+            if stale_note:
+                discarded.append(
+                    f"A replacement from {origin} ({candidate.get('headline', '').strip()!r}) "
+                    f"was discarded: {stale_note}."
+                )
+                excluded |= _source_urls(candidate.get("sources", ""))
+                continue
         candidate["style_check"] = check_story(candidate, style_rules, client=client)
         candidate["verification"] = verify_story(
             candidate, client=client, recently_covered=recently_covered, beat_name=beat_name,
@@ -422,7 +473,7 @@ def _replace_story(
             )
             excluded |= _source_urls(candidate.get("sources", ""))
             continue
-        accepted = (origin, candidate)
+        accepted = (origin, candidate, trace_warnings)
         break
 
     if not accepted:
@@ -434,10 +485,10 @@ def _replace_story(
         }
         return story
 
-    origin, replacement = accepted
+    origin, replacement, trace_warnings = accepted
     summary = [f"Replaced: original story flagged as {kind} ({reason}); swapped in a candidate sourced from {origin}."] + discarded
     rv = replacement["verification"]
-    warnings = _actionable(rv.get("warnings") or []) + _actionable(replacement["style_check"].get("warnings") or [])
+    warnings = trace_warnings + _actionable(rv.get("warnings") or []) + _actionable(replacement["style_check"].get("warnings") or [])
     remaining = _inconclusive(rv.get("warnings") or [])
     resolved = True
     if warnings:
