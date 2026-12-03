@@ -123,4 +123,13 @@ input: |
   the article text is unavailable, write only what the summary supports — a
   single short paragraph is fine.
 
+  Some items also give an "Original source": the report, press release, notice or
+  filing the article is based on, with its first publication date and, where it could
+  be fetched, its text. Attribute the news to the originator, not to the publication
+  that reported it ("Aon said", not "according to Business Insurance"), and prefer the
+  original's text and figures where the two differ. Never describe the original as a
+  survey, report or study unless its text or the article calls it that. Its link is
+  added to the story's sources automatically. If the original was first published more
+  than a few days before today, the item is a late write-up of old news: don't select it.
+
   {stories}
