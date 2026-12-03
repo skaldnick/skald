@@ -10,9 +10,12 @@ with three monthly series, one per stage of the workflow the page credits:
 
   edit_rate       tools/edit_rate.py's monthly rows (how much the editor changes
                   approved stories, and how many drafted stories are rejected)
-  style_rules     house style rules in force at each month end, read from
-                  prompts/<beat>/style_rules.yaml in git history (rules are
-                  revised in place, so the file's own dates can't give this)
+  style_rules     style rules in force at each month end: the beat's house rules
+                  (prompts/<beat>/style_rules.yaml) plus the core rules every beat
+                  shares (prompts/core_style_rules.yaml, split out 2026-12-03;
+                  before that the beat's file held them all), read from git
+                  history (rules are revised in place, so the files' own dates
+                  can't give this)
   auto_corrected  share of drafted stories that generator/revise.py rewrote or
                   replaced before the editor saw them, from output/<beat>/
 """
@@ -34,8 +37,8 @@ ROOT = Path(__file__).resolve().parent.parent
 BEAT = "payments"
 
 
-def _rules_path() -> str:
-    return f"prompts/{BEAT}/style_rules.yaml"
+def _rules_paths() -> list[str]:
+    return [f"prompts/{BEAT}/style_rules.yaml", "prompts/core_style_rules.yaml"]
 
 
 def _drafts_dir() -> Path:
@@ -49,11 +52,12 @@ def _git(*args: str) -> str:
 def _rules_in_force(month: str) -> int:
     year, mon = map(int, month.split("-"))
     end = f"{month}-{calendar.monthrange(year, mon)[1]} 23:59"
-    commit = _git("rev-list", "-1", f"--before={end}", "HEAD", "--", _rules_path()).strip()
-    if not commit:
-        return 0
-    rules = yaml.safe_load(_git("show", f"{commit}:{_rules_path()}")) or []
-    return len(rules)
+    total = 0
+    for path in _rules_paths():
+        commit = _git("rev-list", "-1", f"--before={end}", "HEAD", "--", path).strip()
+        if commit:
+            total += len(yaml.safe_load(_git("show", f"{commit}:{path}")) or [])
+    return total
 
 
 def _auto_corrected() -> dict[str, dict]:

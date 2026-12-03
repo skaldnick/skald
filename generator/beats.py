@@ -56,7 +56,13 @@ def prompts_dir(beat: str) -> str:
 
 
 def style_rules(beat: str) -> str:
+    """The beat's house style rules (see generator/style_rules.py)."""
     return f"prompts/{beat}/style_rules.yaml"
+
+
+def core_style_rules() -> str:
+    """Core style rules, shared by every beat (see generator/style_rules.py)."""
+    return "prompts/core_style_rules.yaml"
 
 
 # --- pipeline output and editorial data ---

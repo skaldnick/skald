@@ -47,6 +47,15 @@ selection_criteria: |
     investment or strategic elevation. Note the gap honestly rather than
     filling it with inference.
 
+  Skip:
+  - Quarterly or annual results as a story in their own right. Results are worth
+    covering only when genuinely notable (a record profit, a surprising turnaround,
+    an unexpected loss), and then only for a large or particularly significant
+    player in the payments sector.
+  - International stories whose European relevance would have to be shoehorned in.
+    A story from outside Europe qualifies only if its relevance arises naturally
+    and can be stated in the lede without contrivance.
+
 output_format: |
   Respond with a valid YAML document using the structure below. Use literal block
   scalars (the | character) for every free-text field, exactly as shown — never

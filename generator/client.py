@@ -37,12 +37,11 @@ def load_prompts(beat_name: str) -> tuple[str, str]:
 
 
 def load_style_rules(beat_name: str) -> list[dict]:
-    """Load accumulated style rules for a beat."""
-    path = beats.local(beats.style_rules(beat_name))
-    if not path.exists():
-        return []
-    raw = yaml.safe_load(path.read_text())
-    return [r for r in (raw or []) if isinstance(r, dict)]
+    """Core style rules then the beat's house rules, each tagged with its layer
+    (see generator/style_rules.py)."""
+    from generator import style_rules
+
+    return style_rules.load(beat_name)
 
 
 def load_recently_covered(beat_name: str) -> list[dict]:
@@ -120,16 +119,14 @@ def date_context(today: datetime | None = None) -> str:
 
 
 def build_system_prompt(system: dict, style_rules: list[dict]) -> str:
-    parts = [
-        system["role"],
-        system["voice"],
-        system["style"],
-        system["structure"],
-        system["editorial_stance"],
-    ]
+    from generator.style_rules import prompt_text
+
+    # A system.yaml `style:` section (conventions like date format) predates the
+    # house style rules file that replaced it on 2026-12-03; still read if present
+    keys = ("role", "voice", "style", "structure", "editorial_stance")
+    parts = [system[k] for k in keys if system.get(k)]
     if style_rules:
-        rules_text = "\n".join(f"- {r['rule']}" for r in style_rules)
-        parts.append(f"## House style rules from editorial feedback\n{rules_text}")
+        parts.append(prompt_text(style_rules))
     return "\n\n".join(parts)
 
 
