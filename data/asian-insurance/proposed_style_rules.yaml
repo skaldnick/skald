@@ -3,25 +3,4 @@
 # to data/asian-insurance/feedback/). Review and promote/edit in the dashboard's 'Proposed style
 # rules' section — accepted rules move to prompts/core_style_rules.yaml (scope: core)
 # or prompts/asian-insurance/style_rules.yaml (scope: house).
-- date: '2026-12-03'
-  scope: house
-  rule: Use "Asia-Pacific" (hyphenated) when the term functions as an adjective modifying
-    a noun — eg, "Asia-Pacific markets", "Asia-Pacific CEO", "Asia-Pacific property
-    book". Use "Asia Pacific" (no hyphen) when the term functions as a standalone
-    noun — eg, "across Asia Pacific", "head of Asia Pacific". Apply this distinction
-    consistently throughout headlines, standfirsts and body text.
-- date: '2026-12-03'
-  scope: core
-  rule: 'Do not use "expects" or "expect" when attributing a forecast or prediction
-    to an organisation or individual. Use "predicts", "forecasts", "projects", "anticipates"
-    or "says" as appropriate to what was actually stated. This follows the same principle
-    as rule [23]: report what people or organisations have stated rather than asserting
-    their internal expectations.'
-  supersedes: 23
-- date: '2026-12-03'
-  scope: house
-  rule: Do not select stories for inclusion when the development is already widely
-    covered by mainstream trade or general media. Prioritise stories that add new
-    angles, data or perspectives not yet in broad circulation. Avoid reproducing news
-    that readers are likely to have seen elsewhere without offering meaningful added
-    value.
+[]
