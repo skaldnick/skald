@@ -71,8 +71,9 @@ def fetch_article_text(url: str) -> str | None:
 def add_article_text(entries: list[dict]) -> int:
     """Fetch text for each entry in parallel, storing it as entry["text"] when
     usable. Mutates the entries; returns how many got text."""
+    # Page sources (ingester/pages.py) already carry the release's text
     with ThreadPoolExecutor(max_workers=6) as pool:
-        texts = list(pool.map(lambda e: fetch_article_text(e["url"]), entries))
+        texts = list(pool.map(lambda e: e.get("text") or fetch_article_text(e["url"]), entries))
     for entry, text in zip(entries, texts):
         if text:
             entry["text"] = text

@@ -74,3 +74,20 @@ sources:
     keywords:
       - insurance
       - insurer
+
+  # Press-release sources. Aon and Guy Carpenter are worldwide, so they use the
+  # global Asia-Pacific keywords. These two are regional already:
+  Hong Kong Insurance Authority:
+    passthrough: true
+  Tokio Marine Holdings:
+    passthrough: true
+  # APRA also regulates banks and superannuation funds
+  APRA:
+    keywords:
+      - insur
+    exclude:
+      - deposit-taking
+      - superannuation
+      - ADI
+      - bank
+      - mortgage

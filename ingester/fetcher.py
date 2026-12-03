@@ -118,15 +118,29 @@ def filter_excluded(entries: list[dict], domains: list[str]) -> list[dict]:
     return kept
 
 
+def working_day_cutoff(now: datetime | None = None) -> datetime:
+    """Midnight UTC at the start of the previous working day: on Monday, Friday;
+    otherwise yesterday. Entries from then until now cover "the past working
+    day or the current one"."""
+    now = now or datetime.now(timezone.utc)
+    day = now.date() - timedelta(days=1)
+    while day.weekday() >= 5:  # Saturday, Sunday
+        day -= timedelta(days=1)
+    return datetime(day.year, day.month, day.day, tzinfo=timezone.utc)
+
+
 def filter_recent(entries: list[dict], days: int = 3) -> list[dict]:
-    """Filter entries to those published within the last N days."""
+    """Filter entries to those published within the last N days. A source
+    configured with `recency: working_day` (press releases, added 2026-12-03)
+    is held to the past working day and the current one instead."""
     cutoff = datetime.now(timezone.utc) - timedelta(days=days)
+    working_day = working_day_cutoff()
     recent, undated = [], []
     for entry in entries:
         dt = entry.get("published_dt")
         if dt is None:
             undated.append(entry)
-        elif dt >= cutoff:
+        elif dt >= (working_day if entry.get("recency") == "working_day" else cutoff):
             recent.append(entry)
     if undated:
         print(f"  ({len(undated)} entries had no parseable date and were dropped)")
@@ -206,7 +220,15 @@ def fetch_beat(beat_name: str) -> list[dict]:
     all_entries = []
     for source in beat["sources"]:
         print(f"Fetching {source['name']}...")
-        entries = fetch_feed(source["url"], source["name"])
+        if source.get("type") == "page":
+            from ingester.pages import fetch_page_source
+
+            entries = fetch_page_source(source)
+        else:
+            entries = fetch_feed(source["url"], source["name"])
+        if source.get("recency"):
+            for entry in entries:
+                entry["recency"] = source["recency"]
         print(f"  {len(entries)} entries")
         all_entries.extend(entries)
     return all_entries

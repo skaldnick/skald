@@ -17,10 +17,19 @@ exclude_domains: list  # Optional. Domains never used as a source, in feeds or i
                        # (comma-separated) adds more without naming them in this
                        # public repo; it applies to every beat
 
-sources:               # List of RSS/Atom feed URLs
+sources:               # List of RSS/Atom feeds (and news pages, below)
   - url: string        # Feed URL
     name: string       # Short label
     tier: string       # primary | secondary | regulatory
+    recency: string    # Optional. working_day: only items from the previous
+                       # working day and the current one (eg, press releases);
+                       # otherwise the usual 3-day window
+  - type: page         # A news page with no feed (see ingester/pages.py)
+    url: string        # The listing page
+    link_pattern: regex # Matches the releases' absolute URLs
+    max_links: int     # Optional, default 10: releases read per run
+    name: string
+    tier: string
 
 output:
   format: string       # daily_briefing | weekly_roundup
