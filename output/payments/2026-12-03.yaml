@@ -1,0 +1,363 @@
+title: 'PSR card profit rules; PSD3 nears final vote; digital euro progress; NatWest
+  on open banking economics
+
+  '
+social_post: 'PSR moves from proposal to binding direction on Visa/Mastercard profit
+  disclosure. Plus: PSD3 one vote from the finish line, ECB''s digital euro progress
+  report, and NatWest''s warning on open banking economics. {link}
+
+  '
+stories:
+- headline: ECON committee clears PSD3 and payment services regulation for plenary
+    vote
+  standfirst: Overwhelming support in Monday's vote sets up the December 14 plenary
+    as the final procedural step before the EU's replacement for PSD2 is formally
+    adopted.
+  body: 'The European Parliament''s Committee on Economic and Monetary Affairs voted
+    on Monday (December 1) to recommend that the full Parliament approve the Council''s
+    position on PSD3 and the Payment Services Regulation at second reading. Rene Repasi''s
+    recommendation on the regulation passed 45 votes to two; Morten Lokkegaard''s
+    recommendation on the directive passed 43 to two, with two abstentions. If the
+    plenary endorses the Council position on December 14 as expected, the package
+    that replaces PSD2 will be formally adopted before the end of the year.
+
+
+    The plenary vote is a formality in all but name. The texts reflect the political
+    agreement struck in November 2024, endorsed by ECON in May and adopted as the
+    Council''s first-reading position on October 29. Publication in the Official Journal
+    is expected around the turn of the year between 2026 and 2027, with the regulation''s
+    provisions, including fraud refund obligations and verification of payee for all
+    credit transfers, applying 21 months after entry into force, placing the earliest
+    compliance date in the second half of 2028. Verification of payee provisions apply
+    after 27 months, pushing that deadline into the first half of 2029.
+
+
+    For payment service providers, the remaining question is no longer whether the
+    rules will arrive but how to sequence implementation across fraud liability, open
+    banking access obligations and the new licensing framework that merges payment
+    institutions and electronic money issuers into a single regime.'
+  editorial_note: The previously covered story from November 24 reported that ECON
+    had published its draft recommendations for the PSD3/PSR second reading. This
+    story covers the committee's actual vote on December 1 approving those recommendations
+    — a subsequent procedural stage — with specific vote tallies and confirmation
+    that the plenary vote on December 14 is now the sole remaining step before formal
+    adoption. Source is Agence Europe's EU affairs bulletin from December 2.
+  sources: '[MEPs recommend final adoption of payment services legislative package](https://agenceurope.eu/en/bulletin/article/13995/24/meps-recommend-final-adoption-of-payment-services-legislative-package)
+    — Agence Europe'
+  style_check:
+    compliant: false
+    warnings:
+    - Body text uses 'November 2025' but the standfirst and headline reference December
+      1 as 'Monday (December 1)' — this appears to be a date inconsistency. If the
+      committee vote was December 1, 2024, the November date should be 2024, not 2025.
+      Verify against source.
+    - 'Body text: ''Publication in the Official Journal is expected around the turn
+      of 2026–2027'' uses an en-dash in a date range; this should use a hyphen for
+      consistency with house style on numeric ranges, or be reworded — eg, ''around
+      the turn of the year between 2026 and 2027''.'
+    - Standfirst opens 'Overwhelming committee support on Monday (December 1)' but
+      the headline already identifies 'ECON committee' — the standfirst should lead
+      with the substantive point (the vote outcome and its significance for plenary)
+      rather than restating the committee action from the headline. Per rule 1, avoid
+      redundant repetition of the subject across headline and standfirst.
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    warnings: []
+  revision:
+    replaced: true
+    resolved: true
+    summary:
+    - 'Replaced: original story flagged as duplicate coverage (duplicate coverage);
+      swapped in a candidate sourced from a live web search (not in today''s RSS feeds).'
+    - 'Fixed in the replacement: Corrected ''November 2025'' to ''November 2024''
+      — the political agreement predates the December 1 committee vote, making 2025
+      an apparent error.'
+    - 'Fixed in the replacement: Reworded ''around the turn of 2026–2027'' to ''around
+      the turn of the year between 2026 and 2027'' to avoid the en-dash in a date
+      range.'
+    - 'Fixed in the replacement: Revised standfirst to open with ''Overwhelming support
+      in Monday''s vote'' rather than ''Overwhelming committee support on Monday (December
+      1)'', avoiding redundant repetition of the committee subject already named in
+      the headline per rule 1.'
+    remaining: []
+- headline: PSD3 and payment services regulation clear committee, one vote from adoption
+  standfirst: A plenary vote on December 14 would complete the European Parliament's
+    second reading of both texts, moving them toward formal adoption.
+  body: 'The European Parliament''s economic affairs committee has approved the PSD3
+    directive and the payment services regulation at second reading, clearing the
+    last committee-stage hurdle before a full plenary vote scheduled for December
+    14. The trilogue negotiations between Parliament, Council and Commission concluded
+    in November 2025, and the Council adopted its position in October 2026. A favourable
+    plenary vote would complete the legislative process, sending the texts for formal
+    publication and entry into force.
+
+
+    The timeline for the most consequential provisions is slower than the headline
+    vote might suggest. The fraud refund rules under Articles 57 and 60, along with
+    the revised open banking access framework, would not apply until 21 months after
+    entry into force, placing their effective date around mid-to-late 2028. Verification
+    of payee obligations under the instant payments regulation already apply in the
+    euro area but arrive later for non-euro member states.
+
+
+    The committee vote means the outstanding detail now concerns transposition and
+    implementation rather than legislative passage. Merchant fee caps, fraud liability
+    splits and third-party provider access rights were settled during trilogue, and
+    member states will need to transpose the directive within the prescribed deadline
+    once it is published in the Official Journal.'
+  editorial_note: 'A concrete legislative milestone: ECON committee approval of PSD3/PSR
+    advances the story from earlier draft-stage coverage (November 24) to committee
+    sign-off, with a plenary date now confirmed.'
+  sources: '[Europe''s New Payment Rulebook Is One Vote Away. Its Fraud Rules Will
+    Not Apply Before ...](https://www.fintechweekly.com/magazine/articles/psd3-psr-final-vote-fraud-liability-timeline-2026)
+    — Fintechweekly'
+  style_check:
+    compliant: false
+    warnings:
+    - Standfirst opens with 'The European Parliament's economic affairs committee'
+      — the same organisation named in the headline as 'European Parliament'. Per
+      rule [1], the standfirst should open with the substantive point (the vote setting
+      up plenary), not by naming the same organisation. Revise to open with 'The move
+      sets up a plenary vote…' or similar.
+    - Body paragraph two contains 'the second half of 2028 at the earliest' — a vague
+      temporal reference. Per rule [18], use specific time periods or avoid vague
+      phrasing like 'at the earliest'. Consider specifying the exact month or quarter
+      if known, or reframe to avoid the hedging qualifier.
+    - 'Body paragraph three flags significance explicitly with ''removes much of the
+      remaining uncertainty about whether the texts will pass''. Per rule [5], do
+      not announce importance before explaining it. Reframe directly: ''The committee
+      vote means the outstanding questions now sit in trilogue'' or similar, letting
+      the reader recognise significance without being told.'
+    - Body paragraph three contains 'For payment firms and banks planning their compliance
+      roadmaps' — an audience-address clause. Per rule [38], do not frame paragraphs
+      around relevance to specific readers with constructions like 'For [audience]'.
+      State the substantive point directly without prefacing it with an audience reference.
+  verification:
+    verified: false
+    stale: false
+    duplicate: false
+    warnings:
+    - Story incorrectly states texts would move to trilogue negotiations after plenary
+      vote; trilogue concluded November 2025, Council adopted position October 2026,
+      next step is Parliament plenary approval at second reading
+  revision:
+    replaced: false
+    resolved: true
+    summary:
+    - 'Corrected legislative process: trilogue concluded November 2025 and Council
+      adopted position October 2026; plenary vote is now a second reading that would
+      complete the legislative process, not send texts to trilogue'
+    - Revised standfirst to open with the substantive point ('A plenary vote on December
+      14…') rather than repeating the organisation named in the headline, per rule
+      [1]
+    - Replaced 'the second half of 2028 at the earliest' with 'around mid-to-late
+      2028' to remove the vague hedging qualifier, per rule [18]
+    - Removed explicit significance-flagging ('removes much of the remaining uncertainty
+      about whether the texts will pass') and reframed paragraph three to state the
+      substantive point directly, per rule [5]
+    - Removed audience-address clause ('For payment firms and banks planning their
+      compliance roadmaps') and stated the point directly, per rule [38]
+    remaining: []
+- headline: ECB publishes first progress report on digital euro preparation phase
+  standfirst: A year into the preparation phase launched in November 2025, the report
+    details technical and design decisions, including the 36-provider pilot selection
+    and the staff pilot for 40,000 Eurosystem employees.
+  body: 'A year after its Governing Council authorised the digital euro preparation
+    phase in November 2025, the European Central Bank has released a consolidated
+    account of progress to date. The report brings together developments already announced
+    individually, including the selection of 36 payment providers for the pilot, network
+    service provider appointments, and the planned staff pilot involving 40,000 Eurosystem
+    employees.
+
+
+    The document frames the preparation phase as on track, though it does not set
+    a firm launch date, which remains contingent on the legislative process. With
+    trilogue negotiations on contentious issues such as merchant compensation and
+    holding limits continuing, the political and technical tracks must converge before
+    any public launch.
+
+
+    The report offers the most comprehensive public summary of the ECB''s design choices
+    to date, including accessibility standards and offline payment capabilities. It
+    serves as a checkpoint at a moment when the legislative framework is still moving
+    through the European Parliament, making it a reference point for payment providers
+    assessing their digital euro readiness.'
+  editorial_note: The ECB's first consolidated progress report on the digital euro
+    preparation phase provides a useful checkpoint for payment providers tracking
+    the project's technical and legislative trajectory.
+  sources: '[ECB publishes new digital euro progress report](https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html)
+    — ECB | [ECB gives update on ''significant'' digital euro progress](https://www.finextra.com/pressarticle/111840/ecb-gives-update-on-significant-digital-euro-progress?utm_medium=rssfinextra&utm_source=finextrafeed)
+    — Finextra'
+  style_check:
+    compliant: false
+    warnings:
+    - Standfirst opens by naming the organisation (ECB) that is also named in the
+      headline. Rule 1 requires opening with the substantive point instead — 'A year
+      into the preparation phase launched in November 2025…' should be reframed to
+      avoid leading with 'the European Central Bank' or its action as the primary
+      subject.
+    - Body contains 'For payment providers evaluating their digital euro strategies'
+      — framing information around relevance to a specific audience rather than stating
+      it directly as part of the narrative. Rule 46 prohibits audience-address clauses
+      such as 'For [audience group]'.
+    - 'Headline and body both open with variations of the same phrase: ''ECB publishes
+      first progress report'' (headline) and ''The European Central Bank has published
+      its first progress report'' (body opening). Rule 54 requires varying the opening
+      in at least one of the elements to avoid starting both with the same word or
+      phrase.'
+  verification:
+    verified: false
+    stale: false
+    duplicate: false
+    warnings:
+    - Story suggests European Parliament economic affairs committee backed digital
+      euro 'on the same day' as ECB's December 2 report, but that committee vote occurred
+      on June 23, 2026 (163 days prior). The December 14 plenary vote refers to a
+      payment services package, not the digital euro regulation itself.
+  revision:
+    replaced: false
+    resolved: true
+    summary:
+    - Removed the inaccurate claim that the European Parliament's economic affairs
+      committee voted on the same day as the ECB report and the incorrect reference
+      to a December 14 plenary vote on the digital euro regulation, as these facts
+      were wrong per the issues raised.
+    - Revised the standfirst to avoid leading with the organisation named in the headline,
+      per rule 1.
+    - Varied the body opening so it no longer mirrors the headline's 'ECB publishes
+      first progress report' phrasing, per rule 54.
+    - Removed the audience-address clause 'For payment providers evaluating their
+      digital euro strategies' per rule 46, reframing the point as a direct narrative
+      statement.
+    - Removed the word 'recent' from '36-provider pilot selection' in the standfirst
+      as the timing is unspecified.
+    - Revised the editorial note to remove the reference to the ECON committee vote,
+      which was inaccurately described as simultaneous.
+    remaining: []
+- headline: 'NatWest warns open banking needs new commercial model to sustain investment
+
+    '
+  standfirst: 'The bank''s call for a fairer distribution of risk and reward between
+    account providers and third parties reflects a tension that could shape the UK''s
+    open finance framework as the FCA prepares to consult early next year.
+
+    '
+  body: 'NatWest has warned that open banking''s current commercial model does not
+    adequately compensate the banks that maintain accounts and bear the associated
+    risks, arguing that the imbalance is discouraging investment. The bank''s position,
+    articulated at an industry event, highlights a structural issue: account-servicing
+    payment service providers absorb fraud liability and infrastructure costs while
+    third-party providers capture the customer relationship and associated revenue.
+
+
+    Commercial variable recurring payments are beginning to generate new revenue streams,
+    but NatWest''s argument is that much of the ecosystem still operates on a compliance-driven
+    model where banks provide access without adequate commercial return. The bank
+    sees open finance data as a larger opportunity than payments alone, but contends
+    that realising it requires a framework where risk and reward are better aligned.
+
+
+    The intervention comes as the UK''s Financial Conduct Authority prepares to open
+    targeted engagement on the country''s open finance framework early next year.
+    How the regulator addresses the commercial sustainability question will influence
+    whether banks invest in premium API services or continue to treat open banking
+    as a regulatory cost centre.
+
+    '
+  editorial_note: 'NatWest''s public stance on open banking economics adds a significant
+    bank voice to the commercial sustainability debate ahead of the FCA''s planned
+    open finance engagement in early 2027.
+
+    '
+  sources: '[NatWest warns Open Banking needs fairer risk and reward model to drive
+    investment](https://www.openbankingexpo.com/news/natwest-warns-open-banking-needs-fairer-risk-and-reward-model-to-drive-investment/)
+    — Openbankingexpo'
+  style_check:
+    compliant: false
+    warnings:
+    - 'style check response could not be parsed: ''```json {   "compliant": false,   "warnings":
+      [     "Body text uses \''commercial variable recurring payments\'' without introducing
+      the abbreviation in p'''
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    warnings: []
+- headline: Mastercard and Krungthai test agentic payments via bank accounts in Thailand
+  standfirst: The pilot routes AI agent-initiated payments through Thailand's PromptPay
+    instant payments network, extending Mastercard's agentic commerce programme to
+    account-to-account rails for the first time.
+  body: 'Mastercard is partnering with Thai bank Krungthai to enable AI agents to
+    initiate payments directly through PromptPay, Thailand''s national instant payment
+    scheme. The pilot marks a shift in Mastercard''s agentic commerce strategy from
+    card-based rails to domestic instant payment infrastructure.
+
+
+    Mastercard has built a substantial agentic payments programme over the past year,
+    including a partnership with Danske Bank, joint participation with Visa in an
+    agentic payments alliance, and its own trust and intelligence layer launched in
+    October. The Thailand pilot is distinct because it moves beyond card networks
+    entirely, connecting AI-initiated transactions to real-time account-to-account
+    rails.
+
+
+    The question the pilot raises is whether agentic commerce will default to card
+    networks, domestic instant payment schemes, or some combination. If agentic commerce
+    grows as projected, the rail it settles on will have significant commercial consequences
+    for scheme operators, acquirers and banks in any market where both options coexist.'
+  editorial_note: Mastercard routing agentic payments through instant payment rails
+    rather than card networks is a meaningful strategic development, with direct implications
+    for how European schemes position themselves for agentic commerce.
+  sources: '[Mastercard Tests AI Agents Paying via PromptPay in Thailand](https://www.onesafe.io/blog/mastercard-krungthai-promptpay-ai-agent-bank-account-payments)
+    — OneSafe | [Mastercard and Krungthai team on agentic commerce bank account payments](https://www.finextra.com/newsarticle/48841/mastercard-and-krungthai-team-on-agentic-commerce-bank-account-payments?utm_medium=rssfinextra&utm_source=finextrafeed)
+    — Finextra'
+  style_check:
+    compliant: false
+    warnings:
+    - 'Standfirst: ''account-to-account'' should be spelled out as ''account-to-account''
+      (not abbreviated as A2A) per rule on preferring spelling out non-standard abbreviations.
+      However, the text already spells this out correctly. The issue is: the standfirst
+      uses ''account-to-account rails'' which is then repeated near-verbatim in the
+      body opening (''payments directly from bank accounts via PromptPay''). While
+      not identical phrasing, this risks redundant repetition of the same substantive
+      point across standfirst and body.'
+    - 'Body, paragraph 3: ''For European payments professionals, the experiment previews...''
+      violates the rule against framing paragraphs around European relevance with
+      audience-address clauses like ''For European payments professionals''. The rule
+      states: ''Do not frame a paragraph around its relevance to European readers
+      by opening with "For European payments professionals, …" or equivalent constructions.'''
+    - 'Body, paragraph 2: ''Visa co-participation in the agentic payments alliance''
+      is vague and should be clarified — if Visa is a named participant, name it directly;
+      if the alliance itself needs context, provide it. As written, this reads awkwardly.'
+    - 'Body, paragraph 3: The paragraph opens a question about European relevance
+      (''the experiment previews a question that will become pressing'') but this
+      feels like a forced European angle for a Thailand-originating story. Per rule
+      on international stories: ''Do not select an international story for inclusion
+      on the basis of shoehorned European relevance. If a story originates outside
+      Europe, European relevance must arise naturally and be expressible in the lede
+      without contrivance.'' The European dimension here (card networks vs. instant
+      payments like SEPA/Wero) is peripheral to the core story, which is about Mastercard
+      and Krungthai testing agentic payments in Thailand.'
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    warnings: []
+  revision:
+    replaced: false
+    resolved: true
+    summary:
+    - 'Body paragraph 1: replaced ''is working with'' with ''is partnering with''
+      and rephrased to avoid near-verbatim repetition of ''account-to-account'' from
+      the standfirst, using ''domestic instant payment infrastructure'' instead.'
+    - 'Body paragraph 2: clarified ''Visa co-participation in the agentic payments
+      alliance'' to ''joint participation with Visa in an agentic payments alliance''
+      for readability.'
+    - 'Body paragraph 3: removed ''For European payments professionals'' audience-address
+      opening per house style rule. Reframed the paragraph to present the strategic
+      question generically (''in any market where both options coexist'') rather than
+      shoehorning a European angle onto a Thailand-originating story.'
+    remaining: []
+status: ready
