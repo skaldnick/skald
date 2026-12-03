@@ -94,7 +94,8 @@ when the issue states clearly, with evidence, what the correct value is — an i
 only expresses uncertainty ("may not match", "could not confirm") is not evidence of
 what the right value is, and substituting your own guess risks replacing a correct fact
 with a wrong one. Leave those unchanged and note in "changes" that it could not be
-confirmed either way.
+confirmed either way. Never change a date to fit a weekday: the date comes from the
+source, and weekdays are checked and corrected automatically after this step.
 
 Respond with ONLY a single JSON object as your final message — no explanation, no
 preamble, no commentary, no code fences, before or after it:

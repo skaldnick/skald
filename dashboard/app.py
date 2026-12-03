@@ -195,6 +195,8 @@ def on_load_draft(beat: str):
                 sc_warnings = (s.get("style_check") or {}).get("warnings") or []
                 warning_md = "".join(f"\n\n⚠️ **Verification flagged:** {w}" for w in v_warnings)
                 warning_md += "".join(f"\n\n⚠️ **Style flagged:** {w}" for w in sc_warnings)
+            # Weekdays corrected mechanically (generator/dates.py), whatever else happened
+            warning_md += "".join(f"\n\n✓ **Weekday corrected:** {w}" for w in s.get("date_fixes") or [])
             sources = s.get("sources", "").strip()
             outputs += [
                 f"*Editorial note: {s.get('editorial_note', '').strip()}*{warning_md}",
