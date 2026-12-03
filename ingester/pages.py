@@ -14,7 +14,9 @@ URL), in page order, so newest first on a normal news page. Each of the first
 `max_links` is fetched like an article (ingester/article.py: honest User-Agent,
 robots.txt respected) and its title, date and text are taken from the page's
 own metadata. A release with no readable date is dropped, since the recency
-filter can't judge it. Only HTML pages work: listings built by JavaScript, and
+filter can't judge it, and so is one dated January 1: that's the date the
+extractor falls back to when it finds only a year (eg, a copyright line), seen
+on Beazley's pages. Only HTML pages work: listings built by JavaScript, and
 releases published only as PDFs, can't be read this way.
 """
 
@@ -31,11 +33,18 @@ from ingester.article import MAX_CHARS, TIMEOUT, USER_AGENT, _allowed
 DEFAULT_MAX_LINKS = 10
 
 
+HEADERS = {
+    "User-Agent": USER_AGENT,
+    # Multilingual sites (eg, AXA XL) otherwise serve some visitors another language
+    "Accept-Language": "en",
+}
+
+
 def _get(url: str) -> str | None:
     if not _allowed(url):
         print(f"  (robots.txt disallows {url})")
         return None
-    resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=TIMEOUT)
+    resp = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
     if resp.status_code != 200 or "html" not in resp.headers.get("Content-Type", ""):
         return None
     return resp.text
@@ -57,6 +66,8 @@ def _release(url: str, source_name: str) -> dict | None:
         published_dt = datetime.strptime(str(doc.get("date")), "%Y-%m-%d").replace(tzinfo=timezone.utc)
     except ValueError:
         return None
+    if (published_dt.month, published_dt.day) == (1, 1):
+        return None  # a year-only guess, not the release date
     text = (doc.get("text") or "").strip()
     if len(text) > MAX_CHARS:
         text = text[:MAX_CHARS].rsplit(" ", 1)[0] + " [...]"

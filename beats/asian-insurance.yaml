@@ -86,3 +86,11 @@ sources:
     name: Guy Carpenter
     tier: primary
     recency: working_day
+  # The page's own filter (insurance and reinsurance, Asia-Pacific) is applied
+  # by AXA XL's server, so the list is already regional
+  - type: page
+    url: https://axaxl.com/press-releases?businessunit=insurance,reinsurance&region=asia-pacific
+    link_pattern: https://axaxl\.com/press-releases/[^?]+
+    name: AXA XL
+    tier: primary
+    recency: working_day
