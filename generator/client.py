@@ -67,6 +67,18 @@ def load_recently_rejected(beat_name: str, days: int = 28) -> list[dict]:
     return [e for e in entries if e["date"] >= cutoff]
 
 
+def web_search_tool(beat_name: str, max_uses: int | None = None) -> dict:
+    """The web_search server tool, with the beat's excluded domains blocked so a
+    fact-check or replacement search can never surface them."""
+    tool = {"type": "web_search_20250305", "name": "web_search"}
+    if max_uses:
+        tool["max_uses"] = max_uses
+    blocked = beats.excluded_domains(beat_name)
+    if blocked:
+        tool["blocked_domains"] = blocked
+    return tool
+
+
 def cached_block(text: str) -> dict:
     """A system text block marked as a prompt-cache breakpoint. Caching is a
     prefix match, so whatever precedes this marker must be byte-identical
@@ -301,7 +313,7 @@ def save_draft(beat_name: str, data: dict) -> Path:
 def run_beat(beat_name: str) -> Path:
     """The full daily pipeline for one beat: fetch, filter, generate, style-check,
     verify, revise, save. Returns the saved draft's path."""
-    from ingester.fetcher import fetch_beat, filter_recent, filter_keywords, resolve_display_sources
+    from ingester.fetcher import fetch_beat, filter_excluded, filter_recent, filter_keywords, resolve_display_sources
     from generator.style_check import check_briefing
     from generator.verify import verify_briefing
     from generator.revise import revise_briefing
@@ -315,6 +327,7 @@ def run_beat(beat_name: str) -> Path:
     entries = filter_keywords(entries, beat_name)
     print(f"{len(entries)} entries after keyword filter")
     entries = resolve_display_sources(entries)
+    entries = filter_excluded(entries, beats.excluded_domains(beat_name))
 
     print("Generating briefing...")
     briefing, filtered_entries = generate_briefing(beat_name, entries)

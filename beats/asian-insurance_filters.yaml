@@ -1,0 +1,60 @@
+# Keyword filter config — edit and re-run tools/test_filters.py to see results.
+# Match is a case-insensitive substring; at least one keyword must appear in the
+# title or summary. Global keywords apply to every source unless it sets
+# passthrough: true; per-source keywords are added to (OR'd with) the global list.
+
+global:
+  # Asia-Pacific geography and regulators. Worldwide feeds (Reinsurance News,
+  # Artemis, Insurance Journal) only pass stories that mention the region.
+  keywords:
+    - Asia
+    - APAC
+    - Pacific
+    - Asean
+    - Australia
+    - New Zealand
+    - Hong Kong
+    - Singapore
+    - Japan
+    - China
+    - Chinese
+    - India
+    - Indonesia
+    - Malaysia
+    - Thailand
+    - Vietnam
+    - Philippine
+    - Korea
+    - Taiwan
+    - Macau
+    - Pakistan
+    - Bangladesh
+    - Sri Lanka
+    - Labuan
+    - Gift City
+    - Greater Bay Area
+    - Lloyd's Asia
+    - typhoon
+    - IRDAI
+    - APRA
+    - Monetary Authority of Singapore
+    - Insurance Authority
+    - Bank Negara
+    - OJK
+    - NFRA
+  exclude:
+    # Consumer-advice and personal-finance pieces, not trade news
+    - how to choose
+    - best travel insurance
+    - compare quotes
+
+sources:
+  # Already Asia-specific
+  Insurance Business Asia:
+    passthrough: true
+
+  # The regulator's whole English news feed: keep only insurance items
+  FSA Japan:
+    keywords:
+      - insurance
+      - insurer

@@ -17,11 +17,15 @@ MAX_TOKENS = 1024
 
 
 def _system_prompt(style_rules: list[dict]) -> str:
-    rules_text = "\n".join(f"- {r['rule']}" for r in style_rules)
+    # Numbered by each rule's stable id, so a warning's "rule [N]" points at the
+    # right entry in style_rules.yaml. Before 2026-12-03 the list was unnumbered
+    # and the model counted by position, which drifts from the ids once a rule
+    # is deleted (eg, payments ids 63, 71, 72).
+    rules_text = "\n".join(f"- [{r.get('id', '?')}] {' '.join(r['rule'].split())}" for r in style_rules)
     return f"""You are a copy editor checking a drafted story against this publication's house
-style rules. You will be given a story's headline, standfirst, body and editorial note.
-Check it against EVERY rule below and flag any breach, quoting the offending text and
-naming which rule it breaks.
+style rules. You will be given a story's headline, standfirst and body. Check them against
+EVERY rule below and flag any breach, quoting the offending text and naming the rule it
+breaks by its number in square brackets, eg, "rule [12]".
 
 ## House style rules
 {rules_text}
@@ -71,8 +75,10 @@ def check_story(story: dict, style_rules: list[dict], client: anthropic.Anthropi
     user_prompt = (
         f"Headline: {story.get('headline', '')}\n\n"
         f"Standfirst: {story.get('standfirst', '')}\n\n"
-        f"Body:\n{story.get('body', '')}\n\n"
-        f"Editorial note: {story.get('editorial_note', '')}"
+        f"Body:\n{story.get('body', '')}"
+        # No editorial note: it's an internal note to the editor, not copy, and
+        # checking it produced "remove the editorial note" warnings that the
+        # revise pass then acted on (2026-12-03 test run)
     )
     try:
         message = client.messages.create(

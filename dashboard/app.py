@@ -322,7 +322,12 @@ def on_load_proposed_rules(beat: str):
             tag += f" supersedes #{supersedes}"
             if supersedes in by_id:
                 tag += f': "{_rule_snippet(by_id[supersedes]["rule"])}"'
-        lines.append(f"{tag}] {r['rule']}")
+        # One rule per line: the textbox is split on newlines at save, so a
+        # rule's own line breaks (extract_learning writes block scalars) must
+        # be collapsed here. Before 2026-12-03 they weren't, and three-, four-
+        # and five-line rules were saved as that many fragmentary "rules"
+        # (payments rules 46-55 and 78-85).
+        lines.append(f"{tag}] {' '.join(r['rule'].split())}")
     return "\n".join(lines), ""
 
 
@@ -682,7 +687,7 @@ def on_regenerate(beat, *args):
         system=(
             f"You write concise briefing titles for a {beat_label} newsletter. "
             "Format: 4–8 words, semicolons separating topics. No quotes, no trailing punctuation. "
-            "Example: 'GoCardless profits; pay-by-bank friction; PSD3 delay'. "
+            "Example shape: 'Company results; regulator rule change; product delay', with the real names. "
             "Never editorialise about the feed itself (e.g. 'Thin feed', 'Quiet day') — describe the news, not the day."
         ),
         messages=[{"role": "user", "content": f"Generate a briefing title for these approved story headlines:\n\n{headlines_text}"}],

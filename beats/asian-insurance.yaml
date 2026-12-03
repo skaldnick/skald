@@ -1,0 +1,34 @@
+name: asian-insurance
+title: Asian Insurance
+description: Daily briefing on commercial insurance and reinsurance markets across
+  Asia-Pacific, including Australia and New Zealand.
+active: false
+# How prompts written in code describe the beat ("a {label} news briefing")
+label: Asia-Pacific (re)insurance
+# Hugo section on vikingmedia-site (site/content/<section>/)
+site_section: asian-insurance
+# Domains never used as a source. More can be added via the SKALD_EXCLUDE_DOMAINS
+# Actions secret (see generator/beats.py excluded_domains).
+exclude_domains: []
+
+sources:
+  # Trade press. The first three are worldwide feeds, narrowed to Asia-Pacific
+  # by the geography keywords in asian-insurance_filters.yaml
+  - url: https://www.reinsurancene.ws/feed/
+    name: Reinsurance News
+    tier: primary
+  - url: https://www.artemis.bm/feed/
+    name: Artemis
+    tier: primary
+  - url: https://www.insurancejournal.com/news/international/feed/
+    name: Insurance Journal
+    tier: primary
+  - url: https://www.insurancebusinessmag.com/asia/rss/
+    name: Insurance Business Asia
+    tier: primary
+
+  # Regulators (most Asian regulators' RSS feeds are dead or block automated
+  # readers; Google Alerts on the regulators' names cover the rest)
+  - url: https://www.fsa.go.jp/fsaEnNewsList_rss2.xml
+    name: FSA Japan
+    tier: regulatory

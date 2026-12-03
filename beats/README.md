@@ -12,6 +12,10 @@ label: string          # Optional. How prompts written in code describe the beat
                        # eg, "a {label} news briefing". Defaults to title
 site_section: string   # Optional. Hugo section on vikingmedia-site the beat
                        # publishes to (site/content/<section>/). Defaults to name
+exclude_domains: list  # Optional. Domains never used as a source, in feeds or in
+                       # web searches. The SKALD_EXCLUDE_DOMAINS Actions secret
+                       # (comma-separated) adds more without naming them in this
+                       # public repo; it applies to every beat
 
 sources:               # List of RSS/Atom feed URLs
   - url: string        # Feed URL

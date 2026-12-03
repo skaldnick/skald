@@ -10,7 +10,7 @@ from datetime import datetime
 import anthropic
 
 from generator import beats
-from generator.client import cached_block, log_cache_usage
+from generator.client import cached_block, log_cache_usage, web_search_tool
 
 MODEL = "claude-haiku-4-5-20251001"
 MAX_TOKENS = 1024
@@ -130,7 +130,7 @@ def verify_story(
     client: anthropic.Anthropic | None = None,
     today: str | None = None,
     recently_covered: list[dict] | None = None,
-    beat_label: str = "business",
+    beat_name: str | None = None,
 ) -> dict:
     """Fact-check a single story against the live web, and — if recently_covered is
     given — flag it as a likely duplicate of an already-published story. Returns
@@ -138,6 +138,11 @@ def verify_story(
     generation isn't blocked."""
     client = client or anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
     today = today or datetime.now().strftime("%B %-d, %Y")
+    beat_label = beats.label(beat_name) if beat_name else "business"
+    search_tool = (
+        web_search_tool(beat_name, MAX_SEARCHES) if beat_name
+        else {"type": "web_search_20250305", "name": "web_search", "max_uses": MAX_SEARCHES}
+    )
     user_prompt = (
         f"Headline: {story.get('headline', '')}\n\n"
         f"Body:\n{story.get('body', '')}\n\n"
@@ -161,7 +166,7 @@ def verify_story(
                 model=MODEL,
                 max_tokens=MAX_TOKENS,
                 system=[cached_block(system_text)],
-                tools=[{"type": "web_search_20250305", "name": "web_search", "max_uses": MAX_SEARCHES}],
+                tools=[search_tool],
                 messages=[{"role": "user", "content": user_prompt}],
             )
             log_cache_usage("verify", message)
@@ -186,10 +191,9 @@ def verify_briefing(briefing: dict, beat_name: str, recently_covered: list[dict]
     rather than overwriting them. Mutates and returns the briefing."""
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
     today = datetime.now().strftime("%B %-d, %Y")
-    beat_label = beats.label(beat_name)
     for story in briefing.get("stories", []):
         result = verify_story(
-            story, client=client, today=today, recently_covered=recently_covered, beat_label=beat_label,
+            story, client=client, today=today, recently_covered=recently_covered, beat_name=beat_name,
         )
         pre_existing = (story.get("verification") or {}).get("warnings") or []
         story["verification"] = {
