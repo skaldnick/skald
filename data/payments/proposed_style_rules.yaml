@@ -1,5 +1,3917 @@
 # Proposed style rules awaiting editorial review.
 # Populated automatically by tools/extract_learning.py (via GitHub Actions on push
-# to data/feedback/). Review and promote/edit in the dashboard's 'Proposed style
+# to data/payments/feedback/). Review and promote/edit in the dashboard's 'Proposed style
 # rules' section — accepted rules move to prompts/payments/style_rules.yaml.
-[]
+- date: '2026-05-11'
+  rule: 'Do not include the organisation or subject name in the headline when it also
+    appears
+
+    immediately as the first word of the headline. Keep the headline tight by leading
+    with
+
+    the action or development — eg, "Keel pivots from neobank to fintech infrastructure
+    play"
+
+    rather than "UK banking-as-a-service entrant Keel pivots from neobank to infrastructure
+    play".
+
+    Descriptive qualifiers that merely restate what is explained in the body (eg,
+    "UK
+
+    banking-as-a-service entrant") should be dropped from the headline unless they
+    add
+
+    essential disambiguation.'
+- date: '2026-05-11'
+  rule: 'Do not use "The [noun] is notable" or "The [noun] is the notable element
+    here" or
+
+    equivalent constructions that announce notability before making a substantive
+    point.
+
+    Write the substantive point directly.'
+  supersedes: 16
+- date: '2026-05-11'
+  rule: 'Do not select a story primarily about routine corporate programme activity
+    — such as
+
+    an accelerator cohort announcement, a startup competition shortlist, or an innovation
+
+    programme intake — unless the story contains a genuinely newsworthy element beyond
+
+    the programme itself (eg, an unexpected geographic shift, a major strategic pivot,
+    or
+
+    a notable participant). Routine cohort announcements from established programmes
+    are
+
+    not sufficiently newsworthy for inclusion.'
+- date: '2026-05-11'
+  rule: 'Do not cover a report, survey or white paper published by a UK incumbent
+    bank as a
+
+    story in its own right unless the report contains findings that are genuinely
+    novel,
+
+    statistically significant, or represent a material departure from the institution''s
+
+    prior public position. Advocacy documents and financial-wellbeing reports that
+    restate
+
+    known industry arguments do not qualify as news.'
+- date: '2026-05-11'
+  rule: 'When an international story is selected for its European relevance, the body
+    must
+
+    contain a substantive paragraph explicitly drawing out the European parallel or
+
+    implication — naming the specific European regulation, initiative or dynamic that
+
+    mirrors the international development. It is not sufficient to gesture at relevance
+
+    in the standfirst; the connection must be developed in the body.'
+  supersedes: 26
+- date: '2026-05-11'
+  rule: 'Do not end a story with an open-ended rhetorical question framed as an unresolved
+
+    strategic dilemma (eg, "Whether X reflects strategic insight or a retreat from
+    a
+
+    harder market remains to be seen") when a more analytical closing sentence can
+    be
+
+    written. Close with a direct analytical observation rather than deferring to an
+
+    unanswered question that leaves the reader without a conclusion.'
+- date: '2026-05-14'
+  rule: 'Do not use a court''s informal circuit name (eg, "Sixth Circuit") in a headline
+    or
+
+    standfirst without also identifying it as a US court. For a non-American audience,
+
+    replace informal circuit references with a plain descriptor — eg, "US court" in
+    the
+
+    headline, and "US Court of Appeals for the Sixth Circuit" on first reference in
+    the
+
+    body. The informal name alone is insufficiently clear to international readers.'
+- date: '2026-05-14'
+  rule: 'When a US regulatory body such as the CFPB is central to the story, spell
+    out its
+
+    full name on first use in the body — eg, "the Consumer Financial Protection Bureau
+
+    (CFPB)" — even if the abbreviation appears in the headline or standfirst. Do not
+
+    assume a non-American audience will recognise US agency acronyms without
+
+    explanation.'
+  supersedes: 29
+- date: '2026-05-14'
+  rule: 'Do not force a speculative or analytical conclusion onto the end of a news
+    story
+
+    when the factual account is already complete. A story does not need a meaningful
+
+    closing observation if none arises naturally from the facts; delete sentence-level
+
+    editorialising that stretches beyond what the source material supports. Close
+    where
+
+    the news ends.'
+- date: '2026-05-14'
+  rule: 'Do not append a broader comparative or editorial observation — such as "this
+
+    provides a case study in how a change of administration can stall data-sharing
+
+    regulation… a dynamic that has no direct parallel in the EU but illustrates the
+
+    political fragility of open finance mandates" — when it goes beyond what the
+
+    source material supports. Keep analytical closing sentences grounded in the
+
+    specific facts of the story; delete sentences that stretch toward general
+
+    political commentary unsupported by the source.'
+- date: '2026-05-15'
+  rule: 'When the sum of an acquisition or deal is undisclosed, do not write a sentence
+
+    about the deal''s size or value. Instead, note that the sum is undisclosed as
+    a
+
+    brief qualifier within another sentence — eg, "NAB has acquired Banked… for an
+
+    undisclosed sum" — and omit any standalone sentence that frames the story around
+
+    the deal''s size.'
+- date: '2026-05-15'
+  rule: 'Do not select stories about small, non-European markets (eg, Azerbaijan)
+    where
+
+    the development has no plausible relevance to European payments professionals.
+
+    Geographic proximity or novelty alone does not justify inclusion; the story must
+
+    have a clear connection to European market dynamics, regulation, or competitive
+
+    landscape.'
+- date: '2026-05-15'
+  rule: 'Do not remove a "sobering assessment for tokenisation advocates" or equivalent
+
+    analytical characterisation from the standfirst and place it in the body as a
+
+    lead sentence beginning "It is a sobering assessment…". If such a characterisation
+
+    belongs in the piece at all, place it in the standfirst; do not open a body
+
+    paragraph with "It is a [adjective] assessment…" or similar scene-setting
+
+    constructions.'
+- date: '2026-05-15'
+  rule: 'Do not open a paragraph with "This matters because…" or any equivalent
+
+    construction. Write the substantive point directly — eg, "The Bank of England
+    is
+
+    one of several major central banks… exploring whether tokenised settlement can
+
+    modernise post-trade infrastructure" — without a framing sentence that announces
+
+    why the paragraph matters before making its point.'
+  supersedes: 5
+- date: '2026-05-15'
+  rule: 'Do not introduce an acronym (eg, "DLT") in the headline or standfirst and
+    then
+
+    fail to spell it out on first use in the body. Even when an abbreviation appears
+
+    in the headline, the body must introduce the full form on first use —
+
+    eg, "distributed ledger technology (DLT)" — before using the abbreviation again.'
+  supersedes: 29
+- date: '2026-05-15'
+  rule: 'Do not open a paragraph with a construction such as "The deal is notable
+    less for
+
+    its size — undisclosed — than for what it represents." This violates the rule
+
+    against announcing notability (rule [16]) and uses a dash-introduced parenthetical
+
+    to relay a key fact (undisclosed sum) that belongs in an earlier sentence. Lead
+
+    directly with the substantive point.'
+  supersedes: 16
+- date: '2026-05-18'
+  rule: 'Do not include "published today", "released today", or any equivalent temporal
+
+    anchor in the opening sentence of the body. News is assumed to be current; the
+
+    qualifier adds nothing and weakens the lede. If the date is relevant, place it
+
+    later in the sentence or paragraph — eg, "announced on Monday (May 18)" — using
+
+    the specific date per rule [19] and [77]. The opening sentence should be as
+
+    direct and punchy as possible.'
+- date: '2026-05-18'
+  rule: 'Do not open the body with a sentence that announces why something is notable
+    or
+
+    significant rather than stating the news itself. A first sentence such as "BLIK''s
+
+    participation is notable because of its scale and penetration in Poland…" is not
+
+    news — it is commentary about the news. Lead with the substantive development
+
+    (what happened, who did it, what it means), not with a meta-observation about
+
+    why the item is worth reading.'
+  supersedes: 5
+- date: '2026-05-18'
+  rule: 'In headlines, prefer a short, well-recognised abbreviation for a central
+    bank or
+
+    regulator over its full name when space is at a premium and the abbreviation is
+
+    unambiguous to the target audience — eg, "BoE" rather than "Bank of England" in
+
+    a headline. Apply this only where the abbreviated form is widely recognised; do
+
+    not abbreviate obscure or regionally specific bodies.'
+- date: '2026-05-18'
+  rule: 'When editing a headline, standfirst and body for a story, ensure that the
+    most
+
+    newsworthy or audience-relevant angle appears in the headline, not buried in the
+
+    body. If the open banking or payments relevance is the key reason for selecting
+
+    the story, name it in the headline and standfirst, not only in the body.'
+- date: '2026-05-18'
+  rule: 'Do not open a paragraph with a sentence that frames the paragraph''s significance
+
+    before making its point — eg, "The significance is less about property itself
+
+    than about what it signals…" or "For open banking and open finance participants,
+
+    this matters in two ways:". Delete the framing sentence and lead directly with
+
+    the substantive claim.'
+  supersedes: 5
+- date: '2026-05-19'
+  rule: Do not select thought-leadership pieces or opinion-driven articles as news
+    stories. Only include items that report a concrete development, announcement,
+    decision, or data point. Thought-leadership content — where the primary value
+    is analytical framing rather than a news event — should be rejected.
+- date: '2026-05-19'
+  rule: Do not select stories that lack a clear open banking or payments angle. If
+    a story touches on adjacent topics (eg, gambling regulation, data policy) but
+    the open banking or payments dimension is peripheral rather than central, reject
+    it. The connection must be direct and substantive, not incidental.
+- date: '2026-05-19'
+  rule: Keep the standfirst concise and focused. It should capture the key point in
+    one sentence or at most two short sentences. Do not use the standfirst to rehearse
+    background context, list multiple implications, or restate what the body will
+    cover in detail.
+- date: '2026-05-19'
+  rule: Keep headlines concise. Remove descriptive qualifiers or prepositional phrases
+    that add length without adding essential information — eg, prefer "UK gambling
+    industry challenges open banking affordability checks" over "UK gambling industry
+    mounts legal challenge over open banking affordability checks". Choose the most
+    direct verb and cut supplementary framing.
+- date: '2026-05-19'
+  rule: Do not remove "This matters because…" language from the body by moving it
+    to the standfirst. Remove it entirely and write the substantive point directly
+    in the body paragraph, without any framing sentence that announces why the paragraph
+    is relevant.
+  supersedes: 5
+- date: '2026-05-19'
+  rule: 'Do not introduce a colon after a tension or contrast clause to split a sentence
+    into two parts when a full stop followed by a new sentence reads more cleanly.
+    For example, prefer "The case also exposes a practical tension. Open banking''s
+    value proposition depends partly on consumer consent and trust…" over "The case
+    also exposes a practical tension: open banking''s value proposition depends partly
+    on consumer consent and trust…".'
+- date: '2026-05-19'
+  rule: When the standfirst opens without naming the organisation from the headline
+    (per rule [1]), do not restate the organisation's name in the standfirst when
+    a pronoun or short descriptor suffices. For example, prefer "The new in-app feature
+    reflects…" over "Nationwide's new feature… is…" when Nationwide is already named
+    in the headline.
+- date: '2026-05-19'
+  rule: When an organisation is introduced in the body for the first time and its
+    national identity is not established by the surrounding passage, include a country
+    qualifier on first reference — eg, "UK bank Nationwide" rather than "Nationwide"
+    alone — to orient the reader without requiring them to infer the country from
+    context.
+- date: '2026-05-20'
+  rule: Avoid relative terms such as "last week", "this week", "yesterday", or similar.
+    Prefer an absolute reference — eg, "on May 14", "earlier in May", "in mid-May"
+    — so the story does not date badly and the reference is unambiguous.
+- date: '2026-05-20'
+  rule: Do not select a story on the grounds that a document or report has been published,
+    when the publication itself is the only news hook. A story must lead with a significant
+    finding, decision, or development contained in the document. The simple fact of
+    publication is not news.
+- date: '2026-05-20'
+  rule: Use a president's or head of state's full name (given name and surname) on
+    first reference — eg, "President Donald Trump" rather than "President Trump".
+    Apply the same principle to other named individuals where a full name is available.
+- date: '2026-05-20'
+  rule: 'Do not use a colon to split a cause-and-effect or direction-of-travel construction
+    into two halves within a single sentence when the point can be made as a single
+    continuous clause. For example, prefer "the administration clearly wants to lower
+    barriers for non-bank payment providers" over "the direction of travel is clear:
+    the administration wants to lower barriers for non-bank payment providers".'
+- date: '2026-05-20'
+  rule: Keep the standfirst concise and focused on the single most important point.
+    Remove secondary or supporting detail — such as how the combined entity was formed
+    or what each party brought to the deal — that belongs in the body. The standfirst
+    should not rehearse the mechanics of the transaction; it should name the key consequence
+    or significance in one tight sentence.
+  supersedes: 40
+- date: '2026-05-20'
+  rule: Do not open a sentence with "The scale of [noun] matters because…" or any
+    equivalent construction that announces why a data point is significant before
+    stating its significance. Remove the framing clause and write the substantive
+    point directly — eg, "The scale of the increase quantifies a cost pressure…" rather
+    than "The scale of the increase matters because it quantifies a cost pressure…".
+  supersedes: 5
+- date: '2026-05-20'
+  rule: When an organisation has not been identified by country in the surrounding
+    passage, include a country qualifier on first reference in the body — eg, "a private
+    equity-backed US embedded payments firm" rather than "a private equity-backed
+    embedded payments firm" — to orient the reader without requiring them to infer
+    the geography from context.
+- date: '2026-05-20'
+  rule: Express monetary amounts in headlines and standfirsts as a currency symbol
+    followed immediately by the value and unit suffix with no spaces — eg, $8tn, $2bn,
+    $500m, $100k, £700bn. Do not write out "billion", "million", etc. in headlines
+    or standfirsts, and do not insert spaces between the symbol, number, and suffix.
+  supersedes: 32
+- date: '2026-05-20'
+  rule: Do not describe a pattern as "now well established" or use similar phrases
+    that editorially characterise the novelty of a trend when the sentence can be
+    restructured to state the pattern directly. Prefer "The acquisition follows a
+    well established pattern of…" over "The acquisition follows a pattern now well
+    established in payments infrastructure:…", and avoid colon-introduced elaborations
+    of this kind.
+- date: '2026-05-21'
+  rule: 'Do not use "This is notable for two reasons" or any equivalent enumerated-notability
+
+    construction (eg, "This matters for three reasons", "The move is notable for two
+
+    reasons"). If multiple dimensions of a story are worth covering, state each point
+
+    directly in its own sentence or clause without a framing sentence that announces
+    the
+
+    count or notability of what follows. For example, prefer "The move extends Europe''s
+
+    regulated stablecoin market into a non-euro currency… Additionally, AllUnity''s
+
+    interest in agentic payments reflects…" over "The move is notable for two reasons.
+
+    First, it extends… Second, AllUnity''s interest…".'
+  supersedes: 11
+- date: '2026-05-21'
+  rule: 'Do not select a story primarily because it is a minor or routine product
+    launch by
+
+    a small or non-European company when the launch has no material significance for
+
+    European payments professionals. Only cover product launches that represent a
+
+    meaningful development — a new competitive dynamic, a regulatory implication,
+    a
+
+    significant market entrant, or a novel business model. Very minor product launches
+
+    should be rejected regardless of the company''s sector relevance.'
+- date: '2026-05-21'
+  rule: 'Do not select more than one story per edition that is primarily US-focused
+    with
+
+    limited or indirect European relevance. If the briefing already contains a US
+
+    story, additional US-centric stories should be rejected unless they have clear,
+
+    direct and substantial implications for European payments or open banking.'
+- date: '2026-05-21'
+  rule: 'In the standfirst, do not open by naming the organisation that is also named
+    in
+
+    the headline when a short descriptive reference or the product name can serve
+    as
+
+    the subject instead. For example, prefer "Guaranteed Payments underwrites…" (using
+
+    the product name) or "The German payments consultancy aims to…" (using a
+
+    descriptive phrase) over repeating the company name from the headline as the
+
+    standfirst''s grammatical subject.'
+  supersedes: 1
+- date: '2026-05-21'
+  rule: 'Do not open a body paragraph with a noun phrase followed by a colon-introduced
+
+    list of reasons or dimensions when the same information can be stated directly
+
+    in consecutive sentences. If a paragraph currently reads "The move is notable
+
+    for two reasons. First… Second…", recast it as direct consecutive sentences:
+
+    "The move extends… Additionally,…". Do not use "First" and "Second" as sentence
+
+    openers when "Additionally" or simple sequencing reads more naturally.'
+- date: '2026-05-22'
+  rule: 'Do not use Oxford commas in lists. Write "covering such areas as open banking
+    access,
+
+    fraud liability and strong customer authentication" rather than "covering such
+    areas as
+
+    open banking access, fraud liability, and strong customer authentication". Omit
+    the
+
+    serial comma before the final item in a list.'
+- date: '2026-05-22'
+  rule: 'Use the percentage symbol (%) rather than spelling out "per cent" or "percent"
+    in body
+
+    text. Write "more than 90% of open banking payment volume" not "more than 90 per
+    cent
+
+    of open banking payment volume".'
+  supersedes: 73
+- date: '2026-05-22'
+  rule: 'Do not select stories that have already been covered in a previous edition.
+    If a
+
+    development has already been reported in the briefing, reject any subsequent item
+
+    that covers the same news event without adding materially new information.'
+- date: '2026-05-22'
+  rule: 'Do not select stories about markets that have no plausible relevance to European
+
+    payments professionals. Geographic proximity or general fintech interest alone
+    does
+
+    not justify inclusion; the story must have a clear connection to European market
+
+    dynamics, regulation, or competitive landscape. For example, developments in the
+
+    Malaysian market are not sufficiently relevant for a European payments audience.'
+- date: '2026-05-22'
+  rule: 'The body''s opening sentence must use the full name of any individual or
+    organisation
+
+    being introduced, even if that full name already appears in the standfirst. The
+    body
+
+    must work as self-contained text; it cannot rely on the standfirst to have established
+
+    a name. For example, if the standfirst names "Pamela Fegan", the body''s first
+    sentence
+
+    must still open with "TrueLayer has hired Pamela Fegan…" rather than "Fegan…".'
+  supersedes: 7
+- date: '2026-05-22'
+  rule: 'Do not include editorial notes about information absent or unspecified in
+    the
+
+    announcement — eg, "Whether the Ireland CEO role is newly created or a replacement
+
+    was not specified in the announcement." If information is absent, simply omit
+    it;
+
+    do not flag its absence in the text. Replace such sentences with verified factual
+
+    content drawn from primary sources where available.'
+  supersedes: 24
+- date: '2026-05-22'
+  rule: 'When background detail about an individual''s previous roles is available
+    from an
+
+    official primary source (eg, a company press release), include it in the body
+    rather
+
+    than relying solely on secondary sources. Do not omit sourced biographical context
+
+    that adds substance to the story.'
+- date: '2026-05-22'
+  rule: 'When the standfirst names the individual from the headline alongside new
+    information
+
+    (eg, the organisation they join from), it may lead with that individual''s name
+    as
+
+    subject — this is an exception to rule [1] when the standfirst''s primary new
+
+    information concerns the person rather than the organisation. The standfirst may
+
+    open "Pamela Fegan joins as Ireland CEO from PTSB as TrueLayer signals…" rather
+
+    than restating TrueLayer as the subject.'
+- date: '2026-05-27'
+  rule: When a story contains a clear 'first' — the first time a product, company
+    or technology has done something — include that landmark in the headline. For
+    example, prefer "ChatGPT becomes first AI product to connect to bank accounts"
+    over "ChatGPT connects to US bank accounts, raising consent questions elsewhere".
+    Firsts are strong headline hooks and should not be buried.
+- date: '2026-05-27'
+  rule: The standfirst must focus on the single most important element of the story.
+    Do not load it with secondary context or subsidiary angles (such as a parallel
+    development in another country) that dilute the main point. If the core news is
+    OpenAI enabling ChatGPT to access bank data, the standfirst should state that;
+    it should not also introduce regulatory friction in Australia or elsewhere unless
+    that is the primary angle.
+- date: '2026-05-27'
+  rule: When a story originates in the US but is selected for its European relevance,
+    do not give a third country (eg, Australia) its own named paragraph framed as
+    "watching closely". If non-European context is included at all, generalise it
+    — eg, "Elsewhere in the world, industry figures and regulators are considering…"
+    — rather than singling out a specific non-European jurisdiction. The Australian
+    or other third-country angle should not be introduced in a way that obscures why
+    the story matters to European readers.
+  supersedes: 26
+- date: '2026-05-27'
+  rule: When including a US-originated story, frame it in terms of the broader or
+    global question it raises rather than leading with US-specific details. The US
+    context may be named, but the framing should not be US-centric — the opening should
+    orient a European reader toward the universal or European dimension of the story.
+- date: '2026-05-27'
+  rule: Do not use an em-dash or en-dash to introduce a list of examples mid-sentence
+    when "such as" or "or" integrates them more cleanly. For example, prefer "Traditional
+    responsible gambling tools rely on operator-side data such as deposit limits,
+    session length or self-exclusion registers" over "Traditional responsible gambling
+    tools rely on operator-side data — deposit limits, session length, self-exclusion
+    registers".
+  supersedes: 67
+- date: '2026-05-27'
+  rule: Do not end a story body by listing the specific named bodies or frameworks
+    that "will need to reconcile" a tension when the list adds padding rather than
+    precision. If the institutional detail has not been developed in the body, name
+    only the general framework — eg, "The UK's evolving framework will need to reconcile
+    these competing dynamics" — rather than enumerating bodies (eg, "the FCA's open
+    banking oversight, the Gambling Commission's affordability proposals and the PSR's
+    fraud rules") that have not been introduced earlier in the piece.
+- date: '2026-05-27'
+  rule: When a story has a European comparative dimension that is central to its relevance,
+    place the paragraph drawing out that European parallel or comparison immediately
+    after the opening news paragraph, not at the end of the piece. The European angle
+    should be established early so the reader understands why the story has been selected;
+    do not bury it as a concluding observation.
+- date: '2026-05-27'
+  rule: Do not select stories that have no clear relevance to a European payments
+    or open banking audience. Stories from non-European markets that touch on adjacent
+    regulatory or fintech topics but lack a direct or plausible connection to European
+    dynamics, regulation or competitive landscape should be rejected.
+- date: '2026-05-28'
+  rule: In the standfirst, prefer the simple present tense ("argues", "aims", "signals")
+    over the present perfect or past tense ("has argued", "has launched") when describing
+    a named individual's or organisation's stated position or action. The standfirst
+    should read as a live, present-tense summary rather than a historical report.
+- date: '2026-05-28'
+  rule: Do not open a paragraph with a construction that announces what the move is
+    "notable less for … than for". Remove the notability framing entirely and lead
+    directly with the substantive point — eg, begin with the consequential observation
+    ("Having launched its pay-by-bank product last week, Plaid is now building…")
+    rather than a sentence that first dismisses one reading before introducing the
+    real point.
+  supersedes: 16
+- date: '2026-05-28'
+  rule: 'The standfirst should be a tight, single-sentence summary that names the
+    subject and its key consequence or significance — not a rephrased version of the
+    body''s opening sentence. When the original draft uses the standfirst as an expanded
+    lede and places the named subject and action in the body''s first sentence, invert
+    them: move the concise summary up to the standfirst and use the fuller explanatory
+    sentence as the body opener. The body opener should then carry the detail (who
+    is behind it, how it works, what it replaces) that the standfirst omits.'
+  supersedes: 7
+- date: '2026-05-29'
+  rule: Do not repeat the subject's name or a key figure from the headline in the
+    standfirst when a pronoun, short descriptor, or the product/fund name can serve
+    as the subject instead. The headline and standfirst work as a pair; repetition
+    of proper nouns or specific figures (eg, "Mouro Capital", "$400m") across both
+    is unnecessary. Use a descriptive substitute — eg, "The fund is targeting…" rather
+    than "Mouro Capital has closed a $400m fund targeting…".
+  supersedes: 1
+- date: '2026-05-29'
+  rule: Do not write a sentence that explicitly frames the significance or practical
+    relevance of a point before stating it — eg, "The practical significance is in
+    the settlement layer." Delete such framing sentences and lead directly with the
+    substantive claim.
+- date: '2026-05-29'
+  rule: Do not include sentences in the body that explicitly justify why a story or
+    development is relevant to the payments sector — eg, "making it directly relevant
+    to the payments sector." All stories selected for the briefing are assumed to
+    be relevant; the connection should be self-evident from the content. Remove such
+    justification clauses.
+- date: '2026-05-29'
+  rule: Do not select stories that are long-read analysis or opinion pieces rather
+    than news. Only include items that report a concrete development, announcement,
+    decision, or data point. Source material that is primarily analytical or editorial
+    in form should be rejected even if the topic is relevant.
+- date: '2026-05-29'
+  rule: Do not select stories where the news event involves a trivially small amount
+    of capital or is otherwise too minor to be significant for the target audience.
+    Stories about very small funding rounds or inconsequential financial developments
+    should be rejected on grounds of significance.
+- date: '2026-05-29'
+  rule: Do not use an em-dash to introduce a trailing clause at the end of a sentence
+    when a full stop followed by a new sentence reads more cleanly. For example, prefer
+    "Publishing detailed good and poor practice is typically a precursor to enforcement.
+    Firms that cannot demonstrate alignment with this guidance will find it difficult
+    to argue they were unaware of expectations." over "Publishing detailed good and
+    poor practice is typically a precursor to enforcement — firms that cannot demonstrate
+    alignment with this guidance will find it difficult to argue they were unaware
+    of expectations."
+- date: '2026-05-29'
+  rule: In the standfirst, prefer "good and bad practice" over "good and poor practice"
+    when describing a regulator's findings. Use plain, direct language rather than
+    the regulator's own euphemistic phrasing where a clearer alternative exists.
+- date: '2026-05-29'
+  rule: Use an en-dash without spaces for year ranges abbreviated to two digits —
+    eg, "2021–22" not "2021–2022" or "2021-2022" — when the range falls within the
+    same century and the abbreviated form is unambiguous.
+- date: '2026-06-01'
+  rule: 'Do not use "has announced" to introduce a company''s plans or actions. Prefer
+    a direct verb
+
+    that describes the action itself — eg, "Visa is planning to invest" rather than
+    "Visa has
+
+    announced plans to invest", or "TrueLayer has acquired" rather than "TrueLayer
+    has announced
+
+    the acquisition of". The announcement framing is usually redundant; state what
+    the company
+
+    is doing directly.'
+- date: '2026-06-01'
+  rule: 'Do not open a paragraph with an evaluative scene-setter such as "This is
+    a strategically
+
+    significant move for…" or "This is a practical step in…" when the paragraph can
+    open
+
+    directly with the substantive point. Remove the framing sentence and lead with
+    the
+
+    observation or analysis itself.'
+  supersedes: 5
+- date: '2026-06-01'
+  rule: 'When a trailing parenthetical or appositive clause at the end of a sentence
+    restates or
+
+    qualifies the main clause, restructure the sentence so the qualifying element
+    is integrated
+
+    naturally rather than appended after a colon or dash. For example, prefer "The
+    deal gives
+
+    TrueLayer the ability to offer deferred payment alongside instant debit at checkout,
+
+    something its pay-by-bank rails have lacked" over "The deal gives TrueLayer something
+    its
+
+    pay-by-bank rails have lacked: the ability to offer deferred payment alongside
+    instant debit
+
+    at checkout."'
+- date: '2026-06-01'
+  rule: 'Spell out "know your customer" in full on first use rather than using the
+    abbreviation "KYC"
+
+    without introduction — eg, "know-your-customer and anti-money laundering checks"
+    rather than
+
+    "KYC and anti-money laundering checks" on first reference. Apply the standard
+
+    spell-out-on-first-use rule and introduce the abbreviation in parentheses only
+    if it recurs.'
+- date: '2026-06-01'
+  rule: 'Do not use "earlier this week" as a temporal reference. Use a more precise
+    relative term
+
+    such as "last week" or, where available, a specific date. Avoid all relative temporal
+
+    references that tie the story to a particular publication day.'
+  supersedes: 17
+- date: '2026-06-01'
+  rule: 'When a final sentence in a paragraph is a qualifying or explanatory elaboration
+    of the
+
+    preceding sentence, prefer separating it with a full stop rather than a semicolon
+    when the
+
+    two ideas are closely related but independently readable. For example, prefer
+    "Whether banks
+
+    and fintechs adopt LEIs at sufficient scale to make this work commercially is
+    the open
+
+    question. LEI uptake among SMEs has historically been low…" over "Whether banks
+    and fintechs
+
+    adopt LEIs at sufficient scale to make this work commercially is the open question;
+    LEI
+
+    uptake among SMEs has historically been low…"'
+- date: '2026-06-01'
+  rule: 'When an abbreviation such as "LEI" or "BNPL" is introduced in the standfirst
+    or headline,
+
+    the body must still spell out the full form on first use in the body text — eg,
+    "legal
+
+    entity identifiers (LEIs)" — before using the abbreviation again. Do not rely
+    on the
+
+    standfirst or headline to cover the body''s first use.'
+- date: '2026-06-02'
+  rule: Avoid Latin words and phrases in body text. In particular, do not use "via"
+    — replace it with "through", "using", "with" or another plain English equivalent
+    depending on context.
+- date: '2026-06-02'
+  rule: Do not use "has announced plans to" or "has announced it will" to introduce
+    a company's actions. Prefer a direct present-continuous or simple-present construction
+    that describes what the company is doing — eg, "OpenPayd is planning to list"
+    rather than "OpenPayd has announced plans to list". The announcement framing is
+    redundant; state the action directly.
+  supersedes: 58
+- date: '2026-06-02'
+  rule: Initialisms that can be read as a word should be spelled with an initial capital
+    only, not in all-caps — eg, "Spac" not "SPAC", "Reit" not "REIT", "Fifa" not "FIFA",
+    "Unesco" not "UNESCO". Follow established convention for terms where mixed-case
+    or all-caps is standard — eg, "SaaS", "BaaS" remain as conventionally written.
+    Apply this to both body text and headlines.
+- date: '2026-06-02'
+  rule: Do not open a paragraph with "The [noun] is notable for several reasons" or
+    any equivalent enumerated-notability construction. Remove the framing sentence
+    entirely and lead directly with the substantive points in consecutive sentences.
+- date: '2026-06-02'
+  rule: Do not append "not just card ones" or equivalent contrasting tail-clauses
+    to a standfirst when the contrast is implicit in the main clause. Keep the standfirst
+    tight by removing trailing contrasts that restate what the main clause already
+    implies.
+- date: '2026-06-02'
+  rule: 'Do not select stories that are too small or minor to be significant for the
+    target audience of European payments professionals. Apply a significance threshold:
+    if a story would not materially affect or interest a senior European payments
+    professional, reject it regardless of topic relevance.'
+- date: '2026-06-03'
+  rule: When writing a headline, lead with the most newsworthy or audience-relevant
+    angle — typically the competitive or market consequence — rather than the procedural
+    or regulatory event. For example, prefer "UK Payments Initiative launches new
+    rival to Visa and Mastercard" over "FCA welcomes UKPI launch as open banking scheme
+    goes live". The regulatory endorsement is supporting detail; the competitive disruption
+    is the news.
+- date: '2026-06-03'
+  rule: When an organisation is introduced for the first time in the body, do not
+    place its descriptive identifier (eg, "the industry body formed to commercialise
+    open banking payments in the UK") in a leading appositive before the name. Instead,
+    introduce the organisation by name first, then add the descriptive clause in a
+    subordinate or relative clause later — eg, "UKPI, which was formed to commercialise
+    open banking payments in the UK, has framed…" rather than "UKPI, the industry
+    body formed to commercialise open banking payments in the UK, went live…".
+- date: '2026-06-03'
+  rule: Do not use an em-dash or en-dash to introduce a non-restrictive relative or
+    defining clause mid-sentence when commas integrate it more cleanly. For example,
+    prefer "Agentic payments, where AI systems act autonomously to make purchases
+    or settle obligations, have been a talking point…" over "Agentic payments — where
+    AI systems act autonomously to make purchases or settle obligations — have been
+    a talking point…".
+- date: '2026-06-03'
+  rule: Do not use an em-dash or en-dash to introduce a parenthetical relative clause
+    mid-sentence when a comma-enclosed relative clause reads more naturally. For example,
+    prefer "Absolute Payment Solutions' accreditation as a Bacs service provider,
+    which is a relatively scarce licence, gives XFolio…" over "Absolute Payment Solutions'
+    accreditation as a Bacs service provider — a relatively scarce licence — gives
+    XFolio…".
+- date: '2026-06-03'
+  rule: In the standfirst, when the headline names a specific organisation, replace
+    the indefinite article ("A Paris-based treasury technology firm") with the definite
+    article ("The Paris-based treasury technology firm") to signal that the descriptive
+    phrase refers to the specific entity already identified in the headline.
+- date: '2026-06-03'
+  rule: Do not open the standfirst by naming the organisation from the headline when
+    a descriptive noun phrase (eg, "The account-to-account payments scheme") can serve
+    as the subject instead, in keeping with rule [1]. Use the definite article plus
+    a descriptive noun phrase to refer back to the subject established in the headline
+    without repeating the proper noun.
+  supersedes: 1
+- date: '2026-06-04'
+  rule: When a story has already been covered in a previous edition and new developments
+    make a different angle the real news, reframe the headline and standfirst to focus
+    on the new angle rather than re-leading with the already-reported development.
+    For example, if the UKPI launch has already been covered, lead with GoCardless
+    becoming the first active participant rather than repeating the scheme launch
+    as the headline news.
+- date: '2026-06-04'
+  rule: Do not open a paragraph with "The significance is less about X and more about
+    Y" or any equivalent construction that announces what the significance is before
+    making the substantive point. Remove the framing sentence entirely and lead directly
+    with the substantive claim — eg, "Stablecoin settlement can reduce the number
+    of intermediaries…" rather than "The significance is less about crypto adoption
+    and more about settlement optionality."
+  supersedes: 5
+- date: '2026-06-04'
+  rule: Do not open a paragraph with "This is a notable reference case for…" or equivalent
+    constructions that announce notability before making the substantive point. Remove
+    the framing sentence and lead directly with the substantive observation — eg,
+    "Government payments are high-volume, low-margin transactions…" rather than "This
+    is a notable reference case for pay-by-bank in the UK."
+- date: '2026-06-04'
+  rule: Do not open a paragraph with "[Subject]'s appointment is also significant
+    competitively" or any equivalent construction that announces competitive significance
+    before making the substantive point. Remove the framing clause and lead directly
+    with the substantive claim — eg, "Adyen has been building out its open banking
+    capabilities…" rather than "Adyen's appointment is also significant competitively.
+    The company has been building out…".
+- date: '2026-06-04'
+  rule: When an abbreviation is used in the standfirst but the full name appears in
+    the headline, the body must still spell out the full name on first use in the
+    body text before using the abbreviation. For example, if the headline reads "UK
+    Government Digital Service picks Adyen…" and the standfirst uses "GDS", the body
+    must open with "The UK's Government Digital Service" on first reference rather
+    than "GDS". Do not rely on the headline or standfirst spelling to cover the body's
+    first use.
+- date: '2026-06-04'
+  rule: When an abbreviation is well-known enough to be used without introduction
+    in the standfirst, it may appear there without a spell-out. The body, however,
+    must still spell out the full form on first use — eg, the standfirst may read
+    "GDS's appointment of Adyen…" while the body opens "The UK's Government Digital
+    Service has selected Adyen…". This is an application of rule [29] to cases where
+    the standfirst uses a shortened or initialised form of the headline subject.
+- date: '2026-06-04'
+  rule: When a story is selected for a news briefing but the development it covers
+    is a reiteration of a previously reported position rather than a new direction,
+    decision or concrete step, reject it. A story must add materially new information
+    — a new announcement, a changed position, a concrete action — not merely restate
+    or reinforce something already reported.
+- date: '2026-06-04'
+  rule: When an introductory note or framing sentence begins "This matters because
+    UKPI has been discussed primarily as…" or equivalent scene-setting that explains
+    why a development matters before making its point, remove it. Lead with the substantive
+    claim directly — eg, "The launch of a functioning commercial framework, rather
+    than just a governance structure, is the step that turns it into something merchants
+    and payment service providers can actually build on."
+- date: '2026-06-04'
+  rule: When a headline covers a development that has already been reported in a previous
+    edition, reframe the headline to lead with the genuinely new element — eg, the
+    first named participant or provider — rather than the already-reported launch
+    or scheme creation. The first provider going live is news even if the scheme launch
+    itself was previously covered.
+- date: '2026-06-04'
+  rule: When the standfirst must avoid repeating the organisation name from the headline
+    (per rule [1]) but the abbreviation of that organisation is already well known
+    to the target audience, the standfirst
+- date: '2026-06-05'
+  rule: Do not use company suffixes such as "Plc", "Ltd", "Inc", "BV", "GmbH", "SA",
+    or similar legal-entity designators in company names in body text, headlines or
+    standfirsts. Use the plain trading name only — eg, "Xryma" not "Xryma Plc".
+  supersedes: 59
+- date: '2026-06-05'
+  rule: Prefer plain English over latinate or formal vocabulary where a simpler alternative
+    exists. For example, prefer "make worse" over "compound" when describing how one
+    problem adds to another.
+- date: '2026-06-05'
+  rule: Do not open a sentence with a construction that announces an action's arrival
+    or occurrence as the news before making the substantive point — eg, "Enforcement
+    action was widely expected but its arrival matters nonetheless." Remove the scene-setting
+    clause and lead directly with the substantive signal or consequence. For example,
+    prefer "While expected, these enforcement actions signal…" over "Enforcement action
+    was widely expected but its arrival matters nonetheless. It signals…".
+- date: '2026-06-05'
+  rule: Do not open a paragraph with a sentence whose sole function is to assert that
+    an observation "carries weight" or is significant because of who made it — eg,
+    "The observation carries weight coming from one of Europe's largest corporates."
+    Remove such framing sentences and lead directly with the substantive analytical
+    point that follows.
+- date: '2026-06-05'
+  rule: When an acquisition or investment date is known and material to context, include
+    it on first reference — eg, "since acquiring Aiia in 2021" rather than "since
+    acquiring Aiia". Add the year where it is available and adds precision.
+- date: '2026-06-08'
+  rule: When the undisclosed nature of deal terms is not essential to the opening
+    paragraph, move the disclosure sentence to the end of the body rather than placing
+    it in the opening paragraph. The lede should focus on the substantive development;
+    a brief note that financial terms were not disclosed belongs at the close of the
+    piece.
+- date: '2026-06-08'
+  rule: 'Do not use a colon to introduce a noun phrase that labels or names a concept
+    already described in the same sentence. Instead, restructure so the label or key
+    phrase is integrated grammatically — eg, "the deal addresses the operational burden
+    of reconciling high-volume, multi-currency transaction flows, which is a persistent
+    pain point" rather than "the deal addresses a persistent pain point: the operational
+    burden of reconciling high-volume, multi-currency transaction flows".'
+- date: '2026-06-08'
+  rule: Do not open a paragraph with "The move is notable less for X than for what
+    it represents about Y" or any equivalent construction that dismisses one reading
+    before introducing the real point. Remove the framing sentence entirely and lead
+    directly with the substantive observation — eg, "Large banks have long had direct
+    integrations with network services such as Mastercard Move" rather than "The move
+    is notable less for its novelty than for what it represents about how cross-border
+    payment capabilities are being distributed."
+- date: '2026-06-08'
+  rule: When writing a date reference in body text, use "on June 8" rather than "June
+    8" alone — include the preposition "on" before a specific date.
+- date: '2026-06-09'
+  rule: Do not select stories that are primarily a quote or statement by an individual
+    turned into a news item. A story must report a concrete development, announcement,
+    decision, or data point. If the only news hook is a notable quote or opinion expressed
+    by someone, reject it.
+- date: '2026-06-09'
+  rule: Do not select stories from non-European markets that lack sufficient relevance
+    to a European payments or open banking audience. If the connection to European
+    dynamics, regulation or competitive landscape is too indirect or peripheral to
+    justify inclusion, reject the story.
+- date: '2026-06-09'
+  rule: When adding a qualifying or contextual detail (such as how a system was built)
+    to an existing sentence, integrate it as a co-ordinate clause with "and" rather
+    than creating a new sentence. For example, prefer "It covers Lloyds' full retail
+    and business customer base of 28 million accounts and was built in-house" over
+    splitting the information across two sentences when the detail is brief and closely
+    related to the preceding clause.
+- date: '2026-06-10'
+  rule: 'Do not open a paragraph with "For European payments firms, …" or "For European
+    payments
+
+    professionals, …" or any equivalent audience-address construction that frames
+    the
+
+    paragraph''s relevance before making its substantive point. Remove the framing
+    sentence
+
+    and lead directly with the content — eg, "Payoneer holds licences across multiple
+    EU
+
+    jurisdictions…" rather than "For European payments firms, the combination is worth
+
+    watching. Payoneer holds licences…".'
+  supersedes: 42
+- date: '2026-06-10'
+  rule: 'In the standfirst, when the headline names a specific organisation, do not
+    repeat that
+
+    organisation''s proper name as the grammatical subject of the standfirst. Instead,
+    use
+
+    a short descriptive noun phrase (eg, "The UK bank", "The Paris-based firm") with
+    the
+
+    definite article, so the standfirst refers back to the headline subject without
+
+    restating the proper noun. For example, prefer "The UK bank is embedding Stripe''s
+
+    payment technology…" over "Lloyds Banking Group is embedding Stripe''s payment
+
+    technology…" when "Lloyds" already appears in the headline.'
+  supersedes: 1
+- date: '2026-06-11'
+  rule: 'Do not open a paragraph with "For European payments professionals, …" or
+    any equivalent
+
+    audience-address construction that frames the paragraph''s relevance before making
+    its
+
+    substantive point. Remove the framing clause and lead directly with the content
+    — eg,
+
+    "The development sharpens a question that PSD3…" rather than "For European payments
+
+    professionals, the development sharpens a question that PSD3…".'
+- date: '2026-06-11'
+  rule: 'Do not use the initialisation "PSPs" in body text when "payment service providers"
+    has
+
+    not yet been spelled out in the same piece, or when the abbreviation will not
+    recur.
+
+    Apply the standard spell-out-on-first-use rule: write "payment service providers"
+    in
+
+    full on first reference, introducing "(PSPs)" in parentheses only if the abbreviation
+
+    is used again later in the same piece.'
+- date: '2026-06-11'
+  rule: 'Do not use Oxford commas in lists within body text. For example, write "agents
+    that
+
+    continuously optimise treasury positions, auto-switch financial products or trigger
+
+    payments" rather than "agents that continuously optimise treasury positions,
+
+    auto-switch financial products, or trigger payments". Omit the serial comma before
+
+    the final item in a list.'
+- date: '2026-06-11'
+  rule: 'Do not write "The timing is notable" or any equivalent construction that
+    announces
+
+    the significance of timing before making the substantive point. Remove the framing
+
+    clause entirely. If the connection to a concurrent development is worth noting,
+    state
+
+    it directly — eg, "This is the second news item today, after the Visa-OpenAI
+
+    announcement, to force the question of…" rather than "The timing is notable: this
+    is
+
+    the second publication in a week…".'
+- date: '2026-06-11'
+  rule: 'In the standfirst, when an individual is named in the headline, do not repeat
+    their
+
+    full name in the standfirst — use only their surname. For example, prefer "The
+    open
+
+    banking infrastructure provider has hired Danziger from…" rather than "The open
+
+    banking infrastructure provider has hired Gil Danziger from…" when the full name
+
+    already appears in the headline.'
+- date: '2026-06-11'
+  rule: 'Do not include sentences that speculate about whether a role is newly created
+    or a
+
+    replacement when that information is not available from the source. If the information
+
+    is absent, simply omit it; do not flag its absence or speculate about it. This
+    applies
+
+    even when framed as uncertainty — eg, do not write "The source does not indicate
+
+    whether this is a newly created role or a replacement."'
+  supersedes: 24
+- date: '2026-06-11'
+  rule: 'When background information about a predecessor in a role (eg, a previous
+    CTO) is
+
+    not available from any source, do not mention the possibility of a predecessor
+    at all.
+
+    If the previous holder of a role is unknown, treat the appointment as straightforward
+
+    and move directly to what is known about the appointee and their new responsibilities.'
+- date: '2026-06-12'
+  rule: 'On first use in the body, introduce an organisation''s full name before using
+    its
+
+    abbreviation, even when the abbreviation appears in the standfirst or is used
+
+    possessively in the original draft. For example, write "The European Third Party
+
+    Providers Association (ETPPA) has warned…" rather than opening with "The ETPPA''s
+
+    intervention…" before the full name has been established. The body must be
+
+    self-contained and cannot rely on the standfirst to have introduced the
+
+    organisation.'
+- date: '2026-06-12'
+  rule: 'Do not open a paragraph with a framing sentence whose sole function is to
+
+    characterise the preceding point as "not abstract", "not new" or similar
+
+    meta-commentary before making the substantive elaboration. Remove the framing
+
+    sentence and lead directly with the substantive content. For example, prefer
+
+    "PISPs have built business models on the right to initiate payments…" over
+
+    "The concern is not abstract. PISPs have built business models…".'
+- date: '2026-06-12'
+  rule: 'Do not open a paragraph with "The timing matters" or any equivalent construction
+
+    that announces the significance of timing before making the substantive point.
+
+    Remove the framing clause entirely and lead directly with the substantive
+
+    development — eg, "The digital euro regulation is moving through the EU legislative
+
+    process…" rather than "The timing matters. The digital euro regulation is moving…".'
+- date: '2026-06-12'
+  rule: 'Do not use an em-dash or en-dash to introduce a trailing resultative or additive
+
+    clause at the end of a sentence when a comma integrates it more cleanly. For
+
+    example, prefer "banks must either hold significantly larger liquidity buffers
+    or
+
+    invest in real-time cash position monitoring, both of which carry cost" over
+
+    "banks must either hold significantly larger liquidity buffers or invest in
+
+    real-time cash position monitoring — both of which carry cost".'
+- date: '2026-06-15'
+  rule: 'Do not use "announced on [date]" as the grammatical framing when introducing
+    a company''s
+
+    action in the opening sentence. Lead with what the company has done — eg, "ACI
+    Worldwide
+
+    has agreed a deal to power…" — and move the announcement date into a parenthetical
+    in
+
+    the following sentence — eg, "The deal, announced today (June 15), positions…".
+    The
+
+    action itself, not the announcement, should be the grammatical subject of the
+    lede.'
+- date: '2026-06-15'
+  rule: 'Do not open a paragraph with "For the broader market, …" or "For the broader
+    market,
+
+    the deal underscores…" or any equivalent audience-framing construction. Remove
+    the
+
+    introductory phrase and begin directly with the substantive point — eg, "The deal
+
+    underscores that instant payments infrastructure is becoming a competitive battleground
+
+    in its own right" rather than "For the broader market, the deal underscores…".'
+- date: '2026-06-15'
+  rule: 'Avoid vague references to previous acquisitions such as "earlier this year".
+    When a
+
+    specific acquisition is known and the date is available, name both the target
+    company
+
+    and the month — eg, "the company''s acquisition of Talon.One in April" rather
+    than
+
+    "the company''s acquisition earlier this year".'
+  supersedes: 17
+- date: '2026-06-15'
+  rule: 'Do not introduce a pattern with a colon-introduced elaboration such as "a
+    pattern
+
+    visible across the payments industry: processors are moving…". Instead, integrate
+
+    the description directly into the sentence — eg, "a pattern of processors moving
+
+    up the value chain…" — without the colon.'
+- date: '2026-06-15'
+  rule: 'Do not use Oxford commas in lists within body text. For example, write "Conversion
+
+    rates, user willingness to share bank data with social media platforms and the
+
+    reliability of bank-held age data" rather than "Conversion rates, user willingness
+
+    to share bank data with social media platforms, and the reliability of bank-held
+    age
+
+    data". Omit the serial comma before the final item in a list.'
+- date: '2026-06-16'
+  rule: 'Do not select a story that has already been covered in a previous edition
+    unless it adds
+
+    materially new information — a new announcement, a changed position, a concrete
+    new
+
+    development, or a significant new angle. A story that merely restates or marginally
+
+    advances a previously reported item should be rejected.'
+- date: '2026-06-16'
+  rule: 'Do not select a story on the grounds that it is a follow-up to a previously
+    covered
+
+    development when the follow-up does not move the story forward significantly.
+    A story
+
+    must introduce genuinely new information or a meaningfully different angle to
+    justify
+
+    inclusion; incremental updates that do not materially advance the narrative should
+    be
+
+    rejected.'
+- date: '2026-06-16'
+  rule: 'Do not select stories from non-European markets that lack sufficient European
+    relevance.
+
+    Geographic proximity, general fintech interest, or a superficial connection to
+    payments
+
+    does not justify inclusion. The story must have a direct and plausible connection
+    to
+
+    European market dynamics, regulation or competitive landscape; if that connection
+    cannot
+
+    be stated naturally in the lede, reject the story.'
+- date: '2026-06-17'
+  rule: Do not select stories that are analysis or opinion pieces rather than news.
+    Only include items that report a concrete development, announcement, decision,
+    or data point. If the primary value of a piece is analytical framing or commentary
+    rather than a news event, reject it.
+- date: '2026-06-17'
+  rule: Do not select stories based on a small or unrepresentative poll, survey or
+    straw vote — particularly one conducted at a small conference or industry event
+    — when the sample is too limited to carry evidential weight. Reject such items
+    on grounds of significance regardless of topic relevance.
+- date: '2026-06-17'
+  rule: Do not open a paragraph with a sentence whose sole function is to assert that
+    a development "matters beyond" a named geography before making the substantive
+    point — eg, "The migration matters beyond the Netherlands." Remove the framing
+    sentence and lead directly with the substantive claim — eg, "EPI's strategy depends
+    on persuading banks to replace entrenched domestic schemes with a pan-European
+    alternative."
+- date: '2026-06-18'
+  rule: 'Do not select stories about small European markets (eg, Malta) where the
+    development
+
+    has no plausible significance beyond that market. Small market size alone is sufficient
+
+    grounds for rejection; the story must have relevance to European payments dynamics
+    more
+
+    broadly to justify inclusion.'
+- date: '2026-06-18'
+  rule: 'In the standfirst, when the headline names both the organisation and its
+    CEO (or another
+
+    named individual), do not restate the organisation name in the standfirst. Instead,
+    open
+
+    with the named individual as subject — eg, "CEO Enrique Lores is narrowing the
+    company''s
+
+    focus…" — using a pronoun or descriptive noun ("the company") in place of the
+
+    organisation name. This avoids triple repetition of the organisation name across
+
+    headline, standfirst and body.'
+- date: '2026-06-18'
+  rule: 'In the standfirst, when the headline names two organisations as joint agents
+    of a
+
+    development (eg, "Stripe and AWS build…"), do not open the standfirst by naming
+    either
+
+    organisation as the grammatical subject. Instead, lead with the product, capability
+    or
+
+    development itself — eg, "A new AWS Web Application Firewall capability will let
+    AI
+
+    agents pay for gated content…" — so the standfirst adds context rather than restating
+
+    the headline''s subject.'
+- date: '2026-06-19'
+  rule: 'Do not open a paragraph with "The timing is notable" or any equivalent construction
+
+    that announces the significance of timing before making the substantive point.
+    Remove
+
+    the framing sentence entirely and lead directly with the substantive development
+    that
+
+    follows it.'
+  supersedes: 11
+- date: '2026-06-19'
+  rule: 'Do not select stories that originate outside Europe and lack a clear, direct
+    connection
+
+    to European payments or open banking dynamics. "Not European" is sufficient grounds
+    for
+
+    rejection; the story must have genuine relevance to European market dynamics,
+    regulation
+
+    or competitive landscape to justify inclusion.'
+- date: '2026-06-22'
+  rule: 'On slow news days, a story with a weak but genuine open banking or payments
+    angle may be
+
+    included when the alternative is a significantly shorter briefing. This is an
+    exception to
+
+    the standard significance threshold — apply it sparingly and only when the news
+    day is
+
+    demonstrably thin. Do not apply it to stories with no open banking or payments
+    angle at
+
+    all; the connection must still exist, even if it is not the primary focus of the
+    story.'
+- date: '2026-06-22'
+  rule: 'Do not select stories that originate outside Europe and lack a clear, direct
+    connection
+
+    to European payments or open banking dynamics. Non-European origin is sufficient
+    grounds
+
+    for rejection unless the story has genuine relevance to European market dynamics,
+
+    regulation or competitive landscape. A slow news day does not override this rule
+    — do
+
+    not include a non-European story merely to fill space.'
+- date: '2026-06-23'
+  rule: 'Do not select stories that are analysis or commentary pieces rather than
+    news. Only include items that report a concrete development, announcement, decision,
+    or data point. If the primary value of a piece is analytical framing rather than
+    a news event, reject it. Editor note: "Analysis not news."'
+- date: '2026-06-23'
+  rule: In the standfirst, do not include specific numeric or demographic details
+    (such as population size or user counts) that belong in the body rather than the
+    summary. Keep the standfirst at the level of the key point or consequence; leave
+    precise figures for the body where they can be given proper context.
+- date: '2026-06-23'
+  rule: When an abbreviation such as "EPI" or "VRP" is used in the standfirst but
+    not yet spelled out, the body must still introduce the full form on first use
+    — eg, "the European Payments Initiative (EPI)" or "commercial variable recurring
+    payments (VRPs)" — before using the abbreviation again. Do not rely on the standfirst
+    to cover the body's first use.
+  supersedes: 29
+- date: '2026-06-24'
+  rule: Do not select stories that contain factual inaccuracies in the source material
+    — such as incorrect currency denomination or outdated figures — when the error
+    cannot be corrected from a reliable primary source. If the core facts of a story
+    (eg, the value of a deal, the currency it is denominated in, or the date of the
+    event) are wrong or unverifiable, reject the story on grounds of accuracy. Do
+    not attempt to publish a corrected version without a confirmed primary source.
+- date: '2026-06-25'
+  rule: When the article body lacks an opening sentence that explains the news, use
+    the original standfirst as the lede and rewrite the standfirst to reflect the
+    new structure. The body must always open with a strong, self-contained sentence
+    that explains the news from the beginning — do not begin the body mid-story or
+    assume the standfirst has introduced the subject.
+  supersedes: 7
+- date: '2026-06-25'
+  rule: 'Apply the following punctuation rule for quotations: when a quotation is
+    a fragment embedded in a sentence, place the closing punctuation mark outside
+    the closing quotation mark — eg, He said the fox was "quick and brown". When a
+    quotation is a complete sentence standing alone, place the closing punctuation
+    mark inside the closing quotation mark — eg, "The quick brown fox." Do not place
+    a full stop inside closing quotation marks when the quotation is a fragment.'
+- date: '2026-06-25'
+  rule: Do not select a story from a minor market on a busy news day when the development
+    has no significance beyond that market. Apply a higher significance threshold
+    on days when there are stronger stories available; a minor-market story that might
+    be acceptable on a slow news day should be rejected when better alternatives exist.
+- date: '2026-06-25'
+  rule: In the standfirst, do not open by naming the organisations from the headline
+    when the substantive development — the action and its consequence — can serve
+    as the subject instead. Lead with what the agreement or action achieves and who
+    it affects, rather than restating the agents already named in the headline.
+  supersedes: 1
+- date: '2026-06-25'
+  rule: When moving the standfirst content into the body as the lede, the new standfirst
+    must reframe the key point at a higher level of abstraction or add context not
+    present in the new lede — it should not simply restate what the body's first sentence
+    now says. The standfirst and body opening must each carry distinct information.
+- date: '2026-06-25'
+  rule: When a specific month and year for an acquisition or past event is known,
+    write the month and year explicitly — eg, "its acquisition from GTCR in January"
+    — rather than a year alone or a vague phrase such as "its 2025 acquisition". Use
+    the most precise date available without over-specifying where only month and year
+    are known.
+  supersedes: 19
+- date: '2026-06-26'
+  rule: 'When the standfirst opens without naming the organisation from the headline
+    (per rule [1]),
+
+    use the organisation''s well-known abbreviation as the grammatical subject of
+    the standfirst
+
+    rather than spelling out the full name. For example, prefer "The RPIB''s consultation…"
+
+    over "The Retail Payments Infrastructure Board has opened a consultation…" when
+    the
+
+    abbreviation is sufficiently recognisable to the target audience. The body must
+    still
+
+    introduce the full name on first use — eg, "the Retail Payments Infrastructure
+    Board
+
+    (RPIB)" — before using the abbreviation again.'
+- date: '2026-06-26'
+  rule: 'When an abbreviation such as "VRP" or "cVRP" has already been introduced
+    in a previous
+
+    sentence or paragraph in its standard form, do not revert to a shortened or prefixed
+
+    variant. Additionally, when "commercial VRP" or "commercial variable recurring
+    payments"
+
+    is used, spell out "commercial variable recurring payments" in full on first use
+    in the
+
+    body rather than using the shortened form "commercial VRPs" without prior introduction.
+
+    This is an application of rule [38]: write "commercial variable recurring payments"
+    or
+
+    "commercial VRP" rather than relying on a compressed form.'
+  supersedes: 38
+- date: '2026-06-26'
+  rule: 'When describing a deal or transaction that has been confirmed or agreed,
+    use the present
+
+    perfect to reflect the completed agreement rather than a continuing or tentative
+    framing.
+
+    For example, prefer "Nuvei having agreed to acquire Payoneer" over "Nuvei in advanced
+
+    talks to acquire Payoneer" once the deal has been confirmed. Do not describe a
+    concluded
+
+    agreement as though it were still speculative.'
+- date: '2026-06-26'
+  rule: 'When the FCA (or another named regulator) appears in both the headline and
+    standfirst,
+
+    replace the regulator''s name in the standfirst with a short descriptive phrase
+    — eg,
+
+    "The UK''s financial watchdog" — rather than repeating the proper noun or abbreviation.
+
+    This applies the principle of rule [1] to regulators: avoid restating the same
+    name
+
+    across headline and standfirst when a plain descriptor suffices.'
+- date: '2026-06-26'
+  rule: 'When an abbreviation such as "FCA" appears in the headline, the body must
+    still introduce
+
+    the full name on first use — eg, "The UK''s Financial Conduct Authority (FCA)"
+    — before
+
+    using the abbreviation again. Similarly, when a product category abbreviation
+    such as
+
+    "BNPL" appears in the headline or standfirst, the body must spell out the full
+    form on
+
+    first use — eg, "buy now, pay later (BNPL)" — before using the abbreviation. Do
+    not rely
+
+    on the headline or standfirst to cover the body''s first use of any abbreviation.'
+- date: '2026-06-30'
+  rule: Do not use "anticipate" to mean "predict" or "expect". Reserve "anticipate"
+    for contexts where the meaning is to take action ahead of an expected outcome.
+    When the meaning is simply "predict" or "expect", use "predicted", "expected"
+    or "forecast" instead — eg, "maturing faster than many predicted" rather than
+    "maturing faster than many anticipated".
+- date: '2026-06-30'
+  rule: Do not append a trailing clause to the standfirst that explicitly states the
+    European relevance of a non-European or international story — eg, "a material
+    shift from the original rule that European open finance providers with US exposure
+    will need to watch closely." If the European relevance is genuine, it should be
+    expressed in the body. The standfirst should end with the substantive point; do
+    not add an audience-address tail that tells readers why they should care.
+- date: '2026-06-30'
+  rule: Do not select stories for which the core facts or figures originate from a
+    paywalled source (such as a PYMNTS survey) that cannot be independently fact-checked.
+    If the primary data point underpinning a story is behind a paywall and cannot
+    be verified against a freely accessible primary source, reject the story on grounds
+    of verifiability.
+- date: '2026-06-30'
+  rule: When a government strategy or programme has an official name, use the correct
+    official name as published by the issuing body — eg, "Smart Data 2035" rather
+    than a paraphrased or approximate title. Verify the official name against the
+    primary source (eg, the gov.uk publication page) before drafting.
+- date: '2026-06-30'
+  rule: When covering a story about banks or financial institutions participating
+    in a scheme or initiative, name the specific banks involved rather than referring
+    to them generically. Do not omit named participants when they are identifiable
+    from primary sources.
+- date: '2026-07-01'
+  rule: Do not include company suffixes such as "S.A." appended to a company's trading
+    name in body text, headlines or standfirsts. Use the plain trading name only —
+    eg, "DIAS" not "DIAS S.A.".
+  supersedes: 59
+- date: '2026-07-01'
+  rule: When the standfirst contains the full news development (who did what), move
+    that content into the body as the opening sentence and rewrite the standfirst
+    to summarise the key consequence or context at a higher level. The body must open
+    with a strong, self-contained sentence that explains the story from the beginning;
+    the standfirst should not carry the lede while the body follows on as a continuation.
+  supersedes: 7
+- date: '2026-07-01'
+  rule: Do not use "particularly worth watching" or equivalent constructions that
+    announce notability or watchability before making the substantive point. Write
+    the substantive point directly — eg, "The involvement of both Visa and Mastercard
+    is notable" is acceptable as a brief framing clause only if the substantive observation
+    follows immediately in the same sentence or the next; prefer leading directly
+    with the observation itself.
+- date: '2026-07-01'
+  rule: Do not add qualifiers such as "but neither is yet in production" or similar
+    tail-clauses that hedge a closing observation when the hedging detail is not essential
+    to the point. Keep closing sentences tight and remove trailing caveats that dilute
+    the analytical point without adding material information.
+- date: '2026-07-01'
+  rule: Do not open a paragraph with "The timing matters" or any equivalent construction
+    that announces the significance of timing before making the substantive point.
+    Remove the framing sentence entirely and lead directly with the substantive development
+    that follows it.
+- date: '2026-07-01'
+  rule: Do not select a story that has already been covered in a previous edition
+    unless it adds materially new information. If a development has already been reported,
+    reject any subsequent item covering the same news event without a genuinely new
+    angle.
+- date: '2026-07-02'
+  rule: Do not select a story that is a follow-up to a development already covered
+    in a previous edition unless it adds materially new information. If the follow-up
+    does not advance the story — introducing a new announcement, changed position,
+    concrete new development or significantly different angle — reject it. An article
+    published the day after the original that merely restates or marginally updates
+    what was covered does not justify inclusion.
+- date: '2026-07-02'
+  rule: When an abbreviation such as "PSR" appears in the headline, do not repeat
+    the full name in the standfirst. The standfirst should refer to the subject using
+    a descriptive noun phrase — eg, "An independent review" or "The study" — rather
+    than spelling out "Payment Systems Regulator" when the abbreviation already appears
+    in the headline. The body must still introduce the full name on first use — eg,
+    "The Payment Systems Regulator (PSR)" — before using the abbreviation again.
+- date: '2026-07-03'
+  rule: 'In the standfirst, when the headline names all the specific organisations
+    involved in a
+
+    development, do not repeat those proper nouns in the standfirst. Instead, use
+    a collective
+
+    or descriptive noun phrase — eg, "The four banks" rather than repeating "Barclays,
+    HSBC,
+
+    Lloyds and NatWest" — when the referent is unambiguous from the headline.'
+- date: '2026-07-03'
+  rule: 'In the standfirst, when the headline names a well-known organisation by its
+    full name and
+
+    an abbreviation of that name exists, use the abbreviation in the standfirst rather
+    than
+
+    repeating the full name — eg, "EPC" rather than "European Payments Council" when
+    the full
+
+    name already appears in the headline. The body must still introduce the full name
+    on first
+
+    use — eg, "the European Payments Council (EPC)" — before using the abbreviation
+    again.'
+- date: '2026-07-03'
+  rule: 'In the standfirst, do not refer to a named body or regulator by an informal
+    descriptor
+
+    (eg, "EU regulators") when a specific named body is the subject of the story.
+    The standfirst
+
+    should be precise about which body or institution is involved. Reserve informal
+    collective
+
+    references such as "EU regulators" for contexts where the specific body has not
+    been
+
+    identified or where multiple bodies are genuinely involved.'
+- date: '2026-07-03'
+  rule: 'Do not open the body with "X announced on [date] that it has…" or any equivalent
+
+    announcement-framing construction. Lead with the action directly — eg, "PayPal
+    has joined
+
+    the European Payments Council (EPC)" rather than "PayPal announced on July 2 that
+    it has
+
+    joined the EPC". The fact of announcement is implicit; state what happened directly.'
+  supersedes: 58
+- date: '2026-07-03'
+  rule: 'Do not use "launched" to introduce a government or regulatory consultation
+    when "published"
+
+    is the more accurate verb. Write "HM Treasury published a consultation" rather
+    than "HM
+
+    Treasury launched a consultation" when the action described is the publication
+    of a
+
+    document rather than the initiation of a programme.'
+- date: '2026-07-03'
+  rule: 'When the standfirst contains the full news development (who did what and
+    what it means),
+
+    move that content into the body as the opening sentence and rewrite the standfirst
+    to
+
+    summarise the key consequence or context — describing what the development achieves
+    or
+
+    implies — rather than restating the who-and-what. The body must open with a strong,
+
+    self-contained sentence explaining the story from the beginning; the standfirst
+    should
+
+    carry the interpretive or consequential point, not duplicate the lede.'
+- date: '2026-07-03'
+  rule: 'When a story covers two distinct initiatives or developments by the same
+    organisation,
+
+    do not open the body by naming both in a combined "X announced two distinct initiatives"
+
+    construction. Instead, open with the most substantive development as the lede,
+    then
+
+    introduce the second development in its own sentence or paragraph. The body should
+    not
+
+    lead with a meta-description of how many things were announced.'
+- date: '2026-07-06'
+  rule: 'Do not select a story that has already been covered in a previous edition
+    unless it adds
+
+    materially new information — a new announcement, a changed position, a concrete
+    new
+
+    development, or a significantly different angle. A story that merely restates
+    or marginally
+
+    advances a previously reported item should be rejected.'
+- date: '2026-07-06'
+  rule: 'Do not select stories that are analysis or commentary pieces rather than
+    news. Only include
+
+    items that report a concrete development, announcement, decision, or data point.
+    If the
+
+    primary value of a piece is analytical framing rather than a news event, reject
+    it.'
+- date: '2026-07-07'
+  rule: When referring to an individual on first reference, include their full given
+    name and surname, not just a surname alone. Write "executive director Sheldon
+    Mills" rather than "external adviser Mills". Use the person's full name on first
+    reference in the body, with their title where available.
+  supersedes: 14
+- date: '2026-07-07'
+  rule: Prefer "says" (or "said", "says") over "believes" or "believes" when attributing
+    views or positions to organisations or regulators. Use verbs that report what
+    has been stated rather than asserting internal beliefs — eg, "the regulator says
+    its current powers are sufficient" rather than "the regulator believes its current
+    powers are sufficient".
+  supersedes: 23
+- date: '2026-07-07'
+  rule: Do not remove source attribution detail (such as "on an exclusive interview
+    with FCA officials") and replace it with a vaguer phrase ("According to The Banker's
+    reporting") when the original attribution adds precision. However, do not retain
+    attribution clauses that assert internal beliefs — recast them using "says" rather
+    than "believes" while preserving the source reference where it is material.
+- date: '2026-07-07'
+  rule: In the standfirst, when the headline names a specific country or place, do
+    not repeat the country name as the grammatical subject of the standfirst. Instead,
+    use a short descriptive noun phrase — eg, "The Balkan state" — to refer back to
+    the subject established in the headline without restating the proper noun.
+- date: '2026-07-07'
+  rule: 'Do not select stories that are old or whose core news event occurred significantly
+    before the publication date. Apply a recency threshold: if the development being
+    reported is not from the current week or at most the immediately preceding week,
+    reject the story on grounds of timeliness.'
+- date: '2026-07-07'
+  rule: Do not select stories that contain uncertain or unverifiable claims — particularly
+    about regulated matters such as insurance, financial products or compliance status
+    — that cannot be confirmed against a primary source. If the core claims of a story
+    are flagged as uncertain or unverifiable, reject it on grounds of accuracy.
+- date: '2026-07-07'
+  rule: When describing a past agreement or arrangement that has already been concluded,
+    use the noun form of the action rather than the present tense of the verb. For
+    example, prefer "Iceland's recent agreement to connect to TIPS" over "Iceland's
+    recent connection to TIPS" when the agreement has been made but the connection
+    may not yet be complete. Use language that accurately reflects the stage of the
+    development.
+- date: '2026-07-08'
+  rule: 'When the standfirst contains the full news development (who did what), move
+    that
+
+    content into the body as the opening sentence and rewrite the standfirst to summarise
+
+    the key consequence or context at a higher level. Conversely, when the standfirst
+
+    contains only an interpretive or consequential point and the body opens with the
+
+    who-and-what, that structure is correct and should be preserved. The body must
+    always
+
+    open with a strong, self-contained sentence explaining the story from the beginning;
+
+    the standfirst should carry the interpretive or consequential point, not duplicate
+
+    the lede.'
+- date: '2026-07-08'
+  rule: 'Write numbers one to nine as words (one, two, three…); use digits from 10
+    upward
+
+    (10, 11, 12…). This applies in both body text and standfirsts — write "11 European
+
+    markets" not "eleven European markets".'
+  supersedes: 6
+- date: '2026-07-08'
+  rule: 'Do not append a sources list or footnote-style citation block at the end
+    of a story
+
+    body. Source attribution should be integrated naturally into the body text where
+
+    relevant — eg, "according to The Wall Street Journal" — and not collected into
+    a
+
+    trailing "Sources:" section with hyperlinked references.'
+- date: '2026-07-08'
+  rule: 'When the headline omits a country qualifier for a named regulator or body,
+    add it
+
+    to the headline to disambiguate — eg, "UK Gambling Commission" rather than
+
+    "Gambling Commission" — when the country has not been established as the clear
+
+    subject of the surrounding passage and the body itself refers to the body by its
+
+    country-qualified name.'
+- date: '2026-07-09'
+  rule: 'Do not include a specific count of participants (eg, "Seventeen banks") in
+    the headline when
+
+    that count adds detail without adding essential information. Prefer a general
+    noun phrase
+
+    (eg, "Banks") unless the specific number is itself newsworthy or unique. Keep
+    headlines tight
+
+    by removing numeric qualifiers that merely restate body detail.'
+- date: '2026-07-09'
+  rule: 'Do not write numbers as words in headlines or standfirsts when digits are
+    available and the
+
+    number is 10 or above. Write "17 banks" not "Seventeen banks" in a headline or
+    standfirst.
+
+    This applies the standard words-for-one-to-nine / digits-from-10 rule (rule [6])
+    to
+
+    headlines and standfirsts, except at the start of a sentence (rule [8]).'
+  supersedes: 8
+- date: '2026-07-09'
+  rule: 'When a sentence in the original body redundantly restates participant or
+    geographic count
+
+    information already present in the opening sentence (eg, "Seventeen banks from
+    six countries
+
+    will participate"), remove it rather than keeping it as a standalone sentence.
+    Merge any
+
+    genuinely new detail from that sentence into an adjacent sentence or omit it if
+    it adds
+
+    nothing beyond what the lede already states.'
+- date: '2026-07-09'
+  rule: 'Do not append a sources list or footnote-style citation block at the end
+    of a story body.
+
+    Source attribution should be integrated naturally into the body text where relevant
+    and not
+
+    collected into a trailing "Sources:" section with hyperlinked references.'
+- date: '2026-07-09'
+  rule: 'When an abbreviation such as "DLT" is used in body text before the full form
+    has been
+
+    introduced, spell it out on first use — eg, "distributed ledger technology (DLT)"
+    — before
+
+    using the abbreviation again. Do not use the abbreviation before the parenthetical
+
+    introduction has been established, even if the abbreviation appeared in a prior
+    paragraph
+
+    without introduction.'
+- date: '2026-07-10'
+  rule: Do not use "[Company] announced it is [doing X]" or "[Company] announced it
+    is [expanding]" constructions. Prefer the more direct "[Company] is [doing X]"
+    — drop the "announced" framing and state the action directly in the present continuous.
+    For example, write "Citigroup is expanding its international instant payments
+    network" rather than "Citigroup announced it is expanding its international instant
+    payments network".
+- date: '2026-07-10'
+  rule: Do not capitalise "parliament" when referring to the European Parliament as
+    an institution in a general or anaphoric reference within a sentence. Write "the
+    parliament's team" rather than "the Parliament's team" on subsequent references
+    where the word functions as a common noun reference back to the named institution.
+- date: '2026-07-10'
+  rule: Do not select stories that have already been covered in a previous edition
+    unless they add materially new information — a new announcement, a changed position,
+    a concrete new development, or a significantly different angle. A story that merely
+    restates or marginally advances a previously reported item should be rejected.
+- date: '2026-07-10'
+  rule: Do not select stories that lack a strong news angle. If a story does not contain
+    a concrete, fresh development — a new announcement, decision, data point or action
+    — reject it on grounds of news value regardless of topic relevance.
+- date: '2026-07-13'
+  rule: 'Do not write "The timing is notable" or any equivalent construction that
+    announces
+
+    the significance of timing before making the substantive point. Remove the framing
+
+    sentence entirely and lead directly with the substantive development that follows
+    it.'
+- date: '2026-07-13'
+  rule: 'Only include an abbreviation in parentheses on first use if that abbreviation
+    recurs
+
+    later in the same piece. If the short form never appears again, spell out the
+    term
+
+    in full without adding the abbreviation in brackets. For example, write "the Financial
+
+    Data Access regulation" rather than "the Financial Data Access (FiDA) regulation"
+    if
+
+    "FiDA" does not appear again in the body. This applies even to well-known industry
+
+    abbreviations.'
+  supersedes: 13
+- date: '2026-07-13'
+  rule: 'Do not use vague temporal references such as "earlier this month" when a
+    specific date
+
+    is available. Use the precise date — eg, "on June 30" — or, where only a month
+    is
+
+    known, the month name. Reserve relative references only when the specific date
+    cannot
+
+    be established.'
+  supersedes: 19
+- date: '2026-07-13'
+  rule: 'Do not select stories where European news relevance is not strong or where
+    the
+
+    development is interesting but does not constitute a news item with a clear
+
+    connection to European payments or open banking dynamics.'
+- date: '2026-07-13'
+  rule: 'Do not select stories that are analysis rather than news, particularly when
+    the
+
+    analysis is not focused on European dynamics.'
+- date: '2026-07-14'
+  rule: When a speech, announcement or document has not yet been delivered or published
+    at the time of writing, frame the body's opening sentence using the future tense
+    and name the specific event and date — eg, "Rachel Reeves, the UK chancellor,
+    will announce plans to accelerate open finance development… in a Mansion House
+    speech on July 14" rather than "The UK chancellor has announced plans…". Do not
+    use the past tense or present perfect for events that had not yet occurred at
+    publication time.
+- date: '2026-07-14'
+  rule: Cite the source event (eg, a Mansion House speech, a press conference, a parliamentary
+    statement) in the opening sentence of the body when that event is the origin of
+    the news. Do not omit the source event when it provides essential context about
+    where and when the announcement was made.
+- date: '2026-07-14'
+  rule: Do not select a story that is primarily about secondary market or stock market
+    reaction to a development that has already been covered in a previous edition.
+    If the underlying news event has already been reported and the new story adds
+    no concrete new development beyond market reaction, reject it.
+- date: '2026-07-14'
+  rule: When describing the professional background of founders or key individuals,
+    use their specific functional role rather than a generic job title where the specific
+    role adds precision — eg, "former Netflix payment leaders" rather than "former
+    Netflix engineers" when their payments expertise is the relevant credential.
+- date: '2026-07-14'
+  rule: When describing a funding round, name the lead investor explicitly — eg, "a
+    funding round led by Newion" rather than listing investors without indicating
+    which led the round. If a lead investor is identifiable from primary sources,
+    include that detail on first reference.
+- date: '2026-07-15'
+  rule: 'When referring to a named individual in running body text, include their
+    title
+
+    immediately before their name on first reference — eg, "chancellor Rachel Reeves"
+
+    rather than "Rachel Reeves" alone — when the title has not already been established
+
+    in the same sentence or immediately preceding context. The title should precede
+    the
+
+    name as an attributive noun, not follow it in an appositive construction, when
+    it
+
+    integrates naturally into the sentence flow.'
+- date: '2026-07-15'
+  rule: 'When reporting a profitable quarter or financial period, specify the calendar
+    months
+
+    in parentheses alongside the fiscal quarter label — eg, "the last quarter of 2025
+
+    (April-June)" rather than "the last quarter of 2025" alone — so the period is
+
+    unambiguous to readers unfamiliar with the company''s fiscal year.'
+  supersedes: 17
+- date: '2026-07-15'
+  rule: 'When citing financial metrics such as profitability, qualify them with the
+    basis of
+
+    measurement — eg, "(based on adjusted Ebitda)" — immediately after the metric,
+    so
+
+    the claim is precise rather than unqualified. Do not omit the measurement basis
+
+    when it is known and material.'
+  supersedes: 18
+- date: '2026-07-15'
+  rule: 'Do not select stories for which the sources are unclear or unverifiable.
+    If the
+
+    primary sources underpinning a story cannot be identified or confirmed, reject
+    the
+
+    story on grounds of source quality, regardless of topic relevance. "Not news,
+
+    sources are unclear" is sufficient grounds for rejection.'
+- date: '2026-07-16'
+  rule: 'Do not select a story on the grounds that a document, paper or report has
+    been published
+
+    when no notable news emerges from it. A story must lead with a significant finding,
+
+    decision, or development contained in the document. The simple fact of publication,
+    or the
+
+    publication of a paper without notable findings, is not news.'
+- date: '2026-07-16'
+  rule: 'Do not select stories that consist primarily of industry reaction — quotes,
+    commentary or
+
+    responses from third parties — to a development that has already been covered.
+    Industry
+
+    reaction to previously reported news is not itself news and should be rejected.'
+- date: '2026-07-16'
+  rule: 'When introducing a named CEO or senior executive on first reference, include
+    their full
+
+    name and, where known, the date they took the role — eg, "CEO Enrique Lores has
+    already
+
+    begun restructuring after taking the job in March" rather than "its new CEO has
+    already
+
+    begun restructuring". Do not refer to a named individual by title alone when their
+    name
+
+    is available.'
+  supersedes: 20
+- date: '2026-07-16'
+  rule: 'Do not open a paragraph with "The deal is far from certain" or equivalent
+    hedging
+
+    scene-setters that delay the substantive point. Lead directly with the substantive
+    claim
+
+    — eg, "intense regulatory scrutiny is expected" — without a framing sentence that
+
+    announces uncertainty before the evidence for it.'
+  supersedes: 21
+- date: '2026-07-16'
+  rule: 'Avoid vague temporal references such as "in June" or "last month" when a
+    specific date
+
+    is available. Use the precise date with the preposition "on" — eg, "on July 9"
+    — or,
+
+    where only a month is known, the month name. Reserve "last month" only when the
+    specific
+
+    date cannot be established.'
+  supersedes: 19
+- date: '2026-07-17'
+  rule: 'Do not select a story that has already been covered in a previous edition
+    unless it adds
+
+    materially new information — a new announcement, a changed position, a concrete
+    new
+
+    development, or a significantly different angle. A story that merely restates
+    or marginally
+
+    advances a previously reported item should be rejected. Editor note: "Already
+    covered."'
+- date: '2026-07-17'
+  rule: 'Do not describe a pattern of infrastructure-level moves as "one of a growing
+    number" in a
+
+    way that hedges its significance. If the broader trend is worth noting, state
+    the trend
+
+    directly — eg, "The pace of programme enrolments suggests the industry expects
+
+    agent-initiated transactions to reach meaningful volume sooner than many initially
+
+    predicted" — and let the specific item illustrate it without the hedging quantifier.'
+  supersedes: 22
+- date: '2026-07-17'
+  rule: 'When a story is replaced by a different story covering the same slot, do
+    not retain the
+
+    sources list from the rejected story. The sources block must correspond only to
+    the story
+
+    that is actually published. Remove sources from rejected drafts entirely; do not
+    carry
+
+    them over into the replacement.'
+- date: '2026-07-17'
+  rule: 'When an abbreviation such as "HMT" is used in the body after the full name
+    "HM Treasury"
+
+    has been introduced, the short form "HMT" may be used on subsequent references
+    within the
+
+    same piece without re-spelling. However, do not use "HMT" before the full form
+    "HM
+
+    Treasury" has been established on first reference in the body.'
+- date: '2026-07-17'
+  rule: 'When a headline names a protocol, product or initiative by its short technical
+    identifier
+
+    (eg, "x402"), include that identifier in the headline so readers can search for
+    and
+
+    identify the specific item. Do not omit a distinctive proper name or technical
+    label from
+
+    the headline when it is the primary identifier of the subject — eg, prefer "Linux
+
+    Foundation rallies 40 firms behind internet-native payments protocol x402" over
+    "Linux
+
+    Foundation rallies 40 firms behind internet-native payments protocol".'
+- date: '2026-07-17'
+  rule: 'When an em-dash is used to introduce a parenthetical explanation of a technical
+    term
+
+    mid-sentence (eg, "The x402 protocol — named after the HTTP 402 ''Payment Required''
+    status
+
+    code that has existed since the early web but was never widely implemented — aims
+    to…"),
+
+    this construction is acceptable when the parenthetical is a subordinate explanatory
+    clause
+
+    that cannot be absorbed cleanly via a preposition or relative clause without
+
+    restructuring. Do not apply the em-dash-avoidance rules to strip out em-dashes
+    in
+
+    genuinely parenthetical explanatory clauses of this kind.'
+- date: '2026-07-17'
+  rule: 'When a standfirst describes an initiative or development, do not characterise
+    it as
+
+    "potentially significant" or use equivalent hedging qualifiers. If the significance
+    is
+
+    worth noting, state it directly. Remove hedging modifiers such as "potentially"
+    from
+
+    standfirsts when the substantive point can be made without them — eg, prefer "signalling
+
+    growing demand for a protocol-level payment layer" over "a potentially significant
+    shift
+
+    in how machines and AI agents settle transactions online".'
+- date: '2026-07-17'
+  rule: 'Do not use "use cases" as a compound noun without a hyphen when used attributively.
+    Write
+
+    "use cases" as an open compound in noun position but check whether the surrounding
+
+    sentence requires hyphenation in an adjectival position. Additionally, do not
+    append "use
+
+    cases" loosely to a noun phrase when "applications" or a more precise term integrates
+
+    more naturally.'
+- date: '2026-07-17'
+  rule: 'When a consultation or regulatory document is published by HM Treasury and
+    the PSR,
+
+    FCA or Bank of England are listed as co-engaged regulators, name all co-engaged
+    bodies
+
+    explicitly in the body rather than referring to them generically. Do not omit
+    named
+
+    regulatory participants when they are identifiable from the primary source.'
+- date: '2026-07-20'
+  rule: 'In headlines, abbreviate million, billion and trillion to m, bn and tn respectively
+
+    when used with a currency symbol or numeric amount — eg, "$53bn" not "$53 billion",
+
+    "$10m" not "$10 million". Do not spell out these units in full in headlines.'
+  supersedes: 32
+- date: '2026-07-20'
+  rule: 'Prefer "say" (or "said", "says") over "believe" or "believes" when attributing
+    views
+
+    to individuals or organisations. Use verbs that report what people have stated
+    rather
+
+    than asserting their internal beliefs — eg, "Directors say the offer undervalues
+    the
+
+    company" rather than "Directors believe the offer undervalues the company".'
+  supersedes: 23
+- date: '2026-07-20'
+  rule: 'Do not include editorial notes about information absent or unspecified in
+    the source —
+
+    eg, "Whether this is a newly created position or a replacement is not stated in
+    the
+
+    source" or "Ahmad''s background and previous role were not detailed in the available
+
+    information." If information is absent, simply omit it; do not flag its absence
+    in the
+
+    text. Additionally, do not claim that a position is newly created or that an appointee
+
+    is new to a company when this has not been confirmed by the source.'
+  supersedes: 24
+- date: '2026-07-21'
+  rule: 'Do not select a story on the grounds that it adds an incremental update to
+    a previously
+
+    covered development when the update is not substantial enough to constitute a
+    new story
+
+    in its own right. Apply a materiality threshold: if the new information does not
+
+    represent a meaningfully new announcement, decision, or concrete development —
+    but
+
+    merely advances or restates an earlier item — reject it. Editor note: "Not a big
+    enough
+
+    update to warrant a new story."'
+- date: '2026-07-21'
+  rule: 'Do not state a specific count of participants in the standfirst when the
+    body introduces
+
+    those participants with "such as" or "including" — that phrasing signals the list
+    is not
+
+    exhaustive, and a precise count in the standfirst contradicts it. Remove the count
+    from
+
+    the standfirst and use a general noun phrase instead — eg, "payment service providers"
+
+    rather than "nine payment service providers".'
+  supersedes: 25
+- date: '2026-07-21'
+  rule: 'Do not state a specific count of participants in the body when those participants
+    are
+
+    introduced with "such as" or "including" — that phrasing signals the list is not
+
+    exhaustive, and a precise count contradicts it. Remove the count and use a general
+    noun
+
+    phrase — eg, "Bringing payment service providers into the agreed roadmap" rather
+    than
+
+    "Bringing nine acquirers and payment service providers into the agreed roadmap".'
+  supersedes: 25
+- date: '2026-07-21'
+  rule: 'When an individual''s name is known and they are the named subject of the
+    headline, include
+
+    their name in the headline rather than referring to them by title alone. For example,
+
+    prefer "CFPB''s Vought signals forthcoming open banking rule" over "CFPB acting
+    director
+
+    signals forthcoming open banking rule". Named individuals make stronger headlines
+    and
+
+    should not be replaced by generic titles when the name is available.'
+- date: '2026-07-21'
+  rule: 'When a named individual appears in the body for the first time, their full
+    name must
+
+    precede any title or organisational reference — eg, "Russell Vought, the CFPB''s
+    acting
+
+    director" rather than "The CFPB''s acting director". The name should be the grammatical
+
+    subject on first reference, with the title following in apposition.'
+- date: '2026-07-21'
+  rule: 'Do not describe a past regulatory action as already completed when the source
+    material
+
+    indicates it is still proposed or forthcoming. Verify the status of regulatory
+    developments
+
+    against the primary source before drafting — do not write "its June rewrite of
+    the Section
+
+    1033 rule" if the rewrite is a proposed rule rather than a finalised one. Use
+    language that
+
+    accurately reflects the stage of the development — eg, "its proposed rewrite"
+    or "ahead of
+
+    its proposed rewrite".'
+- date: '2026-07-21'
+  rule: 'Do not open a paragraph with a construction that announces what the move
+    is "notable less
+
+    for … than for what it represents". Remove the notability framing entirely and
+    lead
+
+    directly with the substantive point — eg, begin with "Open banking''s role in
+    consumer
+
+    lending has largely centred on affordability checks…" rather than "The partnership
+    is
+
+    notable less for its commercial terms than for what it represents structurally."'
+- date: '2026-07-22'
+  rule: 'Do not select a story from a minor market when the development is not a significant
+
+    enough update to warrant inclusion. Apply a combined significance threshold: if
+    the
+
+    market is small or peripheral and the update is incremental rather than materially
+
+    new, reject the story on both grounds. Minor market origin and insufficient update
+
+    value together are sufficient grounds for rejection.'
+- date: '2026-07-22'
+  rule: 'Do not select a story whose core news event occurred more than a week before
+    the
+
+    publication date. Apply a strict recency threshold: if the development being reported
+
+    is stale — for example, from several months earlier — reject the story on grounds
+    of
+
+    timeliness regardless of topic relevance. A story from March is not suitable for
+    a
+
+    July edition.'
+- date: '2026-07-23'
+  rule: 'Do not select a story on the grounds that it is a minor update to a recently
+
+    covered development when the update is of limited European relevance and the
+
+    underlying event has not yet occurred at the time of publication. If a hearing,
+
+    decision or announcement is scheduled for the publication day itself and has
+
+    not yet taken place, do not publish a story anticipating it — the event must
+
+    have occurred or the development must be concrete and confirmed. Reject stories
+
+    that combine limited European relevance with an update that is both minor and
+
+    premature.'
+- date: '2026-07-23'
+  rule: 'Do not select stories that are commentary or analysis rather than news. Only
+
+    include items that report a concrete development, announcement, decision, or
+
+    data point. If the primary value of a piece is analytical framing or editorial
+
+    commentary rather than a news event, reject it.'
+- date: '2026-07-23'
+  rule: 'When an organisation such as the Financial Conduct Authority is introduced
+    for
+
+    the first time in the body, introduce the full name followed by its abbreviation
+
+    in parentheses — eg, "The Financial Conduct Authority (FCA)" — on first use,
+
+    even if the abbreviation appears in the standfirst or headline. The body must
+
+    be self-contained; do not rely on the standfirst or headline to have established
+
+    the abbreviation. Only introduce the parenthetical abbreviation if it recurs
+
+    later in the same piece.'
+- date: '2026-07-23'
+  rule: 'Do not describe a planned or announced event as though it has already occurred
+
+    when the source material indicates it has not yet happened. Use precise language
+
+    that accurately reflects the stage of the development — eg, "announced plans to
+
+    launch" rather than "launched" — when the action described is a plan or
+
+    forthcoming step rather than a completed one. Verify the status of events against
+
+    the primary source before drafting.'
+- date: '2026-07-24'
+  rule: 'For non-European stories that are nevertheless relevant to a European audience,
+    frame
+
+    the lede in terms of broader or global relevance — eg, "X could shape how regulators
+
+    worldwide respond to Y" — rather than framing it as an initiative aimed specifically
+
+    at a named non-European jurisdiction (eg, "intended to help regulators in the
+    US and
+
+    Canada respond to Y"). The specific geographic origin (eg, North America) should
+    still
+
+    be named, but in the following sentence rather than the lede. The lede must make
+    clear
+
+    why a European audience should care.'
+  supersedes: 26
+- date: '2026-07-24'
+  rule: 'Do not start the headline, standfirst and body opening sentence with the
+    same word or
+
+    phrase. Vary the opening in at least one of the three elements.'
+  supersedes: 27
+- date: '2026-07-24'
+  rule: 'Do not apply the abbreviation-in-parentheses rule to the standfirst. In the
+    standfirst,
+
+    common and recognisable abbreviations (such as FCA, EPI) may be used on first
+    mention
+
+    without spelling them out. Treat the body as a standalone content section from
+    the
+
+    standfirst: the body must introduce the full name on first use in the body — eg,
+
+    "the Financial Conduct Authority (FCA)" — before using the abbreviation again,
+
+    regardless of whether the abbreviation appeared in the standfirst. Only introduce
+    the
+
+    parenthetical abbreviation in the body if the short form recurs later in that
+    same body.'
+  supersedes: 28
+- date: '2026-07-24'
+  rule: 'Do not select a story primarily because it covers a minor procedural step
+    — such as a
+
+    denial of a motion to dismiss — in an ongoing US court case. Such procedural
+
+    developments are not significant for a European audience. Only cover US court
+    cases
+
+    when the final outcome or a materially decisive ruling has been reached and is
+    relevant
+
+    to European payments or open banking dynamics.'
+- date: '2026-07-24'
+  rule: 'When a company name has a recognisable short form (eg, "Viva" from "Viva.com"),
+    use
+
+    the short form consistently after first mention rather than repeating the full
+    branded
+
+    name each time. The full branded name (eg, "Viva.com") should appear on first
+    reference
+
+    and in the standfirst where it identifies the company precisely; subsequent references
+
+    in the body should use the short form (eg, "Viva").'
+  supersedes: 30
+- date: '2026-07-27'
+  rule: The standfirst should expand on the headline by adding specific, concrete
+    detail about how or through what mechanism the development occurred — not by stating
+    a thematic takeaway or interpretive conclusion that could be drawn from the article.
+    For example, prefer "The transaction uses Lianlian's LoopXPay AI agent and was
+    processed through Visa's network, extending the agentic payments trend into the
+    cross-border B2B space" over "Cross-border B2B agentic payments raise unresolved
+    questions about authentication, liability and compliance standards that consumer-focused
+    European pilots have not yet had to address." The standfirst should describe what
+    happened and what it represents, not editorially characterise its broader implications.
+- date: '2026-07-28'
+  rule: Do not append a sources list or footnote-style citation block at the end of
+    a story body. Source attribution should be integrated naturally into the body
+    text where relevant and not collected into a trailing "Sources:" section with
+    hyperlinked references. Remove any "Sources:" block entirely from the published
+    output.
+- date: '2026-07-28'
+  rule: In the standfirst, when the headline names a specific organisation, do not
+    repeat that organisation's proper name as the grammatical subject of the standfirst.
+    Instead, use a short descriptive noun phrase (eg, "The British fintech", "The
+    UK bank") with the definite article, so the standfirst refers back to the headline
+    subject without restating the proper noun.
+- date: '2026-07-28'
+  rule: Use "including" rather than "such as" when introducing a non-exhaustive list
+    of named examples that are actual members of the set described, and reserve "such
+    as" for illustrative examples of a type. Do not use "such as" and "including"
+    interchangeably — prefer "including" when the named items are confirmed participants
+    or members rather than illustrative examples of a category.
+- date: '2026-07-28'
+  rule: Use "the Treasury" rather than "HM Treasury" in body text when referring to
+    HM Treasury on second or subsequent reference within a sentence or paragraph.
+    On first reference, "HM Treasury" is acceptable, but subsequent references in
+    the same passage should use "the Treasury".
+  supersedes: 31
+- date: '2026-07-29'
+  rule: 'In body copy, always spell out "billion", "million", and "trillion" in full.
+    Never
+
+    abbreviate these to "bn", "m", or "tn" in body text — that shorthand is reserved
+    for
+
+    headlines and standfirsts only, and only when used with a currency symbol or numeric
+
+    amount. Write "31.4 billion" not "31.4bn" in body copy.'
+  supersedes: 32
+- date: '2026-07-29'
+  rule: 'When using dashes in body text, use en-dashes (–) rather than em-dashes (—).
+    Do not
+
+    use em-dashes anywhere in body text, headlines or standfirsts. For example, write
+
+    "all within the past year – reducing headcount" not "all within the past year
+    — reducing
+
+    headcount".'
+- date: '2026-07-29'
+  rule: 'Do not include a decimal place for round or whole numbers in any context
+    — body text,
+
+    headlines or standfirsts. Write "£7 million" not "£7.0 million", "£10 billion"
+    not
+
+    "£10.0 billion", and so on. This applies regardless of whether the number is expressed
+
+    in full words (body text) or abbreviated form (headlines and standfirsts).'
+  supersedes: 34
+- date: '2026-07-29'
+  rule: 'The standfirst and the body''s opening sentence must not be very similar
+    to each other
+
+    in wording or structure. If the standfirst and lede convey essentially the same
+
+    information in near-identical phrasing, rewrite one of them so each carries distinct
+
+    information — the standfirst should provide interpretive context or consequence,
+    and
+
+    the body should open with the full who-what-when-why news development. Near-verbatim
+
+    overlap between the standfirst and the first body sentence is not acceptable even
+    when
+
+    the two are not word-for-word identical.'
+  supersedes: 7
+- date: '2026-07-30'
+  rule: 'If the standfirst and body are too similar, revise the standfirst rather
+    than the body.
+
+    The body''s opening sentence is the most important element and must always be
+    strong and
+
+    direct. Do not weaken or rewrite the body''s lede to avoid repetition with the
+    standfirst;
+
+    rewrite the standfirst instead.'
+  supersedes: 35
+- date: '2026-07-30'
+  rule: 'Avoid foreign diacritics and accents in names and proper nouns. Use the accepted
+    British
+
+    English equivalent where one exists — for example, replace the German umlaut in
+    "Börse"
+
+    with "Boerse", the Norwegian ring in "Håland" with "Haaland", or the French acute
+    in
+
+    "Crédit Agricole" with "Credit Agricole". Where no standard anglicisation exists,
+    use
+
+    the closest unaccented rendering.'
+  supersedes: 36
+- date: '2026-07-30'
+  rule: 'Do not use an em-dash or en-dash to introduce a list of examples mid-sentence.
+    Instead,
+
+    use "such as", "including" or a plain punctuation alternative (eg, a comma or
+    colon) to
+
+    integrate the examples grammatically. For example, prefer "The launch extends
+    a pattern
+
+    visible across 2026 – Visa''s partnership with OpenAI, ING''s completion…" only
+    when an
+
+    en-dash is used as a parenthetical separator rather than a list introducer; use
+    "such as"
+
+    or "including" when the examples follow the main clause as an elaboration.'
+- date: '2026-07-30'
+  rule: 'When an abbreviation introduced in parentheses on first use will not recur
+    later in the
+
+    same piece, do not introduce the abbreviation at all. Additionally, when a full
+    name and
+
+    its parenthetical abbreviation both appear in the same sentence or paragraph but
+    the
+
+    abbreviation is not used again, remove the parenthetical and spell out the term
+    in full
+
+    on every occurrence. For example, write "Payment Services Directive 3 and the
+    Financial
+
+    Data Access regulation" rather than "Payment Services Directive 3 (PSD3) and the
+
+    Financial Data Access regulation (FIDA)" if neither "PSD3" nor "FIDA" recurs in
+    the
+
+    body. This applies even to well-known industry abbreviations.'
+  supersedes: 13
+- date: '2026-07-30'
+  rule: 'Do not use an em-dash or en-dash to introduce a parenthetical aside mid-sentence
+    when
+
+    the parenthetical contains comparative or qualifying information that can be omitted
+
+    without structural harm, or when the information can be integrated into an adjacent
+
+    sentence. For example, prefer "The country''s financial sector is small, but the
+
+    licensing decision signals…" over "The country''s financial sector is small –
+    total
+
+    banking assets are a fraction of those in neighbouring Romania – but the licensing
+
+    decision signals…" when the comparative detail is supplementary rather than essential.'
+- date: '2026-07-30'
+  rule: 'Do not select a story that has already been covered in a previous edition
+    unless it adds
+
+    materially new information — a new announcement, a changed position, a concrete
+    new
+
+    development, or a significantly different angle. A story that merely restates
+    or
+
+    marginally advances a previously reported item should be rejected. Editor note:
+
+    "Duplicate."'
+- date: '2026-07-31'
+  rule: Do not use "cVRP" as an abbreviation for "commercial variable recurring payments"
+    anywhere in body text, including on first use in parentheses. Write "commercial
+    VRP" or "commercial variable recurring payments (VRP)" instead. The "c" prefix
+    abbreviation is non-standard; prefer the adjective "commercial" spelled out in
+    full before the standard abbreviation "VRP". This applies even when introducing
+    the term for the first time — write "(VRP)" not "(cVRP)" in the parenthetical
+    on first use.
+  supersedes: 38
+- date: '2026-08-03'
+  rule: When the author of a letter, speech or public statement is known and identifiable
+    from the primary source, name that individual in the headline rather than referring
+    only to the publication or medium. For example, prefer "TrueLayer CEO argues UK
+    must own its payments infrastructure" over "FT letter argues UK must own its payments
+    infrastructure". Named individuals make stronger headlines and should not be replaced
+    by generic source references when the author's identity is the news.
+- date: '2026-08-03'
+  rule: When the standfirst describes a letter, speech or public statement, name the
+    individual author on first reference rather than referring to them by their organisation
+    or role alone. For example, prefer "In a letter to the Financial Times, Francesco
+    Simoneschi presses the case…" over "An open banking payments firm uses the Financial
+    Times letters page to press the case…". The named individual should be the grammatical
+    subject of the standfirst when they are the author of the action being described.
+- date: '2026-08-03'
+  rule: Do not draft a story based on a snippet, secondary summary or partial extract
+    of a source document when the full primary source is available. Before drafting,
+    obtain and read the actual primary source — for example, the full letter, press
+    release or official statement — and base the story on its actual content. Stories
+    drafted from snippets risk misrepresenting the author, omitting key arguments
+    and fabricating or assuming details not present in the source.
+- date: '2026-08-03'
+  rule: When a proof of concept or test has been completed, use the simple past or
+    present perfect ("have completed") rather than the present continuous ("are completing")
+    to reflect that the action is finished. Do not describe a concluded event as ongoing.
+- date: '2026-08-03'
+  rule: The standfirst should describe what happened and what it specifically demonstrates
+    or achieves — naming the mechanism, participants or concrete result — rather than
+    making a thematic claim about the broader significance. For example, prefer "A
+    proof-of-concept by Partior and OpenAssets has demonstrated simultaneous settlement
+    on a single transaction, potentially removing the need for intermediaries to manage
+    counterparty risk between execution and settlement" over "Regulated stablecoins,
+    tokenised deposits and digital assets can settle atomically on shared infrastructure,
+    advancing the case for interoperable digital money in wholesale markets." The
+    standfirst should be grounded in the specific development, not a thematic generalisation
+    derived from it.
+- date: '2026-08-04'
+  rule: 'Do not select stories that are stale. If the core news event occurred significantly
+
+    before the publication date, reject the story on grounds of timeliness. A story
+    must
+
+    be from the current week or at most the immediately preceding week to qualify
+    for
+
+    inclusion.'
+- date: '2026-08-04'
+  rule: 'Do not weaken the body''s opening sentence in order to avoid repetition with
+    the
+
+    standfirst. The body''s first sentence is the most important element of the story
+    and
+
+    must always be strong and direct. If repetition between the standfirst and the
+    body
+
+    lede is a problem, revise the standfirst — not the body opener.'
+  supersedes: 35
+- date: '2026-08-04'
+  rule: 'Do not open a paragraph with "For European banks, …" or "For European banks
+    and
+
+    fintechs, …" or any equivalent audience-address construction that frames the
+
+    paragraph''s relevance before making its substantive point. Remove the introductory
+
+    phrase and begin directly with the substantive point — eg, "The deal is a practical
+
+    example of the open finance thesis in action" rather than "For European banks,
+    the
+
+    deal is a practical example…".'
+- date: '2026-08-04'
+  rule: 'When a completed acquisition or transaction has a known date, use the simple
+    past
+
+    tense with that date — eg, "acquired Berlin-based Friendsurance on July 28" —
+    rather
+
+    than the present continuous ("is acquiring"). Use the present continuous only
+    for
+
+    ongoing or not-yet-completed arrangements; use the simple past for concluded events.'
+- date: '2026-08-04'
+  rule: 'Do not open the body with a scene-setting sentence that characterises competitive
+
+    pressure or market context before naming the company and its action. Lead directly
+
+    with the company and what it has done — eg, "Teya has launched a card machine…"
+
+    — rather than opening with a framing sentence such as "European SME acquirers
+    are
+
+    under growing pressure to differentiate beyond price, and Teya is responding with…".
+
+    The company and its action should be the grammatical subject of the lede.'
+- date: '2026-08-04'
+  rule: 'In the standfirst, do not lead with a specific product metric (eg, "Teya
+    Pro
+
+    processes most transactions in 1.7 seconds") when that figure also appears in
+    the
+
+    body. Instead, describe the product''s capability at a slightly higher level of
+
+    abstraction — eg, "Most transactions will be processed in less than 2 seconds"
+    —
+
+    reserving the precise figure for the body where it can be given proper context.
+    This
+
+    avoids near-verbatim repetition between the standfirst and the body''s opening
+
+    sentence.'
+- date: '2026-08-04'
+  rule: 'Do not introduce a product name as the grammatical subject of the standfirst
+    when
+
+    the headline already names that product. Use a descriptive noun phrase or reference
+
+    the capability directly instead — eg, "Most transactions will be processed in
+    less
+
+    than 2 seconds…" rather than "Teya Pro processes most transactions in 1.7 seconds…"
+
+    when "Teya Pro" already appears in the headline.'
+- date: '2026-08-18'
+  rule: In headlines, prefer precise action nouns over vague descriptors when naming
+    a transaction or deal. For example, write "acquisition of" rather than "deal for"
+    when the transaction is a straightforward purchase — eg, "Stripe agrees $7bn acquisition
+    of AI gateway OpenRouter" rather than "Stripe agrees $7bn deal for AI gateway
+    firm OpenRouter". Remove the company type descriptor (eg, "firm") from the headline
+    when the product or service name already carries sufficient identification.
+- date: '2026-08-18'
+  rule: In the standfirst, describe what the development specifically achieves or
+    enables — naming the mechanism, participants or concrete result — rather than
+    making a thematic claim about broader significance. For example, prefer "The deal
+    will extend Stripe's infrastructure ambitions beyond payments, giving it control
+    of the routing layer through which developers connect applications to LLMs" over
+    "Acquiring a key routing layer for AI model access would extend Stripe's infrastructure
+    play well beyond payments." Name the specific mechanism (eg, "routing layer",
+    "LLMs") in the standfirst rather than gesturing at a thematic consequence.
+- date: '2026-08-18'
+  rule: When describing what an acquired company does, use an analogy or functional
+    comparison to make the role concrete — eg, "a function analogous to what Stripe
+    itself does for payment methods" — rather than listing technical components (eg,
+    "handling authentication, billing and model selection") without context. Functional
+    analogies aid comprehension for a payments-specialist audience.
+- date: '2026-08-18'
+  rule: When describing a company's prior acquisitions or strategic moves, name the
+    specific target and date for each — eg, "its $1 billion purchase of billing platform
+    Metronome in December 2025" — rather than grouping them vaguely. Use this level
+    of specificity even when listing multiple precedents in a single sentence.
+- date: '2026-08-18'
+  rule: Do not close a story body with a general observation about price or valuation
+    when a more analytical closing sentence about competitive or structural consequences
+    can be written. Prefer a closing sentence that identifies a specific competitive
+    dynamic or structural consequence — eg, "the firm that controls both the routing
+    of model calls and the payment execution has a structural advantage" — rather
+    than a sentence that merely restates the deal price as evidence of strategic intent.
+- date: '2026-08-18'
+  rule: When an international story is selected for European relevance, the European
+    paragraph should name the specific competitive or structural consequence for European
+    providers — eg, "the next battleground is not just payment rails but the infrastructure
+    layer connecting AI systems to commercial transactions" — rather than framing
+    it as a general observation about what European firms should watch. The European
+    angle must name the specific dynamic at stake.
+- date: '2026-08-18'
+  rule: Do not open the body by naming the organisation from the headline as the grammatical
+    subject of the first sentence when the finding or development itself can serve
+    as the subject. Lead with the finding or data point, then identify the source.
+    For example, prefer "A new ECB survey shows that cash acceptance among euro area
+    businesses… has stabilised" over "The European Central Bank has published new
+    data showing that…".
+  supersedes: 57
+- date: '2026-08-18'
+  rule: When the standfirst must name specific initiatives or programmes affected
+    by a development, use those names explicitly rather than making a generic thematic
+    claim. For example, prefer "The decline in cash acceptance among euro area businesses
+    has stalled, challenging assumptions that underpin initiatives from Wero to the
+    digital euro" over "Fresh survey findings challenge the assumption that the pandemic
+    permanently shifted European businesses toward digital-only acceptance." Name
+    the initiatives, programmes or competitive dynamics affected rather than making
+    a generic thematic claim.
+  supersedes: 40
+- date: '2026-08-18'
+  rule: When explaining the premise of a competing initiative or programme, state
+    the assumption it rests on explicitly — eg, "is premised partly on the idea that
+    cash use is declining and a public digital alternative is needed" — so the reader
+    can evaluate whether the new data challenges that premise. Do not leave the connection
+    between data and implication implicit.
+- date: '2026-08-18'
+  rule: When a story is replaced because the original was based on an insufficiently
+    authoritative or analytical source, do not retain any elements of the original
+    — including its headline, stan
+- date: '2026-08-19'
+  rule: Do not select a story that lacks a concrete news event — a new announcement,
+    decision, data point or action. If the item contains no discernible news development,
+    reject it on grounds of news value regardless of topic relevance.
+- date: '2026-08-20'
+  rule: Do not open a paragraph with a sentence whose sole function is to label or
+    frame what follows — eg, "The tie-up is pitched squarely at the account primacy
+    problem." Remove such framing sentences and lead directly with the substantive
+    development or analysis. For example, prefer "As open finance regulations widen
+    data access, banks risk losing visibility…" over "The tie-up is pitched squarely
+    at the account primacy problem. As open finance regulations widen data access…".
+- date: '2026-08-20'
+  rule: Do not use "off-us" or similar internal banking jargon (eg, "off-us data")
+    in body text without explanation. Replace with plain English — eg, "other data"
+    or "data held at competing institutions" — that is immediately clear to a broad
+    professional audience.
+- date: '2026-08-20'
+  rule: Do not open a paragraph with "The integration reflects a broader pattern:"
+    or any equivalent construction that announces a pattern before stating it. Remove
+    the framing clause and lead directly with the substantive observation — eg, "Banks
+    are now treating open banking not just as a compliance obligation but as a competitive
+    intelligence layer."
+- date: '2026-08-20'
+  rule: 'Do not use a colon to introduce a restatement or elaboration of a "broader
+    pattern" observation mid-sentence when the point can be made as a direct declarative
+    sentence. For example, prefer "Banks are now treating open banking not just as
+    a compliance obligation but as a competitive intelligence layer" over "The integration
+    reflects a broader pattern: banks treating open banking not just as a compliance
+    obligation but as a competitive intelligence layer."'
+- date: '2026-08-20'
+  rule: Do not append detail about a named location (eg, "settling at the Bank of
+    England") to a headline when that detail is covered in the standfirst and can
+    be omitted to keep the headline concise. Keep headlines tight by removing subordinate
+    or explanatory clauses that belong in the standfirst or body — eg, prefer "Modulr
+    becomes direct participant in CHAPS" over "Modulr becomes direct participant in
+    CHAPS, settling at the Bank of England".
+- date: '2026-08-20'
+  rule: 'When a vague temporal reference such as "since launching its bank-on-file
+    product" can be made more precise by adding the month of launch, include the month
+    — eg, "since launching its bank-on-file product in June". Apply the standard precision
+    rule: use the most specific date available rather than leaving a temporal reference
+    vague.'
+  supersedes: 19
+- date: '2026-08-21'
+  rule: 'Do not open the standfirst by framing the story as a problem or gap that
+    the development
+
+    targets — eg, "A practical gap in agentic payments … is the target of a new three-way
+
+    partnership." Instead, lead with the development itself as the grammatical subject
+    and
+
+    state what it does or achieves — eg, "The new three-way partnership combines open
+    banking
+
+    rails with identity and commerce orchestration to verify identity, intent and
+    payment
+
+    authorisation when an AI agent acts on a consumer''s behalf." The standfirst should
+
+    describe the action and its purpose, not frame the action as an answer to a named
+    problem.'
+- date: '2026-08-21'
+  rule: 'Do not open a paragraph with a colon-introduced elaboration of a "growing
+    pattern" or
+
+    "broader pattern" observation. Instead, integrate the elaboration directly into
+    the
+
+    sentence as a prepositional or participial phrase. For example, prefer "The approach
+
+    reflects a growing pattern among digital banks of embedding AI directly into the
+    banking
+
+    interface rather than exposing raw data to third-party models" over "The approach
+    reflects
+
+    a growing pattern among digital banks: embedding AI directly into the banking
+    interface
+
+    rather than exposing raw data to third-party models." Remove the colon and restructure
+
+    so the elaboration follows grammatically without a colon separator.'
+- date: '2026-08-21'
+  rule: 'Do not append competitive positioning or comparative framing to the standfirst
+    when the
+
+    body already develops that point. Keep the standfirst focused on the specific
+    development
+
+    and what it does; remove trailing clauses that characterise the company''s competitive
+
+    stance — eg, "positioning the bank against high-street rivals and newer AI-native
+    fintechs
+
+    in the race to embed intelligence into everyday banking" — when that competitive
+    context
+
+    is covered in the body. The standfirst should describe the development, not editorially
+
+    characterise its competitive significance.'
+- date: '2026-08-21'
+  rule: 'When a specific year is known for a past event cited in the body, include
+    that year
+
+    rather than omitting it. For example, write "completed in June 2024" rather than
+
+    "completed in June" when the year is available and material to the reader''s understanding
+
+    of the timeline. Do not reduce a date that includes a year to month-only when
+    the year
+
+    adds precision.'
+  supersedes: 19
+- date: '2026-08-25'
+  rule: 'Do not append a sources list or footnote-style citation block at the end
+    of a story body.
+
+    Source attribution should be integrated naturally into the body text where relevant
+    and not
+
+    collected into a trailing italicised "Sources:" section with hyperlinked references.
+    Remove
+
+    any such block entirely from the published output.'
+- date: '2026-08-25'
+  rule: 'Do not select stories based on non-professional survey results. Consumer
+    or public opinion
+
+    polls that do not meet a professional or evidential standard — for example, unscientific
+
+    polls, vox-pop surveys or non-representative samples — do not constitute news
+    and should
+
+    be rejected on grounds of significance and source quality.'
+- date: '2026-08-25'
+  rule: 'When a paragraph opens by naming an organisation as the grammatical subject
+    and that
+
+    organisation''s name is immediately followed by a founding or background clause,
+    restructure
+
+    so the founding or background clause leads and the organisation name follows —
+    eg, "Founded
+
+    in 2018 by Ozan Ozerk, OpenPayd already provides…" rather than "OpenPayd, founded
+    in 2018
+
+    by Ozan Ozerk, already provides…". This avoids opening a paragraph with the organisation
+
+    name as a bare subject when introductory context can be foregrounded more naturally.'
+- date: '2026-08-26'
+  rule: 'When using dashes in body text, use en-dashes (–) rather than em-dashes (—).
+    Do not
+
+    use em-dashes anywhere in body text, headlines or standfirsts. For example, write
+
+    "a challenge that will intensify – reducing headcount" not "a challenge that will
+
+    intensify — reducing headcount". This applies to all dash uses in body copy including
+
+    parenthetical asides, trailing clauses and list introducers.'
+- date: '2026-08-27'
+  rule: 'Do not select a story whose core news event occurred significantly before
+    the publication date. Apply a strict recency threshold: if the development being
+    reported is stale — for example, from a previous week or earlier — reject the
+    story on grounds of timeliness regardless of topic relevance. Editor note: "Stale."'
+- date: '2026-08-27'
+  rule: Do not cover the publication of quarterly or annual results as a story in
+    its own right. Results are only worth covering if they are genuinely notable —
+    for example, a record profit, a surprising turnaround, or an unexpected loss —
+    and even then only if the company is a large or particularly significant player
+    in the payments sector. Use an en-dash (–) rather than an em-dash when a dash
+    is required in the note.
+  supersedes: 44
+- date: '2026-08-28'
+  rule: 'When the Financial Conduct Authority (or any other organisation) is introduced
+    with its
+
+    abbreviation in parentheses on first use, do not introduce the abbreviation if
+    it does
+
+    not recur later in the same piece. If "FCA" (or any other abbreviation) appears
+    only
+
+    once in the body, write the full name without the parenthetical abbreviation —
+    eg,
+
+    "the Financial Conduct Authority" rather than "the Financial Conduct Authority
+    (FCA)".
+
+    This is an application of rule [13]: only introduce a parenthetical abbreviation
+    if the
+
+    short form recurs in the same piece.'
+  supersedes: 13
+- date: '2026-08-28'
+  rule: 'Do not include the specific date of an announcement or report publication
+    (eg, "reported
+
+    on August 27" or "announced on August 27") in the body''s opening or second sentence
+    when
+
+    the date adds no material precision to the story. If the date is relevant, include
+    it in
+
+    a subordinate clause or attribution phrase; if it is not essential to understanding
+    the
+
+    news, omit it entirely. Do not append a "reported on [date]" clause to a sentence
+    merely
+
+    to anchor the story temporally when the date has no bearing on the substance.'
+- date: '2026-09-01'
+  rule: Do not open a paragraph with "For European payments professionals, the consultation
+    is relevant on two fronts" or any equivalent construction that frames the paragraph's
+    relevance for a named audience before making the substantive point. Remove the
+    audience-address framing entirely and lead directly with the substantive content
+    — eg, "Singapore is a major hub for cross-border stablecoin settlement…" rather
+    than "For European payments professionals, the consultation is relevant on two
+    fronts. Singapore is a major hub…".
+  supersedes: 42
+- date: '2026-09-01'
+  rule: Do not open a paragraph with "The European dimension is direct" or any equivalent
+    construction that announces the European relevance of a development before stating
+    it. Remove the framing sentence entirely and lead directly with the substantive
+    European connection — eg, "The Banque de France and Swiss National Bank are both
+    participants…" rather than "The European dimension is direct. The Banque de France
+    and Swiss National Bank are both participants…".
+- date: '2026-09-01'
+  rule: 'Do not select a story on the grounds that it advances or follows up on a
+    development already covered in a previous edition when the follow-up does not
+    move the story forward significantly. A story must introduce genuinely new information
+    or a meaningfully different angle to justify inclusion; incremental updates that
+    do not materially advance the narrative should be rejected. Editor note: "Doesn''t
+    advance the news story."'
+- date: '2026-09-02'
+  rule: 'Do not include a specific count of participants (eg, "Twenty-one global banks")
+    in the
+
+    headline when that count adds detail without adding essential information. Prefer
+    a general
+
+    noun phrase (eg, "Global banks") unless the specific number is itself newsworthy
+    or unique.
+
+    Keep headlines tight by removing numeric qualifiers that merely restate body detail.'
+- date: '2026-09-02'
+  rule: 'Do not name specific member institutions in the standfirst when the body
+    will introduce
+
+    them. Remove named examples (eg, "including Deutsche Bank, Lloyds and Credit Agricole")
+
+    from the standfirst and keep the standfirst at the level of the key point — eg,
+    "Eight
+
+    European lenders are among the institutions planning…" rather than "Eight European
+    lenders
+
+    — including Deutsche Bank, Lloyds and Credit Agricole — are among the institutions
+
+    planning…". Reserve named examples for the body where they can be given proper
+    context.'
+- date: '2026-09-03'
+  rule: 'When "A2A" (or any other abbreviation) forms part of an official product
+    name, do not
+
+    expand it to its full form. The standard spell-out-on-first-use rule (rule [2])
+    does not
+
+    apply to abbreviations that are integral to a branded product or proper noun —
+    eg, write
+
+    "A2A Protect" not "account-to-account (A2A) Protect" when "A2A Protect" is the
+    official
+
+    product name. Apply the expansion rule only to standalone abbreviations used as
+    generic
+
+    descriptors, not to abbreviations embedded in product or brand names.'
+  supersedes: 2
+- date: '2026-09-03'
+  rule: 'When a sentence combines background context about a product''s origin with
+    a new
+
+    development in the same clause, split it into two sentences: one stating the background
+
+    context and one stating the new development. Do not use an en-dash to append a
+
+    subordinate background clause (eg, "A2A Protect launched as Visa''s answer to
+    the fraud
+
+    risks inherent in real-time account-to-account payments – a segment where the
+    company
+
+    has less natural presence…") to a sentence about a new development. Instead, place
+    the
+
+    background context in its own sentence and open the following sentence with the
+    new
+
+    development — eg, "Account-to-account payments is a segment where Visa has less
+    natural
+
+    presence than in card-based transactions. Adding Featurespace''s adaptive behavioural
+
+    analytics to A2A Protect sharpens the product''s real-time scoring…".'
+- date: '2026-09-03'
+  rule: 'When a specific month for a past announcement or event is known from primary
+    sources,
+
+    use that month rather than a vague or incorrect approximation. Do not write "in
+    March"
+
+    when the event occurred in June, or substitute a different month when the correct
+    one
+
+    is available. Verify dates against the primary source before drafting — do not
+    assume
+
+    or approximate a month when the correct one is ascertainable.'
+- date: '2026-09-04'
+  rule: Do not include "in what would be the first direct link between X and Y" or
+    equivalent landmark-claim clauses in the standfirst when that claim also appears
+    in the body or when it adds speculative framing to what is an early-stage development.
+    Keep the standfirst concise and focused on the specific development; remove trailing
+    clauses that editorially characterise the significance of the event (such as historical
+    firsts) when those characterisations belong in the body or are speculative.
+- date: '2026-09-04'
+  rule: Do not append a trailing clause to the standfirst that extends or generalises
+    the specific development described — eg, "extending the logic of the FCA's existing
+    open banking affordability work into housing." Keep the standfirst tight and focused
+    on the specific development itself; remove trailing contextualising or comparative
+    clauses that belong in the body rather than the standfirst summary.
+- date: '2026-09-07'
+  rule: Do not append a trailing parenthetical or appositive clause to the standfirst
+    that names a specific example (eg, "marked by a Siemens treasury transaction")
+    when that example is explained in the body. Keep the standfirst at the level of
+    the key point without naming specific illustrative details that belong in the
+    body.
+- date: '2026-09-07'
+  rule: When a parenthetical aside in a sentence contains a subordinate qualifying
+    clause (eg, "first announced in September 2025 and opened to live bank pilots
+    in July"), use parentheses rather than en-dashes to enclose it. Reserve en-dashes
+    for cases where parentheses would be awkward or where the aside is a longer elaboration;
+    for brief subordinate clauses, prefer parentheses.
+  supersedes: 45
+- date: '2026-09-07'
+  rule: When a sentence uses an en-dash to introduce a participial or appositive phrase
+    describing an approach or method (eg, "Swift's approach – layering distributed
+    ledger technology onto existing correspondent banking relationships –"), restructure
+    using "of" or another preposition to integrate the phrase directly — eg, "Swift's
+    approach of layering distributed ledger technology onto existing correspondent
+    banking relationships". Do not use dashes to introduce a defining or descriptive
+    phrase when a preposition integrates it more cleanly.
+- date: '2026-09-07'
+  rule: 'Do not open a paragraph with a framing sentence that characterises a warning
+    or finding as reinforcing "a pattern visible across" a region or sector before
+    making the substantive point — eg, "The warning reinforces a pattern visible across
+    European payments:". Remove the framing sentence entirely and lead directly with
+    the substantive development — eg, "As instant payment volumes grow…" rather than
+    "The warning reinforces a pattern visible across European payments: as instant
+    payment volumes grow…".'
+- date: '2026-09-08'
+  rule: When an abbreviation such as "OCC" is introduced for the first time in the
+    body and will recur later in the same piece, spell out the full name on first
+    use and introduce the abbreviation in parentheses — eg, "The US Office of the
+    Comptroller of the Currency (OCC)" — before using the abbreviation again. Apply
+    the standard spell-out-on-first-use rule even for US regulatory bodies that may
+    be familiar to some readers.
+- date: '2026-09-08'
+  rule: Do not use an en-dash to introduce a trailing participial or resultative clause
+    at the end of a sentence when a comma integrates it more cleanly. For example,
+    prefer "access Federal Reserve payment systems directly, ending its reliance on
+    partner banks for US operations" over "access Federal Reserve payment systems
+    directly – ending its reliance on partner banks for US operations".
+- date: '2026-09-08'
+  rule: Do not capitalise the individual words of a proposed or informal framework
+    name when it is being described rather than cited as an official proper noun.
+    Write "a BRICS+ digital payments and open finance framework" rather than "a BRICS+
+    Digital Payments and Open Finance Framework" unless the name has been formally
+    adopted and capitalised by the issuing body. Additionally, when a report recommends
+    a framework rather than formally producing one, use "proposed" rather than "produced
+    a report recommending" — state the action directly.
+- date: '2026-09-08'
+  rule: 'Do not use a colon to split a cause-and-effect, contrast or strategic-question
+    construction into two halves within a single sentence when the point can be made
+    as a single continuous clause. For example, prefer "face a strategic question
+    about whether BRICS+ interoperability develops as a complement to existing global
+    standards… or as a parallel architecture" over "face a strategic question: whether
+    BRICS+ interoperability develops as a complement… or as a parallel architecture".
+    Recast with a preposition or subordinating conjunction to integrate the clause
+    grammatically.'
+  supersedes: 54
+- date: '2026-09-10'
+  rule: 'Do not open the body by naming the publication of a report or document as
+    the grammatical
+
+    subject when the organisation''s action or call is what matters. Lead with what
+    the
+
+    organisation is doing or arguing — eg, "Innovate Finance has called on the UK
+    government
+
+    to move more quickly on open finance policy" — and move the report reference into
+    a
+
+    subordinate clause in the following sentence — eg, "In a newly published report,
+    the trade
+
+    body positions…". The fact of publication is supporting detail; the substantive
+    action or
+
+    argument is the lede.'
+- date: '2026-09-11'
+  rule: Prefer the simple present perfect ("has delayed") over the periphrastic "has
+    decided to delay" when the action itself is what matters. Write the action directly
+    rather than framing it as a decision to act — eg, "The EPC has delayed…" not "The
+    EPC has decided to delay…".
+  supersedes: 58
+- date: '2026-09-21'
+  rule: 'When an organisation such as the European Central Bank is introduced for
+    the first time
+
+    in the body and its abbreviation will recur later in the same piece, introduce
+    the full
+
+    name followed by its abbreviation in parentheses on first use — eg, "The European
+    Central
+
+    Bank (ECB)" — even when the full name appears in the headline or standfirst. The
+    body
+
+    must be self-contained; do not rely on the headline or standfirst to have established
+    the
+
+    abbreviation. Only introduce the parenthetical abbreviation if the short form
+    recurs later
+
+    in the same piece.'
+- date: '2026-09-21'
+  rule: 'Do not append a legal-entity suffix (such as "S.A.", "Ltd", "GmbH", "N.V.")
+    to a company
+
+    name in body text, headlines or standfirsts unless the legal form is directly
+    relevant to
+
+    the story. Use the plain trading name — eg, "Riverty Bank" not "Riverty Bank S.A.".
+    This
+
+    applies even when the legal entity name forms part of the subsidiary''s official
+    registered
+
+    title; use the trading name without the suffix in all editorial contexts.'
+  supersedes: 59
+- date: '2026-09-21'
+  rule: 'When the standfirst refers to a subject already named in the headline using
+    a possessive
+
+    or attributive construction, include the possessive pronoun or short identifier
+    to anchor
+
+    the reference precisely — eg, "Ant''s cross-border infrastructure" rather than
+    "cross-border
+
+    infrastructure" — when the omission would leave the noun phrase ambiguous or unanchored.
+
+    The standfirst should be specific enough to be read independently of the headline,
+    but
+
+    without restating the proper noun from the headline as the grammatical subject.'
+- date: '2026-09-22'
+  rule: 'Do not select stories that are too minor or inconsequential to be significant
+    for the target audience of European payments professionals. Apply a significance
+    threshold: if a story would not materially affect or interest a senior European
+    payments professional, reject it on grounds of significance regardless of topic
+    relevance. Editor note: "Very minor story."'
+- date: '2026-09-24'
+  rule: 'Do not select a story when the source article fails to identify or explain
+    what the
+
+    central subject (eg, a company such as "bunq") is. If the primary source does
+    not
+
+    provide sufficient context about a named entity for a reader to understand its
+
+    relevance, reject the story on grounds of source quality and clarity.'
+- date: '2026-09-24'
+  rule: 'Do not select a story on the grounds that a non-European regulatory or policy
+
+    approach is similar to, or parallels, an EU regulatory approach. Similarity to
+
+    EU regulatory frameworks alone does not make a non-European story relevant to
+    a
+
+    European payments audience. The story must have a direct and plausible connection
+
+    to European market dynamics, regulation or competitive landscape; a structural
+
+    resemblance between two regulatory regimes is not sufficient grounds for inclusion.'
+- date: '2026-09-28'
+  rule: 'Do not open a paragraph with "The timing is pointed" or any equivalent construction
+
+    that announces the significance of timing before making the substantive point.
+    Remove
+
+    the framing sentence entirely and lead directly with the substantive development
+    that
+
+    follows it — eg, begin with "Monzo posted pre-tax profit of…" rather than "The
+    timing
+
+    is pointed. Monzo posted pre-tax profit of…".'
+- date: '2026-09-29'
+  rule: Do not select a survey or study commissioned and published by a commercial
+    vendor (such as Sumsub) as a news story when the survey is not independent. Only
+    include survey-based stories when the data originates from an independent research
+    body, regulator, central bank or academic institution. A vendor-published survey
+    about a topic in which the vendor has a commercial interest does not constitute
+    independent evidence and should be rejected on grounds of source quality.
+- date: '2026-09-29'
+  rule: When the European Central Bank (or any other organisation) is introduced for
+    the first time in the body and its abbreviation will recur later in the same piece,
+    introduce the full name followed by its abbreviation in parentheses on first use
+    — eg, "The European Central Bank (ECB)" — even when the abbreviation appears in
+    the headline or standfirst. The body must be self-contained; do not rely on the
+    headline or standfirst to have established the abbreviation. Only introduce the
+    parenthetical abbreviation if the short form recurs later in the same piece.
+- date: '2026-10-01'
+  rule: Use the official form of a company name. Do not use an ampersand ("&") when
+    the official form uses "and". Write "Slaughter and May" not "Slaughter & May".
+  supersedes: 61
+- date: '2026-10-02'
+  rule: 'Do not select a story that is a minor update to a previously covered or ongoing
+
+    development when the update is not significant enough to stand as a lead story
+    in
+
+    its own right. Apply a significance threshold: if the new information is incremental
+
+    rather than materially new — a new announcement, a changed position, or a concrete
+
+    new development — reject it on grounds of significance regardless of topic relevance.
+
+    Editor note: "Minor update, not significant enough to be a lead story."'
+- date: '2026-10-05'
+  rule: 'When introducing a named product or tool in the same sentence as the company
+    and action,
+
+    do not embed the product name as an appositive immediately after the verb — eg,
+    "has
+
+    launched Agentic Checkout, a tool that…". Instead, introduce the product name
+    as the
+
+    subject of a following sentence — eg, "has launched a tool that… Agentic Checkout
+
+    collapses the traditional funnel…". This keeps the company and its action as the
+    clear
+
+    grammatical subject of the lede, with the product name foregrounded in the next
+    sentence.'
+  supersedes: 37
+- date: '2026-10-05'
+  rule: 'When introducing the Financial Conduct Authority (or any other organisation)
+    with its
+
+    abbreviation in parentheses on first use, do not place the parenthetical abbreviation
+
+    inside a possessive construction — eg, do not write "the Financial Conduct Authority''s
+
+    (FCA)". Instead, restructure the sentence so the organisation name appears as
+    a noun
+
+    allowing the parenthetical abbreviation to be introduced cleanly — eg, "the Financial
+
+    Conduct Authority (FCA)" — before using the possessive. If the abbreviation will
+    not
+
+    recur later in the same piece, omit the parenthetical entirely and use the full
+    name
+
+    without abbreviation, including in possessive constructions — eg, "the Financial
+    Conduct
+
+    Authority''s broader direction of travel" rather than "the Financial Conduct Authority''s
+
+    (FCA) broader direction of travel".'
+- date: '2026-10-07'
+  rule: 'When a well-known organisation''s abbreviation appears in the standfirst
+    but the full
+
+    name has not yet been established in the body, introduce the full name followed
+    by its
+
+    abbreviation in parentheses on first use in the body — eg, "The Bank of England
+    (BoE)"
+
+    — even if the abbreviation is used in the standfirst. The body must be self-contained;
+
+    do not rely on the standfirst to have established the abbreviation. Only introduce
+    the
+
+    parenthetical abbreviation if the short form recurs later in the same piece.'
+- date: '2026-10-09'
+  rule: 'Do not select a story that reiterates a previously reported position, decision
+    or
+
+    development without adding materially new information. A reiteration — where the
+
+    story restates or reinforces something already covered without a new announcement,
+
+    changed position or concrete new development — should be rejected on grounds of
+
+    news value. Editor note: "Reiteration rather than news."'
+- date: '2026-10-09'
+  rule: 'When an organisation such as the Payment Systems Regulator is introduced
+    for the
+
+    first time in the body and its abbreviation will recur later in the same piece,
+
+    introduce the full name followed by its abbreviation in parentheses on first use
+    —
+
+    eg, "The Payment Systems Regulator (PSR)" — before using the abbreviation again.
+
+    The body must be self-contained; do not rely on the headline or standfirst to
+    have
+
+    established the abbreviation. Only introduce the parenthetical abbreviation if
+    the
+
+    short form recurs later in the same piece.'
+- date: '2026-10-13'
+  rule: 'When an organisation has already been introduced with its full name and parenthetical
+
+    abbreviation earlier in the same piece, use only the abbreviation on subsequent
+
+    references — do not revert to spelling out the full name again. For example, write
+
+    "the IFC" on second reference rather than "the International Finance Corporation
+    (IFC)"
+
+    once the abbreviation has been established. This is an application of rule [9]:
+    the
+
+    first use establishes the short form; all later references should use it consistently.'
+- date: '2026-10-13'
+  rule: 'When a country or organisation has already been named as the grammatical
+    subject of a
+
+    preceding paragraph, replace the proper noun with a descriptive noun phrase on
+    the
+
+    next reference within the following paragraph to avoid mechanical repetition —
+    eg,
+
+    "The Gulf state was among the first in the region to introduce open banking regulations"
+
+    rather than "Bahrain was among the first Gulf states to introduce open banking
+
+    regulations". Use a referring expression ("The Gulf state", "the central bank",
+    "the
+
+    regulator") rather than repeating the proper noun when the referent is unambiguous
+    from
+
+    context.'
+  supersedes: 65
+- date: '2026-10-14'
+  rule: 'Do not select a story whose core news event occurred more than a few weeks
+    before the
+
+    publication date. Apply a strict recency threshold: if the development being reported
+
+    was published or occurred in a previous month — for example, in September when
+    the
+
+    edition is in October — reject the story on grounds of timeliness regardless of
+    topic
+
+    relevance. Editor note: "Stale, published in September at least, possibly earlier."'
+- date: '2026-10-16'
+  rule: 'When an abbreviation such as "MiCA" is introduced in parentheses on first
+    use in a piece,
+
+    use that abbreviation on every subsequent occurrence in the same piece — do not
+    revert to
+
+    spelling out the full term again. Conversely, if the abbreviation will not recur
+    later in
+
+    the same piece, do not introduce it in parentheses at all; spell out the term
+    in full on
+
+    every occurrence without adding the parenthetical. This is an application of rule
+    [13]:
+
+    only introduce a parenthetical abbreviation if the short form recurs in the same
+    piece,
+
+    and once introduced, use it consistently on all subsequent references.'
+  supersedes: 13
+- date: '2026-10-19'
+  rule: 'Do not use "FCA''s" as a possessive standalone acronym when the full name
+    has not yet been
+
+    established in the same piece. Write "the Financial Conduct Authority''s" on first
+    reference
+
+    rather than "FCA''s" when the abbreviation has not been introduced with its full
+    form earlier
+
+    in the same body text. This is an application of the standard spell-out-on-first-use
+    rule
+
+    to possessive constructions: the full name must appear before the abbreviation
+    can be used,
+
+    including in possessive form.'
+- date: '2026-10-19'
+  rule: 'Do not select a story based on self-serving research — that is, research
+    or survey data
+
+    commissioned, produced or published by a commercial organisation about a topic
+    in which
+
+    that organisation has a direct commercial interest. Only include research-based
+    stories
+
+    when the data originates from an independent research body, regulator, central
+    bank or
+
+    academic institution. Self-serving research does not constitute independent evidence
+    and
+
+    should be rejected on grounds of source quality.'
+- date: '2026-10-19'
+  rule: 'Do not select an international story on the grounds of European relevance
+    unless that
+
+    relevance arises naturally and can be expressed in the lede without contrivance.
+    If the
+
+    European angle has to be forced or shoehorned into a story where it is not obvious,
+    reject
+
+    the story. European relevance must be immediately evident from the story''s substance,
+    not
+
+    constructed to justify inclusion.'
+  supersedes: 60
+- date: '2026-10-20'
+  rule: When an individual's title includes a possessive reference to an organisation
+    that is being introduced with a parenthetical abbreviation on first use, restructure
+    the title so the organisation name appears as a noun phrase allowing the abbreviation
+    to be introduced cleanly — eg, "chief data, information and intelligence officer
+    at the Financial Conduct Authority (FCA)" rather than "the Financial Conduct Authority's
+    chief data, information and intelligence officer". Do not place the parenthetical
+    abbreviation inside a possessive construction. This is an application of the rule
+    against possessive constructions when introducing a parenthetical abbreviation.
+- date: '2026-10-21'
+  rule: Do not use an em-dash or en-dash to introduce a list of examples mid-sentence
+    when "such as" or "including" integrates them more cleanly. For example, prefer
+    "Traditional credential-testing methods such as making small purchases or donations
+    carry costs" over "Traditional credential-testing methods — making small purchases
+    or donations — carry costs". Use "such as" or "including" to introduce illustrative
+    examples grammatically rather than setting them off with dashes.
+  supersedes: 67
+- date: '2026-10-22'
+  rule: 'Do not append a sources list or footnote-style citation block at the end
+    of a story body.
+
+    Source attribution should be integrated naturally into the body text where relevant
+    and not
+
+    collected into a trailing italicised "Sources:" section with hyperlinked references.
+    Remove
+
+    any such block entirely from the published output. This applies even when the
+    sources block
+
+    uses markdown link formatting — eg, "*Sources: [Title](url) — Publication*" —
+    rather than
+
+    a plain list. The rule applies universally: no sources block of any format should
+    appear at
+
+    the end of a published story body.'
+- date: '2026-10-22'
+  rule: 'When an organisation such as the European Banking Authority or the Financial
+    Conduct
+
+    Authority is introduced for the first time in the body and its abbreviation will
+    recur
+
+    later in the same piece, introduce the full name followed by its abbreviation
+    in
+
+    parentheses on first use — eg, "The European Banking Authority (EBA)" or "the
+    Financial
+
+    Conduct Authority (FCA)" — before using the abbreviation again. Do not use the
+
+    abbreviation before the parenthetical introduction has been established, even
+    if the
+
+    abbreviation appeared in a prior paragraph without the full name. The body must
+    be
+
+    self-contained; do not rely on the headline or standfirst to have established
+    the
+
+    abbreviation. Only introduce the parenthetical abbreviation if the short form
+    recurs
+
+    later in the same piece.'
+- date: '2026-10-22'
+  rule: 'When listing regulatory or institutional bodies in full within a sentence
+    — particularly
+
+    where abbreviations have already been introduced — do not use abbreviated forms
+    for bodies
+
+    that have not yet been individually introduced with their full names. For example,
+    write
+
+    "the European Securities and Markets Authority, and the European Insurance and
+    Occupational
+
+    Pensions Authority" rather than "ESMA and EIOPA" when those abbreviations have
+    not been
+
+    established earlier in the same piece. Apply the standard spell-out-on-first-use
+    rule to
+
+    each body individually, even when they appear in a list alongside a body whose
+    abbreviation
+
+    has already been introduced.'
+- date: '2026-10-23'
+  rule: 'When introducing a named individual on first reference, place their full
+    name as the
+
+    grammatical subject of the sentence, followed by their title in apposition — eg,
+
+    "Nikhil Rathi, chief executive of the Financial Conduct Authority (FCA)" rather
+    than
+
+    "The Financial Conduct Authority''s chief executive, Nikhil Rathi". Lead with
+    the
+
+    person''s name, not their title or organisation. This applies even when the organisation
+
+    is the institutional subject of the broader story.'
+  supersedes: 15
+- date: '2026-10-23'
+  rule: 'When introducing an organisation name for the first time and its initialised
+    form will
+
+    be introduced in parentheses for later use, avoid possessive constructions — eg,
+    do not
+
+    write "The Financial Conduct Authority''s chief executive". Instead, restructure
+    so the
+
+    organisation name appears as a noun phrase — eg, "chief executive of the Financial
+
+    Conduct Authority (FCA)" — allowing the parenthetical abbreviation to be introduced
+
+    cleanly. Do not place a parenthetical abbreviation inside or immediately after
+    a
+
+    possessive construction.'
+- date: '2026-10-23'
+  rule: 'Do not open the body by naming the publication of a document as the grammatical
+    subject
+
+    when the substantive development is what matters. Lead with what the organisation
+    has
+
+    done or established — eg, "The Payment Systems Regulator (PSR) has set out binding
+
+    requirements for Confirmation of Payee" — and move the document name and publication
+
+    date into the following sentence as supporting detail — eg, "Specific Direction
+    17,
+
+    published on October 22, gives the PSR…". The fact of publication is supporting
+    detail;
+
+    the substantive action or requirement is the lede.'
+- date: '2026-10-23'
+  rule: 'Do not use "APP fraud" as an abbreviation for "authorised push payment fraud"
+    without
+
+    spelling out the full form on first use. Write "authorised push payment fraud"
+    in full
+
+    on first reference, introducing "(APP fraud)" in parentheses only if the abbreviation
+
+    recurs later in the same piece. Apply the standard spell-out-on-first-use rule
+    to this
+
+    term as to any other non-standard abbreviation.'
+- date: '2026-10-23'
+  rule: 'When an abbreviation such as "TIPS" is introduced in a piece but only used
+    once in the
+
+    body, do not introduce the parenthetical abbreviation at all — spell out the full
+
+    descriptive name on that single occurrence instead. Write "Europe''s instant payment
+
+    settlement system" rather than "TIPS" or "TARGET Instant Payment Settlement (TIPS)"
+
+    when the abbreviation does not recur. Apply the standard rule: only introduce
+    a
+
+    parenthetical abbreviation if the short form recurs later in the same piece.'
+  supersedes: 69
+- date: '2026-10-23'
+  rule: 'When an abbreviation such as "SEPA" appears only once in the body, write
+    out the full
+
+    name — "Single Euro Payments Area" — without adding the abbreviation in parentheses,
+
+    even if the abbreviation recurs elsewhere in the piece in a different context
+    (eg, in a
+
+    following paragraph referring to "SEPA instant rails"). If the abbreviation will
+    recur,
+
+    introduce it in parentheses on first use — eg, "the Single Euro Payments Area
+    (SEPA)"
+
+    — and use "SEPA" on all subsequent references. Do not write the parenthetical
+    on first
+
+    use and then fail to use the abbreviation again, nor use the abbreviation before
+    it has
+
+    been introduced with its full form.'
+  supersedes: 13
+- date: '2026-11-09'
+  rule: 'Do not attach a resultative or consequential clause to a sentence with a
+    comma when
+
+    the clause is substantive enough to stand as its own sentence. When a main clause
+
+    (eg, a launch or action) is followed by a clause explaining what that action achieves
+
+    or implies, split them into two sentences rather than joining them with a comma.
+
+    For example, prefer "Payments Canada has launched its instant payments network.
+    The
+
+    move brings one of Europe''s largest trade and remittance partners into line with
+    the
+
+    global expectation…" over "Payments Canada has launched its instant payments network,
+
+    bringing one of Europe''s largest trade and remittance partners into line with
+    the
+
+    global expectation…".'
+- date: '2026-11-09'
+  rule: 'Use the percentage symbol (%) rather than spelling out "per cent" in body
+    text.
+
+    Write "32%" not "32 per cent". This applies in all body copy.'
+  supersedes: 73
+- date: '2026-11-09'
+  rule: 'When referring to a national regulator, include the country adjective on
+    first
+
+    reference to disambiguate — eg, "the UK''s Financial Conduct Authority" rather
+    than
+
+    "the Financial Conduct Authority" — when the country has not been established
+    as the
+
+    clear subject of the surrounding passage. This applies even mid-body when the
+
+    regulator is introduced for the first time in that paragraph or section.'
+  supersedes: 74
+- date: '2026-11-13'
+  rule: When an abbreviation is introduced in parentheses on first use, only do so
+    if that abbreviation recurs later in the same piece. If the short form never appears
+    again, spell out the term in full without adding the abbreviation in brackets.
+    This applies even to well-known organisational abbreviations such as "CBK" — if
+    the abbreviation does not recur in the body, write "The Central Bank of Kuwait"
+    without the parenthetical "(CBK)". Do not introduce a parenthetical abbreviation
+    that serves no subsequent purpose.
+  supersedes: 13
+- date: '2026-11-17'
+  rule: When introducing a named subject who is building or leading a named product
+    or venture, do not open by naming both the person and the product as co-subjects
+    in the same clause. Instead, introduce the person and their action first, then
+    bring in the product name as a secondary identification in a subordinate or appositive
+    position — eg, "Anne Boden, founder of Starling Bank, is building a current account
+    platform designed for customers who delegate spending decisions to AI agents.
+    Boden told The Sunday Times the venture, known as Lockwood, would be…" rather
+    than "Anne Boden, founder of Starling Bank, is building Lockwood, a current account
+    platform designed for…". This keeps the person as the clear agent and introduces
+    the product name in a subordinate or appositive position.
+  supersedes: 76
+- date: '2026-11-20'
+  rule: When introducing an individual on first reference alongside their organisation,
+    do not lead with the person's name and title as the grammatical subject when the
+    organisation itself is the agent of the action. Lead with the organisation as
+    subject, then introduce the individual's statement or announcement in a following
+    clause — eg, "The Monetary Authority of Singapore (MAS) will develop… Announced
+    on November 19, MAS managing director Chia Der Jiun said…" rather than "Chia Der
+    Jiun, managing director of the Monetary Authority of Singapore (MAS), announced…".
+    Reserve the name-first construction for contexts where the individual, not the
+    organisation, is the primary agent.
+  supersedes: 15
+- date: '2026-11-24'
+  rule: 'Do not state which specific countries or entities are involved in a development
+    when
+
+    those details are not confirmed by a reliable primary source. Verify all named
+
+    participants, geographies and timelines against the primary source (eg, an official
+
+    press release or central bank announcement) before drafting. If the primary source
+
+    names only some participants, report only those — do not assume or fabricate additional
+
+    ones. For example, do not list five countries when the source names only two at
+    launch
+
+    and three as new additions.'
+- date: '2026-11-24'
+  rule: 'When a story covers an expansion or addition to an existing scheme or system,
+    frame
+
+    the headline and standfirst around the new development (the addition) rather than
+
+    restating the original launch as the news. For example, prefer "Western Balkans''
+
+    TIPS-based instant payments adds three new economies" over "Western Balkans launch
+
+    TIPS-based instant payments across five economies" when the launch of the original
+
+    system has already occurred and the news is the expansion. The headline should
+
+    identify what is new, not restate what has already happened.'
+- date: '2026-11-24'
+  rule: 'When a system or scheme was already live before the story''s publication
+    date,
+
+    use the definite article ("The regional instant payment system") in the standfirst
+
+    rather than the indefinite article ("A regional instant payment system"). The
+
+    definite article signals that the system is already established; the indefinite
+
+    article implies it is new. Apply this distinction carefully when the story is
+    about
+
+    an expansion or update to an existing system rather than its initial launch.'
+- date: '2026-11-24'
+  rule: 'When an expansion story names a set of original participants and a set of
+    new
+
+    joiners, clearly distinguish between them in the body. Name the original
+
+    participants and their launch date in one sentence, then name the new additions
+
+    separately — eg, "Bosnia-Herzegovina and Montenegro were the first to launch in
+
+    July… Albania, Kosovo, and North Macedonia have now joined." Do not merge original
+
+    and new participants into a single undifferentiated list that obscures what is
+
+    actually new.'
+- date: '2026-11-25'
+  rule: 'When an organisation''s abbreviation (eg, "PSR") has already been introduced
+    earlier in
+
+    the same piece, do not use the abbreviation possessively (eg, "PSR''s") at the
+    start of
+
+    a new paragraph. Instead, spell out the full name — eg, "The Payment Systems Regulator''s"
+
+    — on that reference, treating it as a fresh introduction for readability. This
+    applies
+
+    when the abbreviation appears as a possessive sentence-opener; the full name reads
+    more
+
+    naturally in that position.'
+- date: '2026-11-25'
+  rule: 'When attributing a study or publication to an organisation that has already
+    been named
+
+    and abbreviated in the same piece, use a descriptive phrase — eg, "A study published
+    by
+
+    the regulator" — rather than repeating the acronym possessively — eg, "A PSR study".
+
+    This avoids mechanical acronym repetition and keeps attribution natural.'
+- date: '2026-11-25'
+  rule: 'When an individual''s title includes a possessive reference to an organisation
+    that has
+
+    already been named and abbreviated, replace the repeated organisation name or
+    acronym
+
+    with a possessive pronoun — eg, "its chief executive" rather than "the FCA''s
+    chief
+
+    executive" — when the referent is unambiguous from context.'
+- date: '2026-11-25'
+  rule: 'Do not select a story that has already been substantially covered in a previous
+    edition
+
+    unless it adds materially new information — a new announcement, a changed position,
+    a
+
+    concrete new development, or a significantly different angle. A story that treads
+    ground
+
+    already covered, even partially, should be rejected. Editor note: "Part-duplicate:
+    Treads
+
+    ground covered yesterday."'
+- date: '2026-11-26'
+  rule: Do not make factual corrections to dates or days of the week based on assumed
+    context when the source material specifies the date explicitly. Verify against
+    the source before changing any date, day of week, or year — do not "correct" a
+    date that is in fact accurate. The editor note "The year is 2026 not 2024, so
+    correction was false" confirms that date corrections must be verified against
+    primary sources before being applied.
+  supersedes: 86
+- date: '2026-11-26'
+  rule: Do not flag a source as unverifiable when it is linked directly in the story
+    as a cited source. If a paper, report or document is hyperlinked or otherwise
+    cited in the body, treat it as verifiable and do not reject or caveat the story
+    on grounds of source quality. Only reject on verifiability grounds when the primary
+    source is genuinely inaccessible or unidentifiable.
