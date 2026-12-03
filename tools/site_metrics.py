@@ -4,6 +4,7 @@ Monthly workflow metrics for the "How Skald works" page on vikingmedia.org.
 Usage:
     python tools/site_metrics.py > ../vikingmedia-site/site/data/skald_metrics.json
     python tools/site_metrics.py --beat <beat>   # default: payments, the page's case study
+    python tools/site_metrics.py --until 2026-11 # stop at a month (the frozen payments snapshot)
 
 Run tools/check_sync.sh first (see tools/edit_rate.py). Emits one JSON object
 with three monthly series, one per stage of the workflow the page credits:
@@ -91,14 +92,18 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description="Monthly workflow metrics for the How Skald works page")
     parser.add_argument("--beat", default=BEAT)
-    BEAT = parser.parse_args().beat
-    rows, swaps = compute("month", BEAT)
+    parser.add_argument("--until", help="Last month to include (YYYY-MM)")
+    args = parser.parse_args()
+    BEAT = args.beat
+    rows, swaps = compute("month", BEAT, until=args.until)
+    feedback = [p for p in (ROOT / "data" / BEAT / "feedback").glob("*.json")
+                if not args.until or p.stem[:7] <= args.until]
     corrected = _auto_corrected()
     json.dump(
         {
             "generated": date.today().isoformat(),
             "slot_swaps_excluded": swaps,
-            "feedback_days": len(list((ROOT / "data" / BEAT / "feedback").glob("*.json"))),
+            "feedback_days": len(feedback),
             "months": [
                 {
                     **r,

@@ -67,12 +67,15 @@ def _period(date_str: str, by: str) -> str:
     return f"{year}-W{week:02d}"
 
 
-def compute(by: str = "month", beat: str = "payments") -> tuple[list[dict], int]:
-    """Return (one row per period, number of slot swaps excluded)."""
+def compute(by: str = "month", beat: str = "payments", until: str | None = None) -> tuple[list[dict], int]:
+    """Return (one row per period, number of slot swaps excluded). `until`
+    (YYYY-MM) leaves out feedback from later months."""
     acc = defaultdict(lambda: defaultdict(int))
     swaps = 0
     for path in sorted(feedback_dir(beat).glob("*.json")):
         data = json.loads(path.read_text())
+        if until and data["date"][:7] > until:
+            continue
         a = acc[_period(data["date"], by)]
         for story in data.get("stories", []):
             a["drafted"] += 1

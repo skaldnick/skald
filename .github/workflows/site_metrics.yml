@@ -1,17 +1,20 @@
 name: Update site metrics
 
-# Weekly refresh of the "How Skald works" page on vikingmedia.org: regenerates
-# site/data/skald_metrics.json in skaldnick/vikingmedia-site from this repo's
+# Regenerates site/data/skald_metrics.json in skaldnick/vikingmedia-site, the
+# data behind the "How Skald works" page on vikingmedia.org, from this repo's
 # feedback, drafts and style-rule history, and pushes it if anything changed.
 # Cloudflare Pages rebuilds the site on that push.
+#
+# The page documents the payments briefing, which ended on 2026-12-02, so its
+# figures are frozen at November, the last full month (--until 2026-11). The
+# Saturday schedule was removed on 2026-12-03; run it by hand only to rebuild
+# that snapshot.
 #
 # Needs secret SITE_REPO_TOKEN: a fine-grained PAT with Contents read/write on
 # skaldnick/vikingmedia-site only. The default GITHUB_TOKEN can't push to
 # another repo.
 
 on:
-  schedule:
-    - cron: '0 8 * * 6'   # Saturdays 08:00 UTC, after the Mon-Fri briefings
   workflow_dispatch:
 
 jobs:
@@ -32,7 +35,7 @@ jobs:
         run: pip install pyyaml
 
       - name: Generate metrics
-        run: python tools/site_metrics.py > /tmp/skald_metrics.json
+        run: python tools/site_metrics.py --until 2026-11 > /tmp/skald_metrics.json
 
       - uses: actions/checkout@v4
         with:
