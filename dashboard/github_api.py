@@ -62,11 +62,14 @@ def write_file(path: str, content: str, message: str, repo: str | None = None) -
     return response.status_code in (200, 201)
 
 
-def dispatch_workflow(workflow_file: str) -> bool:
+def dispatch_workflow(workflow_file: str, inputs: dict | None = None) -> bool:
     """Trigger a workflow_dispatch event. Returns True on success."""
     url = f"https://api.github.com/repos/{GITHUB_PIPELINE_REPO}/actions/workflows/{workflow_file}/dispatches"
+    payload = {"ref": GITHUB_BRANCH}
+    if inputs:
+        payload["inputs"] = inputs
     try:
-        response = requests.post(url, headers=_headers(), json={"ref": GITHUB_BRANCH}, timeout=_TIMEOUT)
+        response = requests.post(url, headers=_headers(), json=payload, timeout=_TIMEOUT)
     except requests.exceptions.RequestException:
         return False
     return response.status_code == 204

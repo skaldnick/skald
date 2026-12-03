@@ -3,6 +3,7 @@ Monthly workflow metrics for the "How Skald works" page on vikingmedia.org.
 
 Usage:
     python tools/site_metrics.py > ../vikingmedia-site/site/data/skald_metrics.json
+    python tools/site_metrics.py --beat <beat>   # default: payments, the page's case study
 
 Run tools/check_sync.sh first (see tools/edit_rate.py). Emits one JSON object
 with three monthly series, one per stage of the workflow the page credits:
@@ -10,10 +11,10 @@ with three monthly series, one per stage of the workflow the page credits:
   edit_rate       tools/edit_rate.py's monthly rows (how much the editor changes
                   approved stories, and how many drafted stories are rejected)
   style_rules     house style rules in force at each month end, read from
-                  prompts/payments/style_rules.yaml in git history (rules are
+                  prompts/<beat>/style_rules.yaml in git history (rules are
                   revised in place, so the file's own dates can't give this)
   auto_corrected  share of drafted stories that generator/revise.py rewrote or
-                  replaced before the editor saw them, from output/payments/
+                  replaced before the editor saw them, from output/<beat>/
 """
 
 import calendar
@@ -30,8 +31,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from edit_rate import compute  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-RULES_PATH = "prompts/payments/style_rules.yaml"
-DRAFTS_DIR = ROOT / "output" / "payments"
+BEAT = "payments"
+
+
+def _rules_path() -> str:
+    return f"prompts/{BEAT}/style_rules.yaml"
+
+
+def _drafts_dir() -> Path:
+    return ROOT / "output" / BEAT
 
 
 def _git(*args: str) -> str:
@@ -41,16 +49,16 @@ def _git(*args: str) -> str:
 def _rules_in_force(month: str) -> int:
     year, mon = map(int, month.split("-"))
     end = f"{month}-{calendar.monthrange(year, mon)[1]} 23:59"
-    commit = _git("rev-list", "-1", f"--before={end}", "HEAD", "--", RULES_PATH).strip()
+    commit = _git("rev-list", "-1", f"--before={end}", "HEAD", "--", _rules_path()).strip()
     if not commit:
         return 0
-    rules = yaml.safe_load(_git("show", f"{commit}:{RULES_PATH}")) or []
+    rules = yaml.safe_load(_git("show", f"{commit}:{_rules_path()}")) or []
     return len(rules)
 
 
 def _auto_corrected() -> dict[str, dict]:
     counts: dict[str, Counter] = defaultdict(Counter)
-    for path in sorted(DRAFTS_DIR.glob("*.yaml")):
+    for path in sorted(_drafts_dir().glob("*.yaml")):
         try:
             briefing = yaml.safe_load(path.read_text()) or {}
         except yaml.YAMLError:
@@ -74,13 +82,19 @@ def _auto_corrected() -> dict[str, dict]:
 
 
 def main() -> None:
-    rows, swaps = compute("month")
+    global BEAT
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Monthly workflow metrics for the How Skald works page")
+    parser.add_argument("--beat", default=BEAT)
+    BEAT = parser.parse_args().beat
+    rows, swaps = compute("month", BEAT)
     corrected = _auto_corrected()
     json.dump(
         {
             "generated": date.today().isoformat(),
             "slot_swaps_excluded": swaps,
-            "feedback_days": len(list((ROOT / "data" / "feedback").glob("*.json"))),
+            "feedback_days": len(list((ROOT / "data" / BEAT / "feedback").glob("*.json"))),
             "months": [
                 {
                     **r,

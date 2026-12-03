@@ -1,22 +1,22 @@
 """
-Post-session learning tool. Runs automatically on push to data/feedback/ via
+Post-session learning tool. Runs automatically on push to data/<beat>/feedback/ via
 .github/workflows/extract_learning.yml — can also be run manually after a session.
 
 Usage:
-    python tools/extract_learning.py              # most recent feedback file
-    python tools/extract_learning.py --date 2026-04-14
-    python tools/extract_learning.py --all        # all feedback files
+    python tools/extract_learning.py --beat payments              # most recent feedback file
+    python tools/extract_learning.py --beat payments --date 2026-04-14
+    python tools/extract_learning.py --beat payments --all        # all feedback files
 
 What it does:
   1. Calls Claude to propose style rules from editorial diffs and notes. A proposal
      that revises an existing rule (rather than adding a new one) carries a
      `supersedes: <id>` field naming the rule it replaces.
   2. Appends new proposals (deduped against accepted and already-pending rules)
-     to data/proposed_style_rules.yaml.
+     to data/<beat>/proposed_style_rules.yaml.
 
 Proposals sit in that queue until reviewed in the dashboard's "Proposed style
 rules" section, where they can be edited or dropped before being promoted into
-prompts/payments/style_rules.yaml. A promoted rule with `supersedes: <id>`
+prompts/<beat>/style_rules.yaml. A promoted rule with `supersedes: <id>`
 replaces that rule in place (same id, new date/text) rather than appending
 alongside it.
 
@@ -36,12 +36,12 @@ import yaml
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).parent.parent
-FEEDBACK_DIR = ROOT / "data" / "feedback"
-STYLE_RULES_PATH = ROOT / "prompts" / "payments" / "style_rules.yaml"
-PROPOSED_RULES_PATH = ROOT / "data" / "proposed_style_rules.yaml"
+sys.path.insert(0, str(ROOT))
+
+from generator import beats  # noqa: E402
 
 
-def _try_github_feedback(date_str: str) -> dict | None:
+def _try_github_feedback(beat: str, date_str: str) -> dict | None:
     """Fetch a feedback file from the GitHub pipeline repo, if available."""
     load_dotenv(ROOT / ".env", override=True)
     token = os.environ.get("GITHUB_TOKEN")
@@ -52,7 +52,7 @@ def _try_github_feedback(date_str: str) -> dict | None:
         import requests
         pipeline_repo = os.environ.get("GITHUB_PIPELINE_REPO", "skaldnick/skald")
         branch = os.environ.get("GITHUB_BRANCH", "main")
-        url = f"https://api.github.com/repos/{pipeline_repo}/contents/data/feedback/{date_str}.json"
+        url = f"https://api.github.com/repos/{pipeline_repo}/contents/{beats.feedback(beat, date_str)}"
         resp = requests.get(url, headers={"Authorization": f"token {token}"}, params={"ref": branch})
         if resp.status_code == 200:
             content = base64.b64decode(resp.json()["content"]).decode()
@@ -62,26 +62,28 @@ def _try_github_feedback(date_str: str) -> dict | None:
     return None
 
 
-def load_feedback_file(path: Path) -> dict | None:
+def load_feedback_file(beat: str, path: Path) -> dict | None:
     """Load a feedback JSON from local path, falling back to GitHub."""
     if path.exists():
         return json.loads(path.read_text())
     date_str = path.stem  # filename without extension
     print(f"Local file not found: {path} — trying GitHub…", file=sys.stderr)
-    return _try_github_feedback(date_str)
+    return _try_github_feedback(beat, date_str)
 
 
-def load_style_rules() -> list[dict]:
-    if not STYLE_RULES_PATH.exists():
+def load_style_rules(beat: str) -> list[dict]:
+    path = beats.local(beats.style_rules(beat))
+    if not path.exists():
         return []
-    raw = yaml.safe_load(STYLE_RULES_PATH.read_text())
+    raw = yaml.safe_load(path.read_text())
     return [r for r in (raw or []) if isinstance(r, dict)]
 
 
-def load_proposed_rules() -> list[dict]:
-    if not PROPOSED_RULES_PATH.exists():
+def load_proposed_rules(beat: str) -> list[dict]:
+    path = beats.local(beats.proposed_style_rules(beat))
+    if not path.exists():
         return []
-    raw = yaml.safe_load(PROPOSED_RULES_PATH.read_text())
+    raw = yaml.safe_load(path.read_text())
     return [r for r in (raw or []) if isinstance(r, dict)]
 
 
@@ -102,11 +104,11 @@ def _parse_proposed_yaml(text: str) -> list[dict]:
     return [r for r in (raw or []) if isinstance(r, dict) and r.get("rule")]
 
 
-def append_proposed_rules(new_rules: list[dict]) -> int:
+def append_proposed_rules(beat: str, new_rules: list[dict]) -> int:
     """Dedupe new_rules against accepted and already-pending rules, then append
     the remainder to the proposed-rules queue. Returns the number actually added."""
-    existing = load_style_rules()
-    pending = load_proposed_rules()
+    existing = load_style_rules(beat)
+    pending = load_proposed_rules(beat)
     seen = {_normalize(r["rule"]) for r in existing + pending if r.get("rule")}
     valid_ids = {r["id"] for r in existing if isinstance(r.get("id"), int)}
 
@@ -133,17 +135,18 @@ def append_proposed_rules(new_rules: list[dict]) -> int:
         payload = (
             "# Proposed style rules awaiting editorial review.\n"
             "# Populated automatically by tools/extract_learning.py (via GitHub Actions on push\n"
-            "# to data/feedback/). Review and promote/edit in the dashboard's 'Proposed style\n"
-            "# rules' section — accepted rules move to prompts/payments/style_rules.yaml.\n"
+            f"# to {beats.feedback_dir(beat)}/). Review and promote/edit in the dashboard's 'Proposed style\n"
+            f"# rules' section — accepted rules move to {beats.style_rules(beat)}.\n"
             + yaml.dump(pending, allow_unicode=True, sort_keys=False)
         )
-        PROPOSED_RULES_PATH.parent.mkdir(parents=True, exist_ok=True)
-        PROPOSED_RULES_PATH.write_text(payload)
+        path = beats.local(beats.proposed_style_rules(beat))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(payload)
 
     return len(added)
 
 
-def propose_style_rules(feedback_list: list[dict]) -> str:
+def propose_style_rules(beat: str, feedback_list: list[dict]) -> str:
     """Call Claude to propose style rules from editorial diffs and notes. Returns raw YAML string."""
     diffs = []
     notes = []
@@ -163,8 +166,8 @@ def propose_style_rules(feedback_list: list[dict]) -> str:
     if not diffs and not notes:
         return ""
 
-    existing_rules = load_style_rules()
-    pending_rules = load_proposed_rules()
+    existing_rules = load_style_rules(beat)
+    pending_rules = load_proposed_rules(beat)
     existing_text = (
         "\n".join(f"- [{r.get('id', '?')}] {r['rule']}" for r in existing_rules)
         if existing_rules
@@ -182,8 +185,8 @@ def propose_style_rules(feedback_list: list[dict]) -> str:
         "You are analysing editorial diffs and editor notes to extract style rules for a content",
         "generation system.",
         "",
-        "The diffs below show how a human editor changed AI-generated content for a European payments",
-        "industry briefing. The notes are the editor's own written explanation of what they changed and",
+        f"The diffs below show how a human editor changed AI-generated content for a {beats.label(beat)}",
+        "briefing. The notes are the editor's own written explanation of what they changed and",
         "why, taken from the same review session — treat a note as a direct, authoritative statement of",
         "a rule, not something to infer. Where a note and a diff describe the same edit, prefer the",
         "note's wording of the rule over inferring it from the diff alone.",
@@ -242,17 +245,20 @@ def propose_style_rules(feedback_list: list[dict]) -> str:
 
 def main():
     parser = argparse.ArgumentParser(description="Extract learning from editorial feedback")
+    parser.add_argument("--beat", required=True, choices=beats.list_beats(), help="Beat whose feedback to process")
     parser.add_argument("--date", help="Process a specific date (YYYY-MM-DD)")
     parser.add_argument("--all", action="store_true", help="Process all feedback files")
     args = parser.parse_args()
+    beat = args.beat
+    feedback_dir = beats.local(beats.feedback_dir(beat))
 
     if args.all:
-        feedback_files = sorted(FEEDBACK_DIR.glob("*.json"))
+        feedback_files = sorted(feedback_dir.glob("*.json"))
     elif args.date:
-        feedback_files = [FEEDBACK_DIR / f"{args.date}.json"]
+        feedback_files = [feedback_dir / f"{args.date}.json"]
     else:
         # Default: most recent local file, or yesterday/today if none found
-        local_files = sorted(FEEDBACK_DIR.glob("*.json"))
+        local_files = sorted(feedback_dir.glob("*.json"))
         feedback_files = local_files[-1:] if local_files else []
 
     if not feedback_files:
@@ -261,7 +267,7 @@ def main():
 
     feedback_list = []
     for path in feedback_files:
-        feedback = load_feedback_file(path)
+        feedback = load_feedback_file(beat, path)
         if feedback is None:
             print(f"Not found locally or on GitHub: {path.stem}", file=sys.stderr)
             continue
@@ -276,7 +282,7 @@ def main():
     print("by the dashboard on publish. Skipping that step here.\n")
 
     print("Proposing style rules from diffs and notes…\n")
-    proposed_text = propose_style_rules(feedback_list)
+    proposed_text = propose_style_rules(beat, feedback_list)
 
     if not proposed_text:
         print("No new rules proposed (no diffs or notes found).")
@@ -288,9 +294,9 @@ def main():
         print(proposed_text)
         sys.exit(1)
 
-    added_count = append_proposed_rules(parsed)
+    added_count = append_proposed_rules(beat, parsed)
     print(f"--- Claude proposed {len(parsed)} rule(s); {added_count} new (after dedup) queued to "
-          f"{PROPOSED_RULES_PATH.relative_to(ROOT)} ---\n")
+          f"{beats.proposed_style_rules(beat)} ---\n")
     print(proposed_text)
     print("\nReview in the dashboard's 'Proposed style rules' section.")
 

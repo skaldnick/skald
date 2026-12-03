@@ -1,5 +1,5 @@
 """House-style compliance pass: checks a drafted story's prose against the
-accumulated house style rules (prompts/payments/style_rules.yaml), independently
+accumulated house style rules (prompts/<beat>/style_rules.yaml), independently
 of generation — the rules are injected into the generation prompt too, but the
 model doesn't always follow them, so this catches what slipped through."""
 

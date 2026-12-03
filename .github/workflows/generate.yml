@@ -9,6 +9,11 @@ on:
     - cron: '30 6 * 4-10 1-5'      # 07:30 BST (UTC+1), Apr–Oct
     - cron: '30 7 * 11,12,1,2,3 1-5'  # 07:30 GMT (UTC+0), Nov–Mar
   workflow_dispatch:        # manual trigger, e.g. from the dashboard
+    inputs:
+      beat:
+        description: Beat to generate (blank = every active beat)
+        required: false
+        default: ''
 
 jobs:
   generate:
@@ -22,15 +27,31 @@ jobs:
       # 06:30 seen Sep-Oct 2026), by which point the editor has usually already
       # dispatched a run manually and may be mid-review. A late scheduled run
       # would silently overwrite that draft (happened 2026-10-05), so scheduled
-      # runs skip if today's draft exists. Manual dispatch always regenerates.
-      - name: Skip if today's draft already exists
+      # runs skip any beat whose draft for today already exists. Manual dispatch
+      # always regenerates the beat it names (or every active beat).
+      - name: Pick beats to generate
         id: guard
-        if: github.event_name == 'schedule'
+        env:
+          INPUT_BEAT: ${{ inputs.beat }}
         run: |
-          if [ -f "output/payments/$(date +%Y-%m-%d).yaml" ]; then
-            echo "Draft for $(date +%Y-%m-%d) already exists; skipping scheduled run."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "$INPUT_BEAT" ]; then
+            BEATS="$INPUT_BEAT"
+          else
+            # Every beats/<name>.yaml with "active: true" (same rule as
+            # generator.beats.list_beats; done in shell so a skipped scheduled
+            # run doesn't need Python set up first)
+            BEATS=$(grep -l '^active: *true' beats/*.yaml | grep -v '_filters\.yaml$' | xargs -n1 basename | sed 's/\.yaml$//')
           fi
+          TODO=""
+          for b in $BEATS; do
+            if [ "${{ github.event_name }}" = "schedule" ] && [ -f "output/$b/$(date +%Y-%m-%d).yaml" ]; then
+              echo "$b: draft for $(date +%Y-%m-%d) already exists; skipping."
+            else
+              TODO="$TODO --beat $b"
+            fi
+          done
+          echo "args=$TODO" >> "$GITHUB_OUTPUT"
+          [ -z "$TODO" ] && echo "skip=true" >> "$GITHUB_OUTPUT" || true
 
       - name: Set up Python
         if: steps.guard.outputs.skip != 'true'
@@ -47,10 +68,12 @@ jobs:
         if: steps.guard.outputs.skip != 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python -m generator.client
+        run: python -m generator.client ${{ steps.guard.outputs.args }}
 
+      # !cancelled(): when one beat fails, generator.client still finishes the
+      # others and then exits non-zero; their drafts must still be committed.
       - name: Commit draft
-        if: steps.guard.outputs.skip != 'true'
+        if: ${{ !cancelled() && steps.guard.outputs.skip != 'true' }}
         run: |
           git config user.name "skald-bot"
           git config user.email "skald-bot@users.noreply.github.com"

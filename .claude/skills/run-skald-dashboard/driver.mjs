@@ -97,6 +97,28 @@ const COMMANDS = {
     console.log('clicked:', text);
   },
 
+  // fill <label> | <text> — type into the textbox whose label starts with <label>
+  async fill(args) {
+    if (!page) return console.log('ERROR: start first');
+    const [label, ...value] = args.split('|');
+    await page.getByLabel(label.trim(), { exact: false }).first().fill(value.join('|').trim());
+    console.log(`filled "${label.trim()}"`);
+  },
+
+  // select <label> | <option> — choose an option in a Gradio dropdown by label
+  async select(args) {
+    if (!page) return console.log('ERROR: start first');
+    const [label, option] = args.split('|').map((s) => s.trim());
+    await page.getByLabel(label, { exact: false }).first().click();
+    await page.getByRole('option', { name: option, exact: true }).click();
+    console.log(`selected "${option}" in "${label}"`);
+  },
+
+  // sleep <ms> — let a Gradio event round-trip finish before the next command
+  async sleep(ms) {
+    await new Promise((r) => setTimeout(r, parseInt(ms || '1000', 10)));
+  },
+
   async wait(selector) {
     if (!page) return console.log('ERROR: start first');
     try { await page.waitForSelector(selector, { timeout: 10_000 }); console.log('found:', selector); }

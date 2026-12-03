@@ -12,17 +12,14 @@ import yaml
 
 from dashboard import github_api
 from dashboard import x_api
+from generator import beats
 
 MAX_STORIES = 5
 X_CHAR_LIMIT = 280
 DEMO_MODE = os.environ.get("DEMO_MODE", "false").lower() == "true"
-BRIEFING_BASE_URL = os.environ.get("BRIEFING_BASE_URL", "https://vikingmedia.org/briefings")
+# Published briefings live at <SITE_BASE_URL>/<beat's site_section>/<date>/
+SITE_BASE_URL = os.environ.get("SITE_BASE_URL", "https://vikingmedia.org/skald").rstrip("/")
 ROOT = Path(__file__).parent.parent
-OUTPUT_DIR = ROOT / "output"
-FEEDBACK_DIR = ROOT / "data" / "feedback"
-SITE_DIR = ROOT / "site" / "content" / "briefings"
-PROPOSED_RULES_REL = "data/proposed_style_rules.yaml"
-STYLE_RULES_REL = "prompts/payments/style_rules.yaml"
 STYLE_RULES_HEADER = (
     "# House style rules extracted from editorial feedback.\n"
     "# Populated by: python tools/extract_learning.py\n"
@@ -32,31 +29,75 @@ STYLE_RULES_HEADER = (
     "# 'Proposed style rules' section. Rules with no supersede history are still subject\n"
     "# to the old convention: more recent rules take precedence on conflict.\n"
 )
-PROPOSED_RULES_HEADER = (
-    "# Proposed style rules awaiting editorial review.\n"
-    "# Populated automatically by tools/extract_learning.py (via GitHub Actions on push\n"
-    "# to data/feedback/). Review and promote/edit in the dashboard's 'Proposed style\n"
-    "# rules' section — accepted rules move to prompts/payments/style_rules.yaml.\n"
-)
+
+
+def proposed_rules_header(beat: str) -> str:
+    return (
+        "# Proposed style rules awaiting editorial review.\n"
+        "# Populated automatically by tools/extract_learning.py (via GitHub Actions on push\n"
+        f"# to {beats.feedback_dir(beat)}/). Review and promote/edit in the dashboard's 'Proposed style\n"
+        f"# rules' section — accepted rules move to {beats.style_rules(beat)}.\n"
+    )
+
+
+# Settings-tab files: (label, path for a given beat)
 SETTINGS_FILES = [
-    ("System prompt", "prompts/payments/system.yaml"),
-    ("Story prompt", "prompts/payments/story.yaml"),
-    ("Style rules", "prompts/payments/style_rules.yaml"),
-    ("Sources", "beats/payments.yaml"),
-    ("Keyword filters", "beats/payments_filters.yaml"),
+    ("System prompt", lambda b: f"{beats.prompts_dir(b)}/system.yaml"),
+    ("Story prompt", lambda b: f"{beats.prompts_dir(b)}/story.yaml"),
+    ("Style rules", beats.style_rules),
+    ("Sources", beats.beat_config),
+    ("Keyword filters", beats.filters_config),
 ]
 
 
-def load_draft(beat: str = "payments") -> dict | None:
+def _default_beat() -> str:
+    """DEFAULT_BEAT if set, else the first active beat, else the first beat."""
+    names = beats.list_beats()
+    wanted = os.environ.get("DEFAULT_BEAT")
+    if wanted in names:
+        return wanted
+    active = beats.list_beats(active_only=True)
+    return (active or names)[0]
+
+
+def _beat_cfg(beat: str) -> dict:
+    """A beat's config, read through the repo like every other dashboard file.
+    Not generator.beats.load_beat: on the hosted Space a beat created from the
+    Settings tab is in the GitHub repo minutes before it's on the Space's disk."""
+    text = _read_repo_text(beats.beat_config(beat))
+    cfg = yaml.safe_load(text) if text else None
+    return cfg if isinstance(cfg, dict) else {}
+
+
+def _beat_title(beat: str) -> str:
+    return _beat_cfg(beat).get("title") or beat
+
+
+def _beat_label(beat: str) -> str:
+    cfg = _beat_cfg(beat)
+    return cfg.get("label") or cfg.get("title") or beat
+
+
+def _site_post(beat: str, date_str: str) -> str:
+    """site/content/<section>/<date>.md; same rule as generator.beats.site_post."""
+    return f"site/content/{_beat_cfg(beat).get('site_section') or beat}/{date_str}.md"
+
+
+def briefing_url(beat: str) -> str:
+    section = _beat_cfg(beat).get("site_section") or beat
+    return f"{SITE_BASE_URL}/{section}/{datetime.now().strftime('%Y-%m-%d')}/"
+
+
+def load_draft(beat: str) -> dict | None:
     """Load today's structured YAML draft. Returns parsed dict or None."""
     date_str = datetime.now().strftime("%Y-%m-%d")
-    path = f"output/{beat}/{date_str}.yaml"
+    path = beats.draft(beat, date_str)
     if github_api.available():
         text, _ = github_api.read_file(path, repo=github_api.GITHUB_PIPELINE_REPO)
         if not text:
             return None
     else:
-        local = OUTPUT_DIR / beat / f"{date_str}.yaml"
+        local = beats.local(path)
         if not local.exists():
             return None
         text = local.read_text()
@@ -72,7 +113,7 @@ def _assemble_web_story(headline: str, standfirst: str, body: str, sources: str)
     return "\n\n".join(parts)
 
 
-def _fill_missing_sources(sources_list: list[str]) -> list[str]:
+def _fill_missing_sources(beat: str, sources_list: list[str]) -> list[str]:
     """Restore any story's sources that came back empty from the hidden
     per-story gr.State, using today's draft (matched by story index). Sources
     aren't editable in the UI, so the draft is always the right value, and the
@@ -83,7 +124,7 @@ def _fill_missing_sources(sources_list: list[str]) -> list[str]:
     source citations" rule."""
     if all((src or "").strip() for src in sources_list):
         return sources_list
-    draft = load_draft()
+    draft = load_draft(beat)
     draft_stories = draft.get("stories", []) if draft else []
     filled = []
     for i, src in enumerate(sources_list):
@@ -99,17 +140,17 @@ def compute_diff(original: str, edited: str) -> str:
     return "".join(difflib.unified_diff(orig_lines, edit_lines, fromfile="original", tofile="edited"))
 
 
-def on_trigger_generation():
+def on_trigger_generation(beat: str):
     if not github_api.available():
         return "*GITHUB_TOKEN not set — cannot trigger workflow.*"
-    ok = github_api.dispatch_workflow("generate.yml")
+    ok = github_api.dispatch_workflow("generate.yml", inputs={"beat": beat})
     if ok:
         return "*Workflow triggered — draft will be ready in ~3 minutes. Click **Load draft** when ready.*"
     return "*Failed to trigger workflow. Check that GITHUB_TOKEN has `actions:write` permission.*"
 
 
-def on_load_draft():
-    data = load_draft()
+def on_load_draft(beat: str):
+    data = load_draft(beat)
     date_str = datetime.now().strftime("%B %-d, %Y")
 
     if not data:
@@ -123,9 +164,8 @@ def on_load_draft():
     # `or ""` not a .get default: an empty `title:` key parses as None, and
     # None.strip() would crash the load handler.
     title = (data.get("title") or "").strip()
-    briefing_url = f"{BRIEFING_BASE_URL}/{datetime.now().strftime('%Y-%m-%d')}/"
-    social = (data.get("social_post") or "").strip().replace("{link}", briefing_url).rstrip(".")
-    header = f"### European Payments & Open Banking — {date_str}"
+    social = (data.get("social_post") or "").strip().replace("{link}", briefing_url(beat)).rstrip(".")
+    header = f"### {_beat_title(beat)} — {date_str}"
     if data.get("status") == "needs_review":
         reasons_md = "".join(f"\n- {r}" for r in data.get("status_reasons") or [])
         header += f"\n\n⚠️ **Needs review — not ready for unattended publish**{reasons_md}"
@@ -260,18 +300,18 @@ def _rule_snippet(rule_text: str, limit: int = 60) -> str:
 NO_PENDING_RULES_MSG = "No proposed rules pending review."
 
 
-def on_load_proposed_rules():
+def on_load_proposed_rules(beat: str):
     """Returns (textbox text, status message). The empty-queue message goes to
     the status line, never the textbox: everything in the textbox is promoted
     as a rule on save, which is how this message got saved as rules 63, 71 and
     72 when Save was clicked on an empty queue."""
-    proposed = _read_repo_yaml_list(PROPOSED_RULES_REL)
+    proposed = _read_repo_yaml_list(beats.proposed_style_rules(beat))
     if not proposed:
         return "", NO_PENDING_RULES_MSG
     # Show what an existing rule currently says next to a proposal that would
     # replace it, so the editor doesn't have to cross-reference style_rules.yaml
     # by id — the snippet is just context and is discarded again on save.
-    by_id = {r["id"]: r for r in _read_repo_yaml_list(STYLE_RULES_REL) if isinstance(r.get("id"), int)}
+    by_id = {r["id"]: r for r in _read_repo_yaml_list(beats.style_rules(beat)) if isinstance(r.get("id"), int)}
     lines = []
     for r in proposed:
         if not r.get("rule"):
@@ -286,7 +326,7 @@ def on_load_proposed_rules():
     return "\n".join(lines), ""
 
 
-def on_save_reviewed_rules(text: str):
+def on_save_reviewed_rules(beat: str, text: str):
     """Promote whatever remains in the review textbox into house style rules, then
     clear the pending queue — lines the editor deleted are treated as rejected.
     A line tagged '[date supersedes #N] ...' (from a proposal, or typed by hand)
@@ -310,7 +350,7 @@ def on_save_reviewed_rules(text: str):
 
     added = replaced = 0
     if parsed:
-        style_rules = _read_repo_yaml_list(STYLE_RULES_REL)
+        style_rules = _read_repo_yaml_list(beats.style_rules(beat))
         by_id = {r["id"]: i for i, r in enumerate(style_rules) if isinstance(r.get("id"), int)}
         next_id = max((r["id"] for r in style_rules if isinstance(r.get("id"), int)), default=0) + 1
 
@@ -330,13 +370,13 @@ def on_save_reviewed_rules(text: str):
         if replaced:
             commit_parts.append(f"revise {replaced}")
         if not _write_repo_yaml_list(
-            STYLE_RULES_REL, style_rules, STYLE_RULES_HEADER,
+            beats.style_rules(beat), style_rules, STYLE_RULES_HEADER,
             f"Reviewed style rules: {', '.join(commit_parts)}",
         ):
             return "Error saving style rules."
 
     if not _write_repo_yaml_list(
-        PROPOSED_RULES_REL, [], PROPOSED_RULES_HEADER, "Clear reviewed style rule proposals",
+        beats.proposed_style_rules(beat), [], proposed_rules_header(beat), "Clear reviewed style rule proposals",
     ):
         return f"Saved {len(parsed)} style rule(s), but failed to clear the pending queue — clear it manually."
 
@@ -346,14 +386,16 @@ def on_save_reviewed_rules(text: str):
     return "No rules accepted — pending queue cleared."
 
 
-def on_load_setting(path: str) -> str:
+def on_load_setting(path_for, beat: str) -> str:
+    path = path_for(beat)
     text = _read_repo_text(path)
     return text if text is not None else f"# Could not load {path} — file not found or read failed."
 
 
-def on_save_setting(path: str, text: str) -> str:
+def on_save_setting(path_for, beat: str, text: str) -> str:
     """Validate as YAML, then write back exactly as typed — never reformatted,
     per _read_repo_text/_write_repo_text above."""
+    path = path_for(beat)
     try:
         yaml.safe_load(text)
     except yaml.YAMLError as e:
@@ -363,11 +405,80 @@ def on_save_setting(path: str, text: str) -> str:
     return f"Saved {path}."
 
 
-def _save_feedback(headlines, standfirsts, bodies, sources_list, decisions, notes) -> str:
-    """Write the day's edit diffs, decisions and notes to data/feedback/. Called
+BEAT_NAME_RE = re.compile(r"^[a-z][a-z0-9-]{1,40}$")
+
+
+def on_create_beat(name: str, title: str, copy_from: str):
+    """Create a beat by copying another beat's config, filters, prompts and style
+    rules. Text is copied verbatim (never YAML round-tripped, which would strip
+    the prompts' block scalars), except for a few top-level config lines that
+    are rewritten by pattern. Returns (status, beat dropdown, copy-from dropdown)."""
+    name, title = (name or "").strip(), (title or "").strip()
+    no_change = (gr.update(), gr.update())
+    existing = beats.list_beats()
+    if not BEAT_NAME_RE.match(name) or name.endswith("_filters"):
+        return ("Name must be lower case letters, digits and hyphens (eg, asian-insurance).",) + no_change
+    if name in existing or _read_repo_text(beats.beat_config(name)) is not None:
+        return (f"A beat called {name} already exists.",) + no_change
+    if not title:
+        return ("Give the beat a title.",) + no_change
+    if copy_from not in existing:
+        return ("Choose a beat to copy from.",) + no_change
+
+    config = _read_repo_text(beats.beat_config(copy_from)) or ""
+    replacements = {
+        "name": name,
+        "title": title,
+        "label": title,
+        "active": "false",
+        "site_section": name,
+    }
+    for key, value in replacements.items():
+        line = f"{key}: {value}"
+        config, n = re.subn(rf"^{key}:.*$", line, config, count=1, flags=re.MULTILINE)
+        if not n:
+            config = line + "\n" + config
+    # The source description is the old beat's, so flag it rather than keep it
+    config = re.sub(
+        r"^description:.*(?:\n[ \t]+.*)*",
+        "description: TODO — one-line description of this beat",
+        config, count=1, flags=re.MULTILINE,
+    )
+
+    files = {beats.beat_config(name): config}
+    for path_for in (
+        beats.filters_config,
+        lambda b: f"{beats.prompts_dir(b)}/system.yaml",
+        lambda b: f"{beats.prompts_dir(b)}/story.yaml",
+        beats.style_rules,
+    ):
+        text = _read_repo_text(path_for(copy_from))
+        if text is not None:
+            files[path_for(name)] = text
+
+    written = []
+    for rel, text in files.items():
+        if not _write_repo_text(rel, text, f"Create beat {name} (copied from {copy_from})"):
+            return (f"Error writing {rel}. Written so far: {', '.join(written) or 'nothing'}.",) + no_change
+        written.append(rel)
+
+    choices = sorted(set(existing) | {name})
+    note = (
+        " The hosted dashboard restarts to pick up the new files in a few minutes."
+        if github_api.available() else ""
+    )
+    return (
+        f"Created **{name}** from {copy_from}: {', '.join(f'`{w}`' for w in written)}.{note}",
+        gr.update(choices=choices, value=name),
+        gr.update(choices=choices),
+    )
+
+
+def _save_feedback(beat, headlines, standfirsts, bodies, sources_list, decisions, notes) -> str:
+    """Write the day's edit diffs, decisions and notes to data/<beat>/feedback/. Called
     by the Save feedback button and automatically on publish, so the learning
     loop never misses a session because Save wasn't clicked."""
-    original_data = load_draft()
+    original_data = load_draft(beat)
     original_stories = original_data.get("stories", []) if original_data else []
 
     date_str = datetime.now().strftime("%Y-%m-%d")
@@ -396,25 +507,26 @@ def _save_feedback(headlines, standfirsts, bodies, sources_list, decisions, note
             "decision": decision,
             "notes": note or None,
         })
-    payload = json.dumps({"date": date_str, "beat": "payments", "stories": records}, indent=2)
+    payload = json.dumps({"date": date_str, "beat": beat, "stories": records}, indent=2)
+    path = beats.feedback(beat, date_str)
 
     if github_api.available():
         ok = github_api.write_file(
-            f"data/feedback/{date_str}.json",
+            path,
             payload,
-            f"Save feedback {date_str}",
+            f"Save {beat} feedback {date_str}",
             repo=github_api.GITHUB_PIPELINE_REPO,
         )
         if not ok:
             return "Error saving feedback to GitHub."
     else:
-        FEEDBACK_DIR.mkdir(parents=True, exist_ok=True)
-        (FEEDBACK_DIR / f"{date_str}.json").write_text(payload)
+        beats.local(path).parent.mkdir(parents=True, exist_ok=True)
+        beats.local(path).write_text(payload)
 
     return f"Feedback saved — {len(records)} stories recorded."
 
 
-def on_save(*args):
+def on_save(beat, *args):
     # args: headlines, standfirsts, bodies, sources_txts, decisions, reasons
     headlines = list(args[0:MAX_STORIES])
     standfirsts = list(args[MAX_STORIES:MAX_STORIES * 2])
@@ -422,16 +534,16 @@ def on_save(*args):
     sources_list = list(args[MAX_STORIES * 3:MAX_STORIES * 4])
     decisions = list(args[MAX_STORIES * 4:MAX_STORIES * 5])
     notes = list(args[MAX_STORIES * 5:])
-    return _save_feedback(headlines, standfirsts, bodies, sources_list, decisions, notes)
+    return _save_feedback(beat, headlines, standfirsts, bodies, sources_list, decisions, notes)
 
 
-def on_publish(*args):
+def on_publish(beat, *args):
     briefing_title = args[0]
     rest = args[1:]
     headlines = list(rest[0:MAX_STORIES])
     standfirsts = list(rest[MAX_STORIES:MAX_STORIES * 2])
     bodies = list(rest[MAX_STORIES * 2:MAX_STORIES * 3])
-    sources_list = _fill_missing_sources(list(rest[MAX_STORIES * 3:MAX_STORIES * 4]))
+    sources_list = _fill_missing_sources(beat, list(rest[MAX_STORIES * 3:MAX_STORIES * 4]))
     decisions = list(rest[MAX_STORIES * 4:MAX_STORIES * 5])
     notes = list(rest[MAX_STORIES * 5:])
 
@@ -459,32 +571,32 @@ def on_publish(*args):
     # which breaks hand-quoted YAML (same failure class as the block-scalar rule
     # in CLAUDE.md's prompt conventions).
     front_matter = yaml.dump(
-        {"title": title, "date": date_str, "draft": False, "beat": "payments"},
+        {"title": title, "date": date_str, "draft": False, "beat": beat},
         allow_unicode=True, sort_keys=False, default_flow_style=False,
     )
     content = f"---\n{front_matter}---\n\n{body_md}"
-    path = f"site/content/briefings/{date_str}.md"
+    path = _site_post(beat, date_str)
 
     if github_api.available():
-        ok = github_api.write_file(path, content, f"Publish briefing {date_str}")
+        ok = github_api.write_file(path, content, f"Publish {beat} briefing {date_str}")
         if not ok:
             return "Error publishing to GitHub."
     else:
-        SITE_DIR.mkdir(parents=True, exist_ok=True)
-        (SITE_DIR / f"{date_str}.md").write_text(content)
+        beats.local(path).parent.mkdir(parents=True, exist_ok=True)
+        beats.local(path).write_text(content)
 
     approved_headlines = [h for h, *_ in approved]
     _update_yaml_in_pipeline_repo(
-        "data/recently_covered.yaml", date_str, approved_headlines,
-        f"Update recently_covered {date_str}",
+        beats.recently_covered(beat), date_str, approved_headlines,
+        f"Update {beat} recently_covered {date_str}",
     )
     if rejected:
         _update_yaml_in_pipeline_repo(
-            "data/recently_rejected.yaml", date_str, rejected,
-            f"Update recently_rejected {date_str}",
+            beats.recently_rejected(beat), date_str, rejected,
+            f"Update {beat} recently_rejected {date_str}",
         )
 
-    feedback_msg = _save_feedback(headlines, standfirsts, bodies, sources_list, decisions, notes)
+    feedback_msg = _save_feedback(beat, headlines, standfirsts, bodies, sources_list, decisions, notes)
     return (
         f"Published {len(approved)} {'story' if len(approved) == 1 else 'stories'} to {path}. "
         + feedback_msg
@@ -515,17 +627,26 @@ COUNTRY_DEMONYMS = {
     "Romania": "Romanian", "Slovakia": "Slovak", "Slovenia": "Slovenian",
     "Spain": "Spanish", "Sweden": "Swedish", "Switzerland": "Swiss",
     "Turkey": "Turkish", "Britain": "British", "England": "English",
+    # Asia-Pacific
+    "Australia": "Australian", "Bangladesh": "Bangladeshi", "Cambodia": "Cambodian",
+    "China": "Chinese", "India": "Indian", "Indonesia": "Indonesian",
+    "Japan": "Japanese", "Korea": "Korean", "Malaysia": "Malaysian",
+    "Mongolia": "Mongolian", "Myanmar": "Burmese", "Nepal": "Nepali",
+    "Pakistan": "Pakistani", "Philippines": "Filipino", "Singapore": "Singaporean",
+    "Taiwan": "Taiwanese", "Thailand": "Thai", "Vietnam": "Vietnamese",
+    "Zealand": "Zealander", "Lanka": "Lankan",
 }
 COUNTRY_DEMONYMS.update({v: k for k, v in COUNTRY_DEMONYMS.items()})
 
 
-def _flag_unlisted_terms(social_text: str, source_text: str) -> list[str]:
+def _flag_unlisted_terms(social_text: str, source_text: str, beat_title: str = "") -> list[str]:
     """Heuristic guard: capitalized words in the social post that don't appear anywhere
     in the approved headlines/standfirsts are surfaced as a warning. The model has been
     observed inventing plausible-sounding but fabricated stories to pad out a thin day,
     despite being told not to — this doesn't stop that, it just flags it for the editor
     before they post."""
-    stoplist = {"Plus", "Today", "Read", "The", "European", "Payments", "Open", "Banking"}
+    # The beat's own title words (eg, "European", "Payments") are fair game in any post
+    stoplist = {"Plus", "Today", "Read", "The"} | set(re.findall(r"[A-Z][a-zA-Z]{2,}", beat_title))
     allowed = set(re.findall(r"[A-Z][a-zA-Z]{2,}", source_text))
     found = sorted(
         w for w in set(re.findall(r"[A-Z][a-zA-Z]{2,}", social_text))
@@ -534,7 +655,7 @@ def _flag_unlisted_terms(social_text: str, source_text: str) -> list[str]:
     return found
 
 
-def on_regenerate(*args):
+def on_regenerate(beat, *args):
     headlines = list(args[:MAX_STORIES])
     standfirsts = list(args[MAX_STORIES:MAX_STORIES * 2])
     decisions = list(args[MAX_STORIES * 2:])
@@ -552,14 +673,14 @@ def on_regenerate(*args):
     approved_context = "\n".join(
         f"- {h}\n  {s}" for h, s, d in zip(headlines, standfirsts, decisions) if h.strip() and d == "Approve"
     )
-    briefing_url = f"{BRIEFING_BASE_URL}/{datetime.now().strftime('%Y-%m-%d')}/"
-    link_suffix = f". Today's briefing → {briefing_url}"
+    link_suffix = f". Today's briefing → {briefing_url(beat)}"
+    beat_label = _beat_label(beat)
     text_budget = X_CHAR_LIMIT - len(link_suffix)
     title_resp = client.messages.create(
         model="claude-haiku-4-5-20251001",
         max_tokens=60,
         system=(
-            "You write concise briefing titles for a European payments and open banking newsletter. "
+            f"You write concise briefing titles for a {beat_label} newsletter. "
             "Format: 4–8 words, semicolons separating topics. No quotes, no trailing punctuation. "
             "Example: 'GoCardless profits; pay-by-bank friction; PSD3 delay'. "
             "Never editorialise about the feed itself (e.g. 'Thin feed', 'Quiet day') — describe the news, not the day."
@@ -572,7 +693,7 @@ def on_regenerate(*args):
         # instructed. Removing the "Plus:" option from the prompt entirely for this case
         # is a stronger guardrail than just telling it not to use one.
         social_system = (
-            "You write social posts for X (Twitter) for a European payments and open banking newsletter. "
+            f"You write social posts for X (Twitter) for a {beat_label} newsletter. "
             f"Write no more than {text_budget} characters — the caller will append a fixed "
             f"{len(link_suffix)}-character link suffix ('. Today's briefing → <url>') to reach the {X_CHAR_LIMIT} total. "
             "There is exactly ONE approved story today. Write the entire post about that single story only. "
@@ -583,7 +704,7 @@ def on_regenerate(*args):
         )
     else:
         social_system = (
-            "You write social posts for X (Twitter) for a European payments and open banking newsletter. "
+            f"You write social posts for X (Twitter) for a {beat_label} newsletter. "
             f"Write no more than {text_budget} characters — the caller will append a fixed "
             f"{len(link_suffix)}-character link suffix ('. Today's briefing → <url>') to reach the {X_CHAR_LIMIT} total. "
             "Lead with the most interesting story. You MUST mention only stories from the approved headline list "
@@ -600,7 +721,7 @@ def on_regenerate(*args):
     )
     social_text = social_resp.content[0].text.strip().rstrip(".")
     social = social_text + link_suffix
-    unlisted = _flag_unlisted_terms(social_text, approved_context)
+    unlisted = _flag_unlisted_terms(social_text, approved_context, _beat_title(beat))
     status = ""
     if unlisted:
         status = (
@@ -613,10 +734,15 @@ def on_regenerate(*args):
 # --- UI ---
 
 with gr.Blocks(title="Skald — Editorial Dashboard") as app:
+    with gr.Row():
+        gr.Markdown("# Skald — Editorial Dashboard")
+        beat_dd = gr.Dropdown(
+            choices=beats.list_beats(), value=_default_beat(), label="Beat",
+            scale=0, min_width=220,
+        )
     with gr.Tabs():
         with gr.Tab("Today"):
             with gr.Row():
-                gr.Markdown("# Skald — Editorial Dashboard")
                 trigger_btn = gr.Button("Trigger generation", variant="secondary", scale=0)
                 load_btn = gr.Button("Load draft", variant="primary", scale=0)
 
@@ -696,27 +822,47 @@ with gr.Blocks(title="Skald — Editorial Dashboard") as app:
         if not DEMO_MODE:
             with gr.Tab("Settings"):
                 gr.Markdown(
-                    "Raw YAML for the generation pipeline. **Load** fetches the current file; "
-                    "**Save** validates it parses as YAML, then writes your text back exactly as "
-                    "typed — never reformatted — so the literal block scalars (`|`) the prompts "
-                    "and style rules depend on survive the round trip."
+                    "Raw YAML for the generation pipeline, for the beat selected at the top of the "
+                    "page. **Load** fetches the current file; **Save** validates it parses as YAML, "
+                    "then writes your text back exactly as typed — never reformatted — so the literal "
+                    "block scalars (`|`) the prompts and style rules depend on survive the round trip."
                 )
-                for label, setting_path in SETTINGS_FILES:
+                setting_boxes = []
+                for label, path_for in SETTINGS_FILES:
                     with gr.Group():
                         with gr.Row():
-                            gr.Markdown(f"#### {label} (`{setting_path}`)")
+                            gr.Markdown(f"#### {label} (`{path_for('<beat>')}`)")
                             load_setting_btn = gr.Button("Load", variant="secondary", scale=0)
                             save_setting_btn = gr.Button("Save", variant="primary", scale=0)
                         setting_box = gr.Textbox(
-                            placeholder=f"Click Load to fetch {setting_path}",
+                            placeholder="Click Load to fetch this file for the selected beat",
                             lines=16,
                             show_label=False,
                         )
                         setting_status_md = gr.Markdown("")
-                    load_setting_btn.click(partial(on_load_setting, setting_path), outputs=setting_box)
+                    setting_boxes.append(setting_box)
+                    load_setting_btn.click(partial(on_load_setting, path_for), inputs=beat_dd, outputs=setting_box)
                     save_setting_btn.click(
-                        partial(on_save_setting, setting_path), inputs=setting_box, outputs=setting_status_md,
+                        partial(on_save_setting, path_for), inputs=[beat_dd, setting_box], outputs=setting_status_md,
                     )
+
+                with gr.Group():
+                    gr.Markdown(
+                        "#### New beat\n"
+                        "Creates the beat's config, keyword filters and prompts by copying them from an "
+                        "existing beat, then switches to it. The new beat starts inactive "
+                        "(`active: false`) with the copied sources: edit **Sources**, **Keyword filters** "
+                        "and the prompts above, then set `active: true` to add it to the daily run."
+                    )
+                    with gr.Row():
+                        new_beat_name = gr.Textbox(label="Name (used in file paths, eg, asian-insurance)", scale=1)
+                        new_beat_title = gr.Textbox(label="Title (eg, Asian Insurance)", scale=1)
+                        new_beat_from = gr.Dropdown(
+                            choices=beats.list_beats(), value=_default_beat(),
+                            label="Copy prompts and style rules from", scale=1,
+                        )
+                    create_beat_btn = gr.Button("Create beat", variant="primary")
+                    new_beat_status_md = gr.Markdown("")
 
     # Per-story load outputs: editorial_note, headline, standfirst, body, sources_md, sources_state, decision, reason
     load_outputs = [header_md, briefing_title_input, social_post_input]
@@ -727,16 +873,23 @@ with gr.Blocks(title="Skald — Editorial Dashboard") as app:
             decisions[i], reasons[i],
         ]
 
-    app.load(on_load_draft, outputs=load_outputs)
-    trigger_btn.click(on_trigger_generation, outputs=header_md)
-    load_btn.click(on_load_draft, outputs=load_outputs)
+    app.load(on_load_draft, inputs=beat_dd, outputs=load_outputs)
+    trigger_btn.click(on_trigger_generation, inputs=beat_dd, outputs=header_md)
+    load_btn.click(on_load_draft, inputs=beat_dd, outputs=load_outputs)
+    # Switching beat reloads Today and empties the Settings editors, so a file
+    # loaded for the previous beat can't be saved over the new beat's copy.
+    beat_dd.change(on_load_draft, inputs=beat_dd, outputs=load_outputs)
 
     if not DEMO_MODE:
-        feedback_inputs = headlines + standfirsts + bodies + sources_txts + decisions + reasons
+        beat_dd.change(
+            lambda: [""] * (len(setting_boxes) + 2),
+            outputs=setting_boxes + [proposed_rules_box, rules_status_md],
+        )
+        feedback_inputs = [beat_dd] + headlines + standfirsts + bodies + sources_txts + decisions + reasons
         save_btn.click(on_save, inputs=feedback_inputs, outputs=status_md)
         publish_btn.click(
             on_publish,
-            inputs=[briefing_title_input] + headlines + standfirsts + bodies + sources_txts + decisions + reasons,
+            inputs=[beat_dd, briefing_title_input] + headlines + standfirsts + bodies + sources_txts + decisions + reasons,
             outputs=status_md,
         )
         post_x_btn.click(on_post_to_x, inputs=social_post_input, outputs=status_md)
@@ -747,12 +900,17 @@ with gr.Blocks(title="Skald — Editorial Dashboard") as app:
         )
         regen_btn.click(
             on_regenerate,
-            inputs=headlines + standfirsts + decisions,
+            inputs=[beat_dd] + headlines + standfirsts + decisions,
             outputs=[briefing_title_input, social_post_input, status_md],
         )
 
-        load_rules_btn.click(on_load_proposed_rules, outputs=[proposed_rules_box, rules_status_md])
-        save_rules_btn.click(on_save_reviewed_rules, inputs=proposed_rules_box, outputs=rules_status_md)
+        load_rules_btn.click(on_load_proposed_rules, inputs=beat_dd, outputs=[proposed_rules_box, rules_status_md])
+        save_rules_btn.click(on_save_reviewed_rules, inputs=[beat_dd, proposed_rules_box], outputs=rules_status_md)
+        create_beat_btn.click(
+            on_create_beat,
+            inputs=[new_beat_name, new_beat_title, new_beat_from],
+            outputs=[new_beat_status_md, beat_dd, new_beat_from],
+        )
 
 
 if __name__ == "__main__":

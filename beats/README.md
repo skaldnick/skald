@@ -7,7 +7,11 @@ Each beat is defined by a YAML file in this directory.
 name: string           # Short identifier, used in file paths and logs
 title: string          # Human-readable title
 description: string    # One-line description of the beat's focus
-active: boolean        # Whether this beat runs in the pipeline
+active: boolean        # Whether this beat runs in the daily generate.yml run
+label: string          # Optional. How prompts written in code describe the beat,
+                       # eg, "a {label} news briefing". Defaults to title
+site_section: string   # Optional. Hugo section on vikingmedia-site the beat
+                       # publishes to (site/content/<section>/). Defaults to name
 
 sources:               # List of RSS/Atom feed URLs
   - url: string        # Feed URL
@@ -26,3 +30,14 @@ schedule:
 ## Notes
 - Tier `regulatory` sources are always included regardless of story count
 - `min_stories` prevents publishing thin or empty briefings
+## Files per beat
+Each beat `<name>` owns:
+- `beats/<name>.yaml` and `beats/<name>_filters.yaml` (config and keyword filters)
+- `prompts/<name>/` (system.yaml, story.yaml, style_rules.yaml)
+- `output/<name>/` (daily drafts)
+- `data/<name>/` (recently_covered.yaml, recently_rejected.yaml,
+  proposed_style_rules.yaml, feedback/)
+
+`generator/beats.py` is the single place these paths are defined. A new beat can
+be created from the dashboard's Settings tab ("New beat"), which copies another
+beat's files as a starting point and leaves the new one `active: false`.
