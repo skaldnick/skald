@@ -35,12 +35,15 @@ jobs:
         id: changed
         run: |
           # Guard against the zero SHA github.event.before carries on a branch-create
-          # or force push — diffing against it fails. --diff-filter=d excludes deleted
-          # feedback files, which would otherwise trigger a run against a missing date.
+          # or force push — diffing against it fails. --diff-filter=AM keeps only added
+          # or modified feedback files: deleted ones would trigger a run against a
+          # missing date, and renamed ones aren't new feedback (moving 118 files into
+          # data/payments/ on 2026-12-03 reprocessed the whole history and queued 375
+          # duplicate proposals under the old --diff-filter=d).
           ZERO_SHA="0000000000000000000000000000000000000000"
           if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "$ZERO_SHA" ]; then
             # Each changed file becomes "<beat>:<date>", from data/<beat>/feedback/<date>.json
-            CHANGED=$(git diff --name-only --diff-filter=d "${{ github.event.before }}" "${{ github.event.after }}" -- 'data/*/feedback/*.json' \
+            CHANGED=$(git diff --name-only --diff-filter=AM "${{ github.event.before }}" "${{ github.event.after }}" -- 'data/*/feedback/*.json' \
               | sed -E 's#^data/([^/]+)/feedback/([^/]+)\.json$#\1:\2#' | tr '\n' ' ')
           else
             CHANGED=""
