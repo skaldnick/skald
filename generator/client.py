@@ -1,3 +1,4 @@
+import json
 import os
 import re
 import time
@@ -17,6 +18,11 @@ ROOT = Path(__file__).parent.parent
 MODEL = "claude-opus-4-6"
 MAX_TOKENS = 8192
 MAX_PARSE_ATTEMPTS = 3
+# Candidates the model shortlists from headlines and summaries before their full
+# text is fetched. Comfortably more than the 3-5 stories a briefing uses, so the
+# drafting call can still drop one whose full text turns out weak, and the
+# leftovers (with text) are the best candidates for revise.py's replacements.
+SHORTLIST_SIZE = 8
 RETRY_BACKOFF_SECONDS = 5
 
 
@@ -101,6 +107,18 @@ def log_cache_usage(label: str, message) -> None:
     )
 
 
+def date_context(today: datetime | None = None) -> str:
+    """Today's date and the past week's dates with their weekdays. Without it
+    the fix pass "corrected" a 2025 date because it assumed the article was
+    from 2024, and a house rule asking for weekdays ("on Friday (November 20)")
+    produced invented ones (2026-12-03 test runs). Goes in user messages, never
+    a cached system prompt, since it changes daily."""
+    today = today or datetime.now()
+    fmt = lambda d: d.strftime("%A, %B %-d, %Y")
+    week = "; ".join(fmt(today - timedelta(days=n)) for n in range(1, 8))
+    return f"Today is {fmt(today)}. The past week, for reference: {week}."
+
+
 def build_system_prompt(system: dict, style_rules: list[dict]) -> str:
     parts = [
         system["role"],
@@ -149,15 +167,42 @@ def _rejected_section(recently_rejected: list[dict] | None) -> str:
     )
 
 
-def build_user_prompt(story: dict, entries: list[dict], recently_covered: list[dict], recently_rejected: list[dict] | None = None) -> str:
+def format_entry(i: int, e: dict) -> str:
+    """One numbered feed entry as the model sees it, with its full article text
+    when ingester/article.py fetched it."""
+    text = (
+        f"ID: {i}\nSource: {e['source']}\nTitle: {e['title']}\nURL: {e['url']}"
+        f"\nSummary: {e['summary']}\nPublished: {e['published']}"
+    )
+    if e.get("text"):
+        text += f"\nArticle text:\n{e['text']}"
+    else:
+        text += "\nArticle text: unavailable — write only what the summary supports"
+    return text
+
+
+def build_user_prompt(
+    story: dict,
+    entries: list[dict],
+    recently_covered: list[dict],
+    recently_rejected: list[dict] | None = None,
+    ids: list[int] | None = None,
+) -> str:
+    """`ids`, if given, limits the stories shown to those 1-based IDs (the
+    shortlist), keeping their original numbering so source_ids still resolve
+    against the full entry list."""
+    wanted = set(ids) if ids else None
     stories_text = "\n\n".join([
-        f"ID: {i}\nSource: {e['source']}\nTitle: {e['title']}\nURL: {e['url']}\nSummary: {e['summary']}\nPublished: {e['published']}"
+        format_entry(i, e)
         for i, e in enumerate(entries, start=1)
+        if wanted is None or i in wanted
     ])
     date_str = datetime.now().strftime("%B %-d, %Y")
 
     return (
-        story["task"]
+        date_context()
+        + "\n\n"
+        + story["task"]
         + "\n\n"
         + story["selection_criteria"]
         + _covered_section(recently_covered)
@@ -243,6 +288,53 @@ def _resolve_sources(data: dict, entries: list[dict]) -> dict:
     return data
 
 
+def _shortlist_prompt(story: dict, entries: list[dict], recently_covered, recently_rejected) -> str:
+    listing = "\n\n".join(
+        f"ID: {i}\nSource: {e['source']}\nTitle: {e['title']}\nSummary: {e['summary']}\nPublished: {e['published']}"
+        for i, e in enumerate(entries, start=1)
+    )
+    return (
+        f"Shortlist up to {SHORTLIST_SIZE} of today's feed items that are the strongest "
+        "candidates for the briefing, judged on the selection criteria below. Their full "
+        "article text will be fetched and the briefing written from that, so prefer items "
+        "that report substantive news over items whose headline alone is all there is.\n\n"
+        + story["selection_criteria"]
+        + _covered_section(recently_covered)
+        + _rejected_section(recently_rejected)
+        + "\n\nRespond with ONLY a JSON object listing the chosen IDs, strongest first — no "
+        'explanation, no code fences: {"ids": [3, 7, 12]}\n\n'
+        + "Today's feed items:\n"
+        + listing
+    )
+
+
+def shortlist_entries(
+    client, system_prompt: str, story: dict, entries: list[dict], recently_covered, recently_rejected,
+) -> list[int] | None:
+    """Ask the model for the day's strongest candidate IDs from headlines and
+    summaries alone. Returns 1-based IDs, or None on any failure (the caller
+    then drafts from every entry's summary, as before full-text fetching)."""
+    if len(entries) <= SHORTLIST_SIZE:
+        return list(range(1, len(entries) + 1))
+    try:
+        message = client.messages.create(
+            model=MODEL,
+            max_tokens=300,
+            # Same cached house-style block as the drafting call that follows
+            system=[cached_block(system_prompt)],
+            messages=[{"role": "user", "content": _shortlist_prompt(story, entries, recently_covered, recently_rejected)}],
+        )
+        log_cache_usage("shortlist", message)
+        text = message.content[0].text
+        data = json.loads(text[text.find("{"):text.rfind("}") + 1])
+        ids = [i for i in data.get("ids", []) if isinstance(i, int) and 1 <= i <= len(entries)]
+        ids = list(dict.fromkeys(ids))[:SHORTLIST_SIZE]
+        return ids or None
+    except Exception as e:
+        print(f"Warning: shortlist call failed ({e}); drafting from all summaries instead")
+        return None
+
+
 def generate_briefing(beat_name: str, entries: list[dict]) -> tuple[dict, list[dict]]:
     """Call the Claude API and return (briefing, filtered_entries). filtered_entries
     is the already-covered-filtered list actually shown to the model — its 1-based
@@ -257,9 +349,18 @@ def generate_briefing(beat_name: str, entries: list[dict]) -> tuple[dict, list[d
     covered_headlines += [h for e in recently_rejected for h in e.get("stories", [])]
     entries = filter_already_covered(entries, covered_headlines)
     system_prompt = build_system_prompt(system, style_rules)
-    user_prompt = build_user_prompt(story, entries, recently_covered, recently_rejected)
-
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+
+    # Shortlist from summaries, then fetch the shortlisted articles' full text
+    # and draft from that (see ingester/article.py for why).
+    ids = shortlist_entries(client, system_prompt, story, entries, recently_covered, recently_rejected)
+    if ids:
+        from ingester.article import add_article_text
+
+        got = add_article_text([entries[i - 1] for i in ids])
+        print(f"Shortlisted {len(ids)} of {len(entries)} entries; full text for {got}")
+    user_prompt = build_user_prompt(story, entries, recently_covered, recently_rejected, ids=ids)
+
     last_error = None
     for attempt in range(MAX_PARSE_ATTEMPTS):
         message = client.messages.create(
