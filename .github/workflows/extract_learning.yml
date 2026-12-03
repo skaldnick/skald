@@ -4,8 +4,13 @@ on:
   push:
     branches: [main]
     paths:
-      - 'data/feedback/**'
+      - 'data/*/feedback/**'
   workflow_dispatch:        # manual re-run, e.g. to reprocess after a script fix
+    inputs:
+      beat:
+        description: Beat to process (its most recent feedback file)
+        required: true
+        default: payments
 
 jobs:
   extract:
@@ -26,7 +31,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Find changed feedback dates
+      - name: Find changed feedback files
         id: changed
         run: |
           # Guard against the zero SHA github.event.before carries on a branch-create
@@ -34,33 +39,36 @@ jobs:
           # feedback files, which would otherwise trigger a run against a missing date.
           ZERO_SHA="0000000000000000000000000000000000000000"
           if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "$ZERO_SHA" ]; then
-            DATES=$(git diff --name-only --diff-filter=d "${{ github.event.before }}" "${{ github.event.after }}" -- 'data/feedback/*.json' \
-              | xargs -n1 basename | sed 's/\.json$//' | tr '\n' ' ')
+            # Each changed file becomes "<beat>:<date>", from data/<beat>/feedback/<date>.json
+            CHANGED=$(git diff --name-only --diff-filter=d "${{ github.event.before }}" "${{ github.event.after }}" -- 'data/*/feedback/*.json' \
+              | sed -E 's#^data/([^/]+)/feedback/([^/]+)\.json$#\1:\2#' | tr '\n' ' ')
           else
-            DATES=""
+            CHANGED=""
           fi
-          echo "dates=$DATES" >> "$GITHUB_OUTPUT"
+          echo "changed=$CHANGED" >> "$GITHUB_OUTPUT"
 
       - name: Propose style rules
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          DATES="${{ steps.changed.outputs.dates }}"
-          if [ -n "$DATES" ]; then
-            for d in $DATES; do
-              echo "Processing feedback for $d"
-              python tools/extract_learning.py --date "$d"
+          CHANGED="${{ steps.changed.outputs.changed }}"
+          if [ -n "$CHANGED" ]; then
+            for item in $CHANGED; do
+              beat="${item%%:*}"
+              d="${item#*:}"
+              echo "Processing $beat feedback for $d"
+              python tools/extract_learning.py --beat "$beat" --date "$d"
             done
           else
-            # workflow_dispatch with no changed-file context: process the most recent feedback file
-            python tools/extract_learning.py
+            # workflow_dispatch with no changed-file context: process the beat's most recent feedback file
+            python tools/extract_learning.py --beat "${{ inputs.beat || 'payments' }}"
           fi
 
       - name: Commit proposed rules
         run: |
           git config user.name "skald-bot"
           git config user.email "skald-bot@users.noreply.github.com"
-          git add data/proposed_style_rules.yaml
+          git add data/*/proposed_style_rules.yaml
           git diff --cached --quiet || git commit -m "Propose style rules from editorial feedback"
           git pull --rebase origin main
           git push

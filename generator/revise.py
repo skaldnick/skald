@@ -22,6 +22,7 @@ from generator.client import (
     load_prompts,
     load_style_rules,
 )
+from generator import beats
 from generator.style_check import check_story
 from generator.verify import verify_story
 
@@ -220,21 +221,21 @@ def generate_replacement(
         return None
 
 
-def _web_replacement_system_prompt(house_style_system: str) -> list[dict]:
-    return _with_house_style(house_style_system, """## Task
+def _web_replacement_system_prompt(house_style_system: str, beat_label: str) -> list[dict]:
+    return _with_house_style(house_style_system, f"""## Task
 A story originally selected for today's briefing has been dropped (reason given below),
 and today's RSS feeds have no other unused candidate that qualifies as a replacement.
-Use web search to find ONE genuinely new, significant European payments or open banking
+Use web search to find ONE genuinely new, significant {beat_label}
 story from today or the last day or two, following the same selection criteria, or report
 that search turned up nothing that qualifies.
 
 Respond with ONLY a single JSON object as your final message — no explanation, no
 preamble, no commentary, no code fences, before or after it:
 
-{"no_candidate": true} if search finds nothing that meets the selection criteria,
+{{"no_candidate": true}} if search finds nothing that meets the selection criteria,
 otherwise:
-{"no_candidate": false, "headline": "...", "standfirst": "...", "body": "...",
- "editorial_note": "...", "source_title": "...", "source_url": "...", "source_publisher": "..."}
+{{"no_candidate": false, "headline": "...", "standfirst": "...", "body": "...",
+ "editorial_note": "...", "source_title": "...", "source_url": "...", "source_publisher": "..."}}
 
 source_url must be a URL your search actually surfaced — never invent one. source_title
 is that outlet's own headline for the piece (not your rewritten headline), and
@@ -278,7 +279,7 @@ def generate_web_replacement(
         message = client.messages.create(
             model=MODEL,
             max_tokens=MAX_TOKENS,
-            system=_web_replacement_system_prompt(house_style_system),
+            system=_web_replacement_system_prompt(house_style_system, beats.label(beat_name)),
             tools=[{"type": "web_search_20250305", "name": "web_search"}],
             messages=[{"role": "user", "content": user_prompt}],
         )
@@ -367,7 +368,9 @@ def _replace_story(
         if not candidate:
             continue
         candidate["style_check"] = check_story(candidate, style_rules, client=client)
-        candidate["verification"] = verify_story(candidate, client=client, recently_covered=recently_covered)
+        candidate["verification"] = verify_story(
+            candidate, client=client, recently_covered=recently_covered, beat_label=beats.label(beat_name),
+        )
         cv = candidate["verification"]
         if cv.get("stale") or cv.get("duplicate"):
             cand_kind = "stale" if cv.get("stale") else "duplicate coverage"

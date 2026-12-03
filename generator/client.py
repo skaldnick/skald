@@ -8,6 +8,7 @@ from pathlib import Path
 import anthropic
 from dotenv import load_dotenv
 
+from generator import beats
 from ingester.fetcher import filter_already_covered
 
 load_dotenv(Path(__file__).parent.parent / ".env", override=True)
@@ -21,7 +22,7 @@ RETRY_BACKOFF_SECONDS = 5
 
 def load_prompts(beat_name: str) -> tuple[str, str]:
     """Load system and story prompts for a beat. Returns (system, story)."""
-    prompts_dir = ROOT / "prompts" / beat_name
+    prompts_dir = beats.local(beats.prompts_dir(beat_name))
     with open(prompts_dir / "system.yaml") as f:
         system = yaml.safe_load(f)
     with open(prompts_dir / "story.yaml") as f:
@@ -31,25 +32,25 @@ def load_prompts(beat_name: str) -> tuple[str, str]:
 
 def load_style_rules(beat_name: str) -> list[dict]:
     """Load accumulated style rules for a beat."""
-    path = ROOT / "prompts" / beat_name / "style_rules.yaml"
+    path = beats.local(beats.style_rules(beat_name))
     if not path.exists():
         return []
     raw = yaml.safe_load(path.read_text())
     return [r for r in (raw or []) if isinstance(r, dict)]
 
 
-def load_recently_covered() -> list[dict]:
+def load_recently_covered(beat_name: str) -> list[dict]:
     """Load all previously covered stories. Aggregators resurface old stories with
     fresh publish dates, so a duplicate can be months old — there's no safe recency
     cutoff for this check, and the file is small enough to inject in full."""
-    path = ROOT / "data" / "recently_covered.yaml"
+    path = beats.local(beats.recently_covered(beat_name))
     if not path.exists():
         return []
     raw = yaml.safe_load(path.read_text())
     return [e for e in (raw or []) if isinstance(e, dict)]
 
 
-def load_recently_rejected(days: int = 28) -> list[dict]:
+def load_recently_rejected(beat_name: str, days: int = 28) -> list[dict]:
     """Load editorially rejected stories within the last N days.
 
     Deliberately asymmetric with load_recently_covered's no-cutoff: a covered
@@ -57,7 +58,7 @@ def load_recently_rejected(days: int = 28) -> list[dict]:
     dates), but a rejection is a time-bound judgment — "not newsworthy that
     day" — and the same subject can legitimately become newsworthy again, so
     rejections age out after N days."""
-    path = ROOT / "data" / "recently_rejected.yaml"
+    path = beats.local(beats.recently_rejected(beat_name))
     if not path.exists():
         return []
     raw = yaml.safe_load(path.read_text())
@@ -238,8 +239,8 @@ def generate_briefing(beat_name: str, entries: list[dict]) -> tuple[dict, list[d
     need this exact list, not whatever was originally passed in."""
     system, story = load_prompts(beat_name)
     style_rules = load_style_rules(beat_name)
-    recently_covered = load_recently_covered()
-    recently_rejected = load_recently_rejected()
+    recently_covered = load_recently_covered(beat_name)
+    recently_rejected = load_recently_rejected(beat_name)
     covered_headlines = [h for e in recently_covered for h in e.get("stories", [])]
     covered_headlines += [h for e in recently_rejected for h in e.get("stories", [])]
     entries = filter_already_covered(entries, covered_headlines)
@@ -289,7 +290,7 @@ def generate_briefing(beat_name: str, entries: list[dict]) -> tuple[dict, list[d
 
 def save_draft(beat_name: str, data: dict) -> Path:
     """Write the structured draft to /output/{beat_name}/{date}.yaml"""
-    output_dir = Path(__file__).parent.parent / "output" / beat_name
+    output_dir = beats.local(beats.output_dir(beat_name))
     output_dir.mkdir(parents=True, exist_ok=True)
     date_str = datetime.now().strftime("%Y-%m-%d")
     path = output_dir / f"{date_str}.yaml"
@@ -297,41 +298,68 @@ def save_draft(beat_name: str, data: dict) -> Path:
     return path
 
 
-if __name__ == "__main__":
+def run_beat(beat_name: str) -> Path:
+    """The full daily pipeline for one beat: fetch, filter, generate, style-check,
+    verify, revise, save. Returns the saved draft's path."""
     from ingester.fetcher import fetch_beat, filter_recent, filter_keywords, resolve_display_sources
+    from generator.style_check import check_briefing
+    from generator.verify import verify_briefing
+    from generator.revise import revise_briefing
 
+    print(f"=== {beat_name} ===")
     print("Fetching feeds...")
-    entries = fetch_beat("payments")
+    entries = fetch_beat(beat_name)
     print(f"{len(entries)} entries fetched")
     entries = filter_recent(entries)
     print(f"{len(entries)} entries after recency filter")
-    entries = filter_keywords(entries, "payments")
+    entries = filter_keywords(entries, beat_name)
     print(f"{len(entries)} entries after keyword filter")
     entries = resolve_display_sources(entries)
 
     print("Generating briefing...")
-    briefing, filtered_entries = generate_briefing("payments", entries)
+    briefing, filtered_entries = generate_briefing(beat_name, entries)
 
     print("Checking house style...")
-    from generator.style_check import check_briefing
-    briefing = check_briefing(briefing, load_style_rules("payments"))
+    briefing = check_briefing(briefing, load_style_rules(beat_name))
 
     print("Verifying stories...")
-    from generator.verify import verify_briefing
-    recently_covered = load_recently_covered()
-    briefing = verify_briefing(briefing, recently_covered=recently_covered)
+    recently_covered = load_recently_covered(beat_name)
+    briefing = verify_briefing(briefing, beat_name, recently_covered=recently_covered)
 
     print("Applying fixes and replacements...")
-    from generator.revise import revise_briefing
     briefing = revise_briefing(
-        briefing, filtered_entries, "payments",
-        recently_covered=recently_covered, recently_rejected=load_recently_rejected(),
+        briefing, filtered_entries, beat_name,
+        recently_covered=recently_covered, recently_rejected=load_recently_rejected(beat_name),
     )
 
-    path = save_draft("payments", briefing)
+    path = save_draft(beat_name, briefing)
     print(f"Draft saved to {path}")
     print(f"Status: {briefing.get('status')}")
     for reason in briefing.get("status_reasons") or []:
         print(f"  - {reason}")
     print("\n" + "=" * 60 + "\n")
     print(yaml.dump(briefing, allow_unicode=True, sort_keys=False, default_flow_style=False))
+    return path
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Generate today's briefing")
+    parser.add_argument(
+        "--beat", action="append",
+        help="Beat to generate (repeatable). Default: every beat with active: true.",
+    )
+    args = parser.parse_args()
+    # One beat failing (eg, a parse failure after every retry) mustn't stop the
+    # others from generating; the run still exits non-zero so the Actions job
+    # shows red, but only after every beat has had its turn.
+    failed = []
+    for beat_name in args.beat or beats.list_beats(active_only=True):
+        try:
+            run_beat(beat_name)
+        except Exception as e:
+            print(f"ERROR: {beat_name} failed: {e}")
+            failed.append(beat_name)
+    if failed:
+        raise SystemExit(f"Generation failed for: {', '.join(failed)}")

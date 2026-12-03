@@ -6,7 +6,7 @@ Usage:
     python tools/edit_rate.py --by week        # ISO weeks (2026-W37)
     python tools/edit_rate.py --format csv     # or json, for charting/publishing
 
-Reads data/feedback/*.json (written by the dashboard's Save feedback / Publish).
+Reads data/<beat>/feedback/*.json (written by the dashboard's Save feedback / Publish).
 Run tools/check_sync.sh first: the dashboard commits feedback straight to
 origin/main, so a stale clone silently under-counts recent periods.
 
@@ -44,7 +44,12 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
-FEEDBACK_DIR = Path(__file__).resolve().parent.parent / "data" / "feedback"
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def feedback_dir(beat: str) -> Path:
+    return ROOT / "data" / beat / "feedback"
+
 SUBSTANTIVE_WORDS = 10
 SWAP_THRESHOLD = 0.15
 
@@ -62,11 +67,11 @@ def _period(date_str: str, by: str) -> str:
     return f"{year}-W{week:02d}"
 
 
-def compute(by: str = "month") -> tuple[list[dict], int]:
+def compute(by: str = "month", beat: str = "payments") -> tuple[list[dict], int]:
     """Return (one row per period, number of slot swaps excluded)."""
     acc = defaultdict(lambda: defaultdict(int))
     swaps = 0
-    for path in sorted(FEEDBACK_DIR.glob("*.json")):
+    for path in sorted(feedback_dir(beat).glob("*.json")):
         data = json.loads(path.read_text())
         a = acc[_period(data["date"], by)]
         for story in data.get("stories", []):
@@ -111,13 +116,14 @@ def compute(by: str = "month") -> tuple[list[dict], int]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--beat", default="payments")
     parser.add_argument("--by", choices=["month", "week"], default="month")
     parser.add_argument("--format", choices=["table", "csv", "json"], default="table")
     args = parser.parse_args()
 
-    rows, swaps = compute(args.by)
+    rows, swaps = compute(args.by, args.beat)
     if not rows:
-        sys.exit(f"No feedback files found in {FEEDBACK_DIR}")
+        sys.exit(f"No feedback files found in {feedback_dir(args.beat)}")
 
     if args.format == "json":
         print(json.dumps({"by": args.by, "slot_swaps_excluded": swaps, "rows": rows}, indent=2))

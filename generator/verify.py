@@ -9,6 +9,7 @@ from datetime import datetime
 
 import anthropic
 
+from generator import beats
 from generator.client import cached_block, log_cache_usage
 
 MODEL = "claude-haiku-4-5-20251001"
@@ -24,7 +25,7 @@ RETRY_BACKOFF_SECONDS = 5
 MAX_SEARCHES = 5
 
 
-def _system_prompt(today: str, has_covered_list: bool) -> str:
+def _system_prompt(today: str, has_covered_list: bool, beat_label: str) -> str:
     duplicate_check = """
 4. Duplicate coverage — compare this story against the "Previously covered" list below.
    Flag it if it reports the same underlying event as an earlier entry: a different outlet,
@@ -33,7 +34,7 @@ def _system_prompt(today: str, has_covered_list: bool) -> str:
    a new party involved, or a subsequent stage of the same process (e.g. law passed ->
    regulator approval -> go-live) that the earlier entry did not report. This is a check
    against the provided list, not a web search.""" if has_covered_list else ""
-    return f"""You are a fact-checker for a European payments news briefing. Today's real-world
+    return f"""You are a fact-checker for a {beat_label} news briefing. Today's real-world
 date is {today} — treat this as ground truth for any date arithmetic, even if it conflicts
 with your own sense of the current date. You will be given a drafted story (headline, body,
 cited sources). Use web search to check the following:
@@ -129,6 +130,7 @@ def verify_story(
     client: anthropic.Anthropic | None = None,
     today: str | None = None,
     recently_covered: list[dict] | None = None,
+    beat_label: str = "business",
 ) -> dict:
     """Fact-check a single story against the live web, and — if recently_covered is
     given — flag it as a likely duplicate of an already-published story. Returns
@@ -148,7 +150,7 @@ def verify_story(
     # loop: the server re-reads the prompt plus accumulated search results on
     # every search iteration, and caches after each tool result once a request
     # uses caching at all.
-    system_text = _system_prompt(today, has_covered_list=bool(recently_covered))
+    system_text = _system_prompt(today, has_covered_list=bool(recently_covered), beat_label=beat_label)
     if recently_covered:
         system_text += f"\n\nPreviously covered:\n{_covered_text(recently_covered)}"
 
@@ -177,15 +179,18 @@ def verify_story(
     }
 
 
-def verify_briefing(briefing: dict, recently_covered: list[dict] | None = None) -> dict:
+def verify_briefing(briefing: dict, beat_name: str, recently_covered: list[dict] | None = None) -> dict:
     """Run the verification pass over every story in a generated briefing,
     attaching a 'verification' field to each. Preserves any warnings already
     present on a story (e.g. the shared-source check in _resolve_sources)
     rather than overwriting them. Mutates and returns the briefing."""
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
     today = datetime.now().strftime("%B %-d, %Y")
+    beat_label = beats.label(beat_name)
     for story in briefing.get("stories", []):
-        result = verify_story(story, client=client, today=today, recently_covered=recently_covered)
+        result = verify_story(
+            story, client=client, today=today, recently_covered=recently_covered, beat_label=beat_label,
+        )
         pre_existing = (story.get("verification") or {}).get("warnings") or []
         story["verification"] = {
             "verified": result["verified"] and not pre_existing,
