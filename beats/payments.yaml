@@ -2,7 +2,7 @@ name: payments
 title: European Payments & Open Banking
 description: Daily briefing on payments regulation, open banking, and fintech 
   infrastructure across the UK and EU.
-active: true
+active: false
 # How prompts written in code describe the beat ("a {label} news briefing")
 label: European payments and open banking
 # Hugo section on vikingmedia-site (site/content/<section>/); defaults to the beat name

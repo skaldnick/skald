@@ -53,8 +53,13 @@ to the separate `skaldnick/vikingmedia-site` repo. Skald is pipeline-only.
   payments beat's data moved from data/*.yaml and data/feedback/ to
   data/payments/ on that date. Second beat: asian-insurance (Asia-Pacific
   commercial and specialty (re)insurance, added 2026-12-03, `active: false`
-  until its Google Alerts exist); its style_rules.yaml started as a copy of
+  until its test drafts are judged good enough to schedule); its style_rules.yaml started as a copy of
   payments' with the European-framing rules adapted to Asia-Pacific.
+  Payments was retired as a scheduled beat on 2026-12-03 (`active: false`): the
+  demo had made its case. Its drafts, feedback and published briefings stay as
+  the archive and the source of the site metrics, and it can still be generated
+  by hand (`--beat payments`, or the dashboard's Trigger generation button,
+  which always passes the selected beat).
 - Source exclusion: `generator.beats.excluded_domains()` merges a beat's
   `exclude_domains` with the `SKALD_EXCLUDE_DOMAINS` Actions secret (kept out of
   the repo deliberately: don't move its values into a committed file, commit
