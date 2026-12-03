@@ -292,3 +292,23 @@ days, so anything older was invisible to Claude — not ignored, just never
 shown. Aggregators routinely resurface old stories under a fresh publish
 date, so there's no safe recency cutoff for duplicate detection. The file
 is small and grows slowly, so it's injected in full instead of windowed.
+
+## Style rules: core and house layers
+Every beat had its own complete copy of the style rules, so a rule learned
+while editing one beat never reached another, and the copies drifted (by
+December 2026, 59 of Asian Insurance's 69 rules were still identical to
+payments'). The rules are now split in two. Core rules
+(`prompts/core_style_rules.yaml`) are principles of good writing plus very
+common conventions, shared by every beat. House rules
+(`prompts/<beat>/style_rules.yaml`) are one publication's own conventions:
+how it writes dates, currencies and numbers, its spellings and terms. A house
+rule wins where the two conflict, so a publisher can override a common
+convention without touching other beats.
+
+"House" deliberately means the publication, not the beat: if Skald were
+adopted by a publisher, its house style is its style guide, and core is what
+Skald brings. Each beat is aimed at one publication for now, so the house file
+lives with the beat; a publisher with several beats would need the beat config
+to name a shared house file. The split was agreed rule by rule with the editor,
+who kept headline, standfirst and opening-sentence rules in core for now,
+although a publication could reasonably own them.

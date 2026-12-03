@@ -37,7 +37,9 @@ schedule:
 ## Files per beat
 Each beat `<name>` owns:
 - `beats/<name>.yaml` and `beats/<name>_filters.yaml` (config and keyword filters)
-- `prompts/<name>/` (system.yaml, story.yaml, style_rules.yaml)
+- `prompts/<name>/` (system.yaml, story.yaml, and style_rules.yaml: the
+  publication's house style, layered on the core rules every beat shares in
+  `prompts/core_style_rules.yaml`)
 - `output/<name>/` (daily drafts)
 - `data/<name>/` (recently_covered.yaml, recently_rejected.yaml,
   proposed_style_rules.yaml, feedback/)

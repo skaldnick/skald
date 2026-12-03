@@ -1,5 +1,5 @@
 """House-style compliance pass: checks a drafted story's prose against the
-accumulated house style rules (prompts/<beat>/style_rules.yaml), independently
+core and house style rules (see generator/style_rules.py), independently
 of generation — the rules are injected into the generation prompt too, but the
 model doesn't always follow them, so this catches what slipped through."""
 
@@ -9,6 +9,7 @@ import os
 import anthropic
 
 from generator.client import cached_block, log_cache_usage
+from generator.style_rules import prompt_text
 
 MODEL = "claude-haiku-4-5-20251001"
 # Warnings quote the offending text, so a story with several breaches can run
@@ -21,13 +22,13 @@ def _system_prompt(style_rules: list[dict]) -> str:
     # right entry in style_rules.yaml. Before 2026-12-03 the list was unnumbered
     # and the model counted by position, which drifts from the ids once a rule
     # is deleted (eg, payments ids 63, 71, 72).
-    rules_text = "\n".join(f"- [{r.get('id', '?')}] {' '.join(r['rule'].split())}" for r in style_rules)
-    return f"""You are a copy editor checking a drafted story against this publication's house
-style rules. You will be given a story's headline, standfirst and body. Check them against
+    rules_text = prompt_text(style_rules, numbered=True)
+    return f"""You are a copy editor checking a drafted story against this publication's style
+rules. You will be given a story's headline, standfirst and body. Check them against
 EVERY rule below and flag any breach, quoting the offending text and naming the rule it
-breaks by its number in square brackets, eg, "rule [12]".
+breaks by its number in square brackets, eg, "rule [12]". Only report a breach: never
+write a warning that concludes the text complies or that a rule doesn't apply.
 
-## House style rules
 {rules_text}
 
 Respond with ONLY a single JSON object as your final message — no explanation, no

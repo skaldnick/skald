@@ -13,6 +13,7 @@ import yaml
 from dashboard import github_api
 from dashboard import x_api
 from generator import beats
+from generator import style_rules as rules_lib
 
 MAX_STORIES = 5
 X_CHAR_LIMIT = 280
@@ -20,15 +21,6 @@ DEMO_MODE = os.environ.get("DEMO_MODE", "false").lower() == "true"
 # Published briefings live at <SITE_BASE_URL>/<beat's site_section>/<date>/
 SITE_BASE_URL = os.environ.get("SITE_BASE_URL", "https://vikingmedia.org/skald").rstrip("/")
 ROOT = Path(__file__).parent.parent
-STYLE_RULES_HEADER = (
-    "# House style rules extracted from editorial feedback.\n"
-    "# Populated by: python tools/extract_learning.py\n"
-    "# Each rule has a stable id. A proposal that revises an existing rule carries\n"
-    "# supersedes: <id> and replaces that rule in place (same id, new date/text) rather\n"
-    "# than appending alongside it — see tools/extract_learning.py and the dashboard's\n"
-    "# 'Proposed style rules' section. Rules with no supersede history are still subject\n"
-    "# to the old convention: more recent rules take precedence on conflict.\n"
-)
 
 
 def proposed_rules_header(beat: str) -> str:
@@ -36,7 +28,8 @@ def proposed_rules_header(beat: str) -> str:
         "# Proposed style rules awaiting editorial review.\n"
         "# Populated automatically by tools/extract_learning.py (via GitHub Actions on push\n"
         f"# to {beats.feedback_dir(beat)}/). Review and promote/edit in the dashboard's 'Proposed style\n"
-        f"# rules' section — accepted rules move to {beats.style_rules(beat)}.\n"
+        f"# rules' section — accepted rules move to {beats.core_style_rules()} (scope: core)\n"
+        f"# or {beats.style_rules(beat)} (scope: house).\n"
     )
 
 
@@ -44,7 +37,8 @@ def proposed_rules_header(beat: str) -> str:
 SETTINGS_FILES = [
     ("System prompt", lambda b: f"{beats.prompts_dir(b)}/system.yaml"),
     ("Story prompt", lambda b: f"{beats.prompts_dir(b)}/story.yaml"),
-    ("Style rules", beats.style_rules),
+    ("Core style rules (shared by every beat)", lambda b: beats.core_style_rules()),
+    ("House style rules", beats.style_rules),
     ("Sources", beats.beat_config),
     ("Keyword filters", beats.filters_config),
 ]
@@ -311,14 +305,17 @@ def on_load_proposed_rules(beat: str):
     if not proposed:
         return "", NO_PENDING_RULES_MSG
     # Show what an existing rule currently says next to a proposal that would
-    # replace it, so the editor doesn't have to cross-reference style_rules.yaml
+    # replace it, so the editor doesn't have to cross-reference the rule files
     # by id — the snippet is just context and is discarded again on save.
-    by_id = {r["id"]: r for r in _read_repo_yaml_list(beats.style_rules(beat)) if isinstance(r.get("id"), int)}
+    by_id = {r["id"]: r for r in rules_lib.load(beat, read=_read_repo_text) if isinstance(r.get("id"), int)}
     lines = []
     for r in proposed:
         if not r.get("rule"):
             continue
-        tag = f"[{r.get('date', '')}"
+        # core = shared by every beat; house = this publication only. The editor
+        # can change the word before saving. Older proposals have no scope.
+        scope = r.get("scope") if r.get("scope") in rules_lib.LAYERS else "house"
+        tag = f"[{scope} {r.get('date', '')}"
         supersedes = r.get("supersedes")
         if isinstance(supersedes, int):
             tag += f" supersedes #{supersedes}"
@@ -334,12 +331,21 @@ def on_load_proposed_rules(beat: str):
 
 
 def on_save_reviewed_rules(beat: str, text: str):
-    """Promote whatever remains in the review textbox into house style rules, then
-    clear the pending queue — lines the editor deleted are treated as rejected.
-    A line tagged '[date supersedes #N] ...' (from a proposal, or typed by hand)
-    replaces rule N in place, keeping its id but updating date/text — everything
-    else is appended as a new rule with a fresh id."""
-    line_re = re.compile(r"^\[(\d{4}-\d{2}-\d{2})(?:\s+supersedes\s+#(\d+)(?::[^\]]*)?)?\]\s*(.+)$")
+    """Promote whatever remains in the review textbox into style rules, then clear
+    the pending queue — lines the editor deleted are treated as rejected.
+
+    A line's tag says where it goes: "[core 2026-12-03] ..." to the core rules
+    every beat shares, "[house 2026-12-03] ..." to this beat's house rules. A
+    line with no scope (typed by hand, or from an older proposal) goes to house,
+    which can only affect this beat. "supersedes #N" replaces rule N in place
+    (same id, new date/text) when N is in the same layer; a house rule
+    superseding a core rule is added to house as an override for this beat,
+    leaving the core rule untouched for the others. Everything else is appended
+    with a fresh id, unique across every rule file (generator/style_rules.py)."""
+    line_re = re.compile(
+        r"^\[\s*(core|house)?\s*(\d{4}-\d{2}-\d{2})?\s*"
+        r"(?:supersedes\s+#(\d+)(?::[^\]]*)?)?\]\s*(.+)$"
+    )
     today = datetime.now().strftime("%Y-%m-%d")
     parsed = []
     for line in text.splitlines():
@@ -349,38 +355,39 @@ def on_save_reviewed_rules(beat: str, text: str):
         if not line or line == NO_PENDING_RULES_MSG:
             continue
         m = line_re.match(line)
-        if m:
-            date, supersedes, rule = m.group(1), m.group(2), m.group(3).strip()
-            parsed.append({"date": date, "rule": rule, "supersedes": int(supersedes) if supersedes else None})
+        if m and (m.group(1) or m.group(2) or m.group(3)):
+            scope, date, supersedes, rule = m.group(1), m.group(2), m.group(3), m.group(4).strip()
+            parsed.append({
+                "layer": scope or "house", "date": date or today, "rule": rule,
+                "supersedes": int(supersedes) if supersedes else None,
+            })
         else:
-            parsed.append({"date": today, "rule": line, "supersedes": None})
+            parsed.append({"layer": "house", "date": today, "rule": line, "supersedes": None})
 
-    added = replaced = 0
+    counts = {"core": [0, 0], "house": [0, 0]}  # [added, revised]
     if parsed:
-        style_rules = _read_repo_yaml_list(beats.style_rules(beat))
-        by_id = {r["id"]: i for i, r in enumerate(style_rules) if isinstance(r.get("id"), int)}
-        next_id = max((r["id"] for r in style_rules if isinstance(r.get("id"), int)), default=0) + 1
-
+        layers = {layer: _read_repo_yaml_list(rules_lib.path_for(layer, beat)) for layer in rules_lib.LAYERS}
+        next_id = rules_lib.next_id(read=_read_repo_text)
         for p in parsed:
+            rules = layers[p["layer"]]
+            by_id = {r["id"]: i for i, r in enumerate(rules) if isinstance(r.get("id"), int)}
             if p["supersedes"] is not None and p["supersedes"] in by_id:
-                idx = by_id[p["supersedes"]]
-                style_rules[idx] = {"id": p["supersedes"], "date": p["date"], "rule": p["rule"]}
-                replaced += 1
+                rules[by_id[p["supersedes"]]] = {"id": p["supersedes"], "date": p["date"], "rule": p["rule"]}
+                counts[p["layer"]][1] += 1
             else:
-                style_rules.append({"id": next_id, "date": p["date"], "rule": p["rule"]})
+                rules.append({"id": next_id, "date": p["date"], "rule": p["rule"]})
                 next_id += 1
-                added += 1
+                counts[p["layer"]][0] += 1
 
-        commit_parts = []
-        if added:
-            commit_parts.append(f"add {added}")
-        if replaced:
-            commit_parts.append(f"revise {replaced}")
-        if not _write_repo_yaml_list(
-            beats.style_rules(beat), style_rules, STYLE_RULES_HEADER,
-            f"Reviewed style rules: {', '.join(commit_parts)}",
-        ):
-            return "Error saving style rules."
+        for layer, (added, revised) in counts.items():
+            if not (added or revised):
+                continue
+            what = ", ".join(x for x in (f"add {added}" if added else "", f"revise {revised}" if revised else "") if x)
+            if not _write_repo_yaml_list(
+                rules_lib.path_for(layer, beat), layers[layer], rules_lib.HEADERS[layer],
+                f"Reviewed {layer} style rules ({beat}): {what}",
+            ):
+                return f"Error saving {layer} style rules."
 
     if not _write_repo_yaml_list(
         beats.proposed_style_rules(beat), [], proposed_rules_header(beat), "Clear reviewed style rule proposals",
@@ -388,8 +395,11 @@ def on_save_reviewed_rules(beat: str, text: str):
         return f"Saved {len(parsed)} style rule(s), but failed to clear the pending queue — clear it manually."
 
     if parsed:
-        parts = [p for p in (f"added {added}" if added else "", f"revised {replaced}" if replaced else "") if p]
-        return f"Saved: {', '.join(parts)} style rule(s). Pending queue cleared."
+        parts = [
+            f"{layer}: " + ", ".join(x for x in (f"added {a}" if a else "", f"revised {r}" if r else "") if x)
+            for layer, (a, r) in counts.items() if a or r
+        ]
+        return f"Saved style rules ({'; '.join(parts)}). Pending queue cleared."
     return "No rules accepted — pending queue cleared."
 
 
@@ -820,7 +830,11 @@ with gr.Blocks(title="Skald — Editorial Dashboard") as app:
                         load_rules_btn = gr.Button("Load proposed rules", variant="secondary", scale=0)
                         save_rules_btn = gr.Button("Save reviewed rules", variant="primary", scale=0)
                     proposed_rules_box = gr.Textbox(
-                        label="One rule per line — edit wording freely, delete a line to reject it",
+                        label=(
+                            "One rule per line — edit wording freely, delete a line to reject it. "
+                            "[core] rules apply to every beat; [house] rules to this publication only. "
+                            "Change the word to move a rule."
+                        ),
                         placeholder="Click **Load proposed rules** to check for new rules extracted from recent feedback.",
                         lines=6,
                     )

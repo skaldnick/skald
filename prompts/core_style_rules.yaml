@@ -1,0 +1,336 @@
+# Core style rules: Skald's principles of good writing, plus very common
+# conventions. They apply to every beat. Each beat's prompts/<beat>/style_rules.yaml
+# holds its publication's house style, which is layered on top of these and wins
+# where the two conflict.
+# Ids are unique across this file and every house file. A proposal that revises a
+# rule carries supersedes: <id> and replaces it in place (same id, new date/text);
+# see tools/extract_learning.py and the dashboard's 'Proposed style rules' section.
+- id: 1
+  date: '2026-07-30'
+  rule: In the standfirst, do not open by naming the organisation that is also named in the
+    headline. Instead, begin with the substantive point or action — eg, if the headline identifies
+    the ECB, the standfirst should open with "The move signals…" rather than "The European
+    Central Bank has published…". This avoids redundant repetition of the subject across headline
+    and standfirst.
+- id: 2
+  date: '2026-04-13'
+  rule: Prefer spelling out non-standard abbreviations/acronyms, such as "account-to-account"
+    instead of "A2A".
+- id: 3
+  date: '2026-09-08'
+  rule: 'Do not open a paragraph with a colon-introduced binary question when the sentence
+    can be recast with a preposition. For example, prefer "face a strategic question about
+    whether X or Y" over "face a strategic question: whether X or Y".'
+- id: 4
+  date: '2026-04-14'
+  rule: Use "US" not "United States" in body text.
+- id: 5
+  date: '2026-12-03'
+  rule: Never flag significance or notability explicitly. Do not write sentences that announce
+    importance before explaining it — no "This matters because", "The significance here is",
+    "What this means is", "Why this is notable", "The timing is notable", "The move is significant",
+    or equivalent framing. Write the substantive point directly; if it belongs in the briefing,
+    the reader will recognise its significance without being told.
+- id: 6
+  date: '2026-07-08'
+  rule: Write numbers one to nine as words (one, two, three...); use digits from 10 upward
+    (10, 11, 12...).
+- id: 7
+  date: '2026-07-09'
+  rule: 'The standfirst adds context to the headline — the interpretive point, a summary,
+    or added explanation — but it is not the opening sentence of the story. The body must
+    be self-contained: it explains the story from the beginning (who, what, where, when, why,
+    how), not a continuation of the standfirst''s sentence. Avoid near-verbatim repetition
+    of the same phrasing across headline, standfirst, and body (eg, headline "Company does
+    X", standfirst "Company something", body "Company does X") — but the body restating or
+    developing the standfirst''s point in more depth and different wording is expected, not
+    a violation.'
+- id: 8
+  date: '2026-07-09'
+  rule: Apply the standard words-for-one-to-nine / digits-from-10 rule but avoid starting
+    a headline, standfirst or sentence with digits.
+- id: 9
+  date: '2026-10-20'
+  rule: When a parenthetical abbreviation is introduced (eg, "EU Digital Identity (EUDI)"),
+    use that abbreviation on every subsequent occurrence in the same piece — do not revert
+    to spelling out the full term again. The first use establishes the short form; all later
+    references should use it consistently.
+- id: 10
+  date: '2026-07-09'
+  rule: Prefer the present continuous tense ("is partnering") over the simple present ("has
+    partnered") when describing a newly announced or ongoing arrangement, to signal currency
+    without implying the action is already complete.
+- id: 13
+  date: '2026-11-06'
+  rule: When an abbreviation such as "SEPA" is introduced in parentheses on first use, only
+    do so if that abbreviation recurs later in the same piece. If the short form never appears
+    again, spell out the term in full without adding the abbreviation in brackets. This applies
+    even to well-known industry abbreviations — if "SEPA" appears only once in the body, write
+    "Single Euro Payments Area" without the parenthetical "(SEPA)".
+- id: 14
+  date: '2026-07-14'
+  rule: Use people's names alongside their titles on first reference — eg, "Rachel Reeves,
+    the UK chancellor" rather than just "the UK chancellor". Name individuals wherever possible
+    to personalise the writing.
+- id: 15
+  date: '2026-11-20'
+  rule: When introducing an individual on first reference alongside their organisation, do
+    not lead with the person's name and title as the grammatical subject when the organisation
+    itself is the agent of the action. Lead with the organisation as subject, then introduce
+    the individual's statement or announcement in a following clause — eg, "The Monetary Authority
+    of Singapore (MAS) will develop… Announced on November 19, MAS managing director Chia
+    Der Jiun said…" rather than "Chia Der Jiun, managing director of the Monetary Authority
+    of Singapore (MAS), announced…". Reserve the name-first construction (rule [14]) for contexts
+    where the individual, not the organisation, is the primary agent.
+- id: 17
+  date: '2026-12-03'
+  rule: Avoid vague temporal references such as "earlier this year", "in June" or "last month".
+    Use the precise date when one is available (eg, "on July 9"), and a specific period for
+    financial or business results (eg, "the three months to June 30"). Use the month name
+    alone only when no specific date can be established.
+- id: 18
+  date: '2026-07-15'
+  rule: When citing financial metrics such as profitability, qualify them with the basis of
+    measurement where relevant — eg, "(based on adjusted Ebitda)" — so the claim is precise
+    rather than unqualified.
+- id: 20
+  date: '2026-07-16'
+  rule: When introducing a named individual, include their title and, where relevant, the
+    date or context of their appointment — eg, "CEO Enrique Lores has already begun restructuring
+    after taking the job in March" rather than "its new CEO has already begun restructuring".
+- id: 21
+  date: '2026-07-16'
+  rule: Do not open a paragraph with "The deal is far from certain" or equivalent hedging
+    scene-setters that delay the substantive point. Lead directly with the substantive claim
+    — eg, "intense regulatory scrutiny is expected".
+- id: 22
+  date: '2026-07-17'
+  rule: Do not describe a development as "one of a growing number" in a way that hedges its
+    significance. If the broader trend is worth noting, state the trend directly and let the
+    specific item illustrate it.
+- id: 23
+  date: '2026-07-20'
+  rule: Prefer "say" (or "said", "says") over "believe" or "believes" when attributing views
+    to individuals or organisations. Use verbs that report what people have stated rather
+    than asserting their internal beliefs.
+- id: 24
+  date: '2026-07-20'
+  rule: Do not include editorial notes about missing information — eg, "Whether this is a
+    newly created position is not stated in the source" or "The appointee's background was
+    not available." If information is absent, simply omit it; do not flag its absence in the
+    text.
+- id: 25
+  date: '2026-07-21'
+  rule: Do not state a specific count of participants (eg, "nine payment service providers")
+    when the named examples are introduced with "such as" or "including" — that phrasing signals
+    the list isn't exhaustive, and a precise count contradicts it.
+- id: 27
+  date: '2026-12-03'
+  rule: Avoid a passive opening sentence in the body. Lead with the actor — eg, "Aon has launched..."
+    rather than "...has been launched by Aon". It is sometimes unavoidable that the headline
+    and the body's opening sentence start with the same company name, and that is preferable
+    to a weak, passive opening. Repetition in the standfirst is more noticeable, because it
+    sits between the headline and the opening sentence, so vary the standfirst's opening instead,
+    and never start all three with the same word or phrase.
+- id: 28
+  date: '2026-07-24'
+  rule: Do not apply the abbreviation-in-parentheses rule to the standfirst. In the standfirst,
+    common and recognisable abbreviations (such as FCA, EPI) may be used on first mention
+    without spelling them out. Spell-out-plus-parenthetical is only required in the body text.
+- id: 29
+  date: '2026-08-26'
+  rule: When an abbreviation such as "EPI" is spelled out in the standfirst, the body must
+    still introduce the full form on first use — eg, "the European Payments Initiative (EPI)"
+    — if the abbreviation recurs in the body. Do not rely on the standfirst's spelling to
+    cover the body's first use.
+- id: 30
+  date: '2026-07-24'
+  rule: When a company name has a recognisable short form (eg, 'Viva' from 'Viva.com'), use
+    the short form consistently after first mention rather than repeating the full branded
+    name each time.
+- id: 33
+  date: '2026-09-08'
+  rule: Do not use an em-dash or en-dash to introduce a trailing participial or resultative
+    clause at the end of a sentence when a comma integrates it more cleanly. For example,
+    prefer "access Federal Reserve payment systems directly, ending its reliance on partner
+    banks" over "access Federal Reserve payment systems directly – ending its reliance on
+    partner banks".
+- id: 34
+  date: '2026-07-29'
+  rule: Do not include a decimal place for round or whole numbers. Write "£7 million" not
+    "£7.0 million", "£10 billion" not "£10.0 billion", and so on.
+- id: 35
+  date: '2026-08-04'
+  rule: Do not weaken the body's opening sentence in order to avoid repetition with the standfirst.
+    The body's first sentence is the most important element and must always be strong and
+    direct. If repetition is a problem, revise the standfirst instead.
+- id: 37
+  date: '2026-07-30'
+  rule: When a product or service name is introduced, lead with the parent company and the
+    verb describing the launch or announcement, then introduce the product name as its subject
+    — eg, "MoonPay has launched PayBox, a payment vault…" rather than "MoonPay's new product,
+    PayBox, is a payment vault…". This keeps the company as the active agent and avoids burying
+    the action inside a noun phrase.
+- id: 39
+  date: '2026-11-24'
+  rule: Do not base a story on inaccurate or incomplete secondary sources when a primary source
+    is available. Before drafting, verify the core facts — including which specific entities
+    are involved and what the precise news event is — against the primary source document
+    (eg, an official press release, central bank announcement, or regulatory statement). Fabricated
+    or assumed details (such as a list of countries not named in the source) must never appear
+    in the draft.
+- id: 40
+  date: '2026-08-18'
+  rule: The standfirst must name the specific stakes or consequences of the story — naming
+    the initiatives, programmes or competitive dynamics affected — rather than making a generic
+    thematic claim. For example, prefer "The decline in cash acceptance among euro area businesses
+    has stalled, challenging assumptions that underpin initiatives from Wero to the digital
+    euro" over "Fresh survey findings challenge the assumption that the pandemic permanently
+    shifted European businesses toward digital-only acceptance."
+- id: 41
+  date: '2026-08-18'
+  rule: When the standfirst opens without naming the organisation from the headline (per rule
+    [1]), it may still use a short descriptive clause that identifies the action and its consequences
+    directly. The standfirst should not be a vague scene-setter; it must anchor the reader
+    in the specific development and name the affected parties or programmes where they add
+    precision.
+- id: 42
+  date: '2026-12-03'
+  rule: Do not frame a paragraph around its relevance to the reader with an audience-address
+    opener such as "For European payments professionals, …" or "For Asian (re)insurers, …".
+    If the regional or sector dimension is genuinely relevant, state it directly as part of
+    the narrative.
+- id: 45
+  date: '2026-09-07'
+  rule: Do not restructure a dash-introduced appositive or parenthetical phrase mid-sentence
+    into a relative clause when the information can be wrapped cleanly in parentheses or absorbed
+    via a preposition. For example, prefer "That consolidation, which is still subject to
+    parliamentary scrutiny, would reshape…" over "That consolidation – still subject to parliamentary
+    scrutiny – would reshape…" when the aside is a qualifying clause rather than a list or
+    elaboration.
+- id: 56
+  date: '2026-12-03'
+  rule: When a statistic or finding is attributed to a specific organisation, name that organisation
+    in the headline — eg, "Only 23% of consumers trust AI agents to handle their payments,
+    says Visa" rather than leaving the attribution implicit. Name the organisation that produced
+    the finding, not the publication that reported it. Do not omit the source from the headline
+    when the credibility or origin of the claim is material to the story.
+- id: 57
+  date: '2026-11-16'
+  rule: Do not open the body with the publication of a document or report as the grammatical
+    subject when the substantive finding is what matters. Lead with the finding or data point,
+    then attribute it to the report as a source. For example, prefer "Half of cross-border
+    payments on Swift's network reach recipient banks within 40 seconds… according to Swift's
+    latest Spotlight on Speed report" over "Swift has published its latest Spotlight on Speed
+    report, revealing that half of cross-border payments…".
+- id: 58
+  date: '2026-09-11'
+  rule: Prefer the simple past ("has delayed") over the periphrastic "has decided to delay"
+    when the action itself is what matters. Write the action directly rather than framing
+    it as a decision to act — eg, "The EPC has delayed…" not "The EPC has decided to delay…".
+- id: 59
+  date: '2026-09-21'
+  rule: Do not append legal-entity suffixes (such as "S.A.", "Ltd", "GmbH", "N.V.") to a company
+    name in body text unless the legal form is directly relevant to the story (eg, a story
+    about the legal structure itself). Use the plain trading name — eg, "Riverty Bank" not
+    "Riverty Bank S.A.".
+- id: 61
+  date: '2026-10-01'
+  rule: Pay attention to company names and use the official form. For example, do not use
+    an ampersand ("&") when the official form uses "and". Write "Slaughter and May" not "Slaughter
+    & May".
+- id: 62
+  date: '2026-10-01'
+  rule: When a direct quotation runs longer than one clause, break it into its own paragraph
+    rather than embedding it at the end of the preceding paragraph. Set the quote off as a
+    standalone paragraph so the attribution and the substance are both clearly readable.
+- id: 65
+  date: '2026-10-13'
+  rule: Avoid repeating the specific country or organisation name as the grammatical subject
+    of consecutive sentences when a pronoun or descriptive noun phrase ("the Gulf state",
+    "the central bank") serves clearly. After naming a country or organisation, use a referring
+    expression ("The Gulf state", "the regulator", "the body") on the next reference within
+    the same paragraph to avoid mechanical repetition of the proper noun. Use the same technique
+    to avoid starting consecutive paragraphs with the same country or organisation name.
+- id: 66
+  date: '2026-10-19'
+  rule: Do not use a possessive standalone acronym when the full name has not yet been established
+    in the same piece. The standard spell-out-on-first-use rule applies even when the acronym
+    appears in a possessive or adjectival construction.
+- id: 67
+  date: '2026-10-21'
+  rule: Do not use an em-dash or en-dash to introduce a list of examples mid-sentence. Instead,
+    use "such as" or "including" to integrate the examples grammatically. For example, prefer
+    "Traditional credential-testing methods such as making small purchases or donations carry
+    costs" over "Traditional credential-testing methods — making small purchases or donations
+    — carry costs".
+- id: 68
+  date: '2026-10-23'
+  rule: When an organisation name will be initialised in parentheses on first use, avoid introducing
+    it in a possessive construction (eg, "The Financial Conduct Authority's chief executive").
+    Possessive constructions make it awkward to place the parenthetical abbreviation cleanly.
+    Instead, restructure so the organisation name appears as a noun — eg, "chief executive
+    of the Financial Conduct Authority (FCA)" — allowing the abbreviation to be introduced
+    naturally.
+- id: 69
+  date: '2026-10-23'
+  rule: Avoid cluttering articles with industry abbreviations such as "APP fraud", "TIPS"
+    and "SEPA", especially if such terms are only used once or are only mentioned in passing.
+    Apply the standard spell-out-on-first-use rule (and introduce the abbreviation in parentheses
+    only if it recurs) or spell it out descriptively if only used once — eg, "Europe's instant
+    payment settlement system" — rather than using the initialism.
+- id: 70
+  date: '2026-11-02'
+  rule: In headlines, use a well-known short form or abbreviation for a private equity or
+    corporate name when it is widely recognised — eg, "CD&R" rather than "Clayton, Dubilier
+    and Rice" — to keep headlines concise. Apply this only where the abbreviated form is sufficiently
+    recognisable to the target audience that no meaning is lost (or is the preferred form).
+- id: 74
+  date: '2026-11-09'
+  rule: When referring to a national regulator, include the country adjective on first reference
+    to disambiguate — eg, "the UK's Financial Conduct Authority" rather than "the Financial
+    Conduct Authority" — when the country has not been established as the clear subject of
+    the surrounding passage.
+- id: 75
+  date: '2026-11-13'
+  rule: When an abbreviation or acronym is sufficiently self-explanatory from context — for
+    example, because it immediately follows the full name it derives from, or because its
+    meaning is transparent from surrounding text — do not introduce it in parentheses on first
+    use. Only add a parenthetical abbreviation if the short form will recur later in the piece
+    and is not self-evident. Avoid wasting space on a parenthetical that adds no clarity —
+    eg, write "Western Union's USDPT token" rather than spelling out the token name in full
+    if the initialism is clear from context.
+- id: 76
+  date: '2026-11-17'
+  rule: When introducing a named subject who is building or leading a named product or venture,
+    do not open by naming both the person and the product as co-subjects in the same clause.
+    Instead, introduce the person and their action first, then bring in the product name as
+    a secondary identification — eg, "Anne Boden… is building a current account platform…
+    known as Lockwood" rather than "Anne Boden… is building Lockwood, a current account platform…".
+    This keeps the person as the clear agent and introduces the product name in a subordinate
+    or appositive position.
+- id: 78
+  date: '2026-11-25'
+  rule: When attributing a study or publication to an organisation that has already been named
+    and abbreviated in the same piece, use a descriptive phrase ("a study published by the
+    regulator") rather than repeating the acronym possessive ("A PSR study"). This avoids
+    mechanical acronym repetition and keeps attribution natural.
+- id: 82
+  date: '2026-11-25'
+  rule: When an individual's title includes a possessive reference to an organisation that
+    has already been named and abbreviated, replace the repeated organisation name or acronym
+    with a possessive pronoun — eg, "its chief executive" rather than "the FCA's chief executive"
+    — when the referent is unambiguous from context.
+- id: 86
+  date: '2026-11-26'
+  rule: Do not make factual corrections to dates or years based on assumed context when the
+    source material specifies the date explicitly. Verify against the source before changing
+    any date, day of week, or year — do not "correct" a date that is in fact accurate.
+- id: 88
+  date: '2026-11-27'
+  rule: 'When an introductory sentence becomes overloaded with attribution, split it into
+    two sentences: the first stating the news development, the second providing the attribution
+    and source detail. For example, prefer "Subscription payments, one-click checkout and
+    optional buyer protection are now available or imminent for Sparkassen customers using
+    Wero. This follows an announcement on Monday (November 24) by S-Payment…" over combining
+    both into a single long sentence.'

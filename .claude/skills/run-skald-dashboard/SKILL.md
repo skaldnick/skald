@@ -130,11 +130,11 @@ container — use the agent path above there.
   a promise queue for this reason — do the same if you extend it, rather
   than assuming readline processes lines one at a time on its own.
 - **Gradio reuses generic button labels across repeated groups.** The
-  Settings tab has one "Load" and one "Save" button per file (5 files) —
-  `page.getByRole('button', { name: 'Load' })` matches all 5. Use
+  Settings tab has one "Load" and one "Save" button per file (6 files) —
+  `page.getByRole('button', { name: 'Load' })` matches all 6. Use
   `click-nth <text> <n>` and count from the file's position in
   `SETTINGS_FILES` in `dashboard/app.py` (System prompt, Story prompt,
-  Style rules, Sources, Keyword filters = 1..5).
+  Core style rules, House style rules, Sources, Keyword filters = 1..6).
 - **`GITHUB_TOKEN` silently changes what a save does.** If it's set in your
   shell's environment, `dashboard/github_api.available()` returns true and
   every write (Settings Save, feedback, publish) becomes a real GitHub API

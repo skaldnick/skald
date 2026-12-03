@@ -36,19 +36,6 @@ structure: |
   shorter story that is fully sourced is better than a longer one with padding, and
   an editor will add reporting where it's needed.
 
-style: |
-  Headlines: sentence case only. Capitalise the first word and proper nouns; nothing else.
-  Dates: month day, year — no ordinal suffix. "March 26, 2025" not "26 March, 2025" or
-  "March 26th, 2025". Omit the year when referring to the current year: "March 26" not
-  "26 March" or "March 26th".
-  Language: British English
-  Punctuation: Do not use Oxford commas. Use en-dash over em-dash, and use dashes sparingly.
-  Currency: give US dollar amounts as "US$" with the figure ("US$2.4 billion" in body
-  text, "US$2.4bn" in headlines). For other currencies, give the local amount first,
-  then the US dollar conversion in brackets the first time: "HK$1.2 billion (US$154
-  million)". Use the ISO code where the symbol is ambiguous: "SGD", "AUD", "INR", "EUR".
-  Regional terms: "Asean" (not "ASEAN"), "APAC" or "Asia-Pacific", "Gift City" (India's
-  International Financial Services Centre), "Lloyd's".
 
 editorial_stance: |
   Lead with significance, not chronology. Tell the reader what changed and for whom.

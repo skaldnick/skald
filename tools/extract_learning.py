@@ -8,14 +8,17 @@ Usage:
     python tools/extract_learning.py --beat payments --all        # all feedback files
 
 What it does:
-  1. Calls Claude to propose style rules from editorial diffs and notes. A proposal
-     that revises an existing rule (rather than adding a new one) carries a
-     `supersedes: <id>` field naming the rule it replaces.
+  1. Calls Claude to propose style rules from editorial diffs and notes. Each
+     proposal carries a `scope`: core (a principle of good writing, shared by every
+     beat) or house (this publication's own convention); see
+     generator/style_rules.py. A proposal that revises an existing rule (rather than
+     adding a new one) carries a `supersedes: <id>` field naming the rule it replaces.
   2. Appends new proposals (deduped against accepted and already-pending rules)
      to data/<beat>/proposed_style_rules.yaml.
 
 Proposals sit in that queue until reviewed in the dashboard's "Proposed style
-rules" section, where they can be edited or dropped before being promoted into
+rules" section, where they can be edited, re-scoped or dropped before being promoted
+into prompts/core_style_rules.yaml or the beat's house file,
 prompts/<beat>/style_rules.yaml. A promoted rule with `supersedes: <id>`
 replaces that rule in place (same id, new date/text) rather than appending
 alongside it.
@@ -38,7 +41,7 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 
-from generator import beats  # noqa: E402
+from generator import beats, style_rules  # noqa: E402
 
 
 def _try_github_feedback(beat: str, date_str: str) -> dict | None:
@@ -72,11 +75,8 @@ def load_feedback_file(beat: str, path: Path) -> dict | None:
 
 
 def load_style_rules(beat: str) -> list[dict]:
-    path = beats.local(beats.style_rules(beat))
-    if not path.exists():
-        return []
-    raw = yaml.safe_load(path.read_text())
-    return [r for r in (raw or []) if isinstance(r, dict)]
+    """Core and house rules, each tagged with its layer."""
+    return style_rules.load(beat)
 
 
 def load_proposed_rules(beat: str) -> list[dict]:
@@ -125,7 +125,9 @@ def append_proposed_rules(beat: str, new_rules: list[dict]) -> int:
         supersedes = supersedes if isinstance(supersedes, int) and supersedes in valid_ids else None
         # Block-scalar rule values parse with a trailing newline — strip so the
         # queue file and the dashboard's one-rule-per-line textbox stay clean.
-        entry = {"date": str(r.get("date", "")), "rule": str(r["rule"]).strip()}
+        # Unknown or missing scope defaults to house, which only affects this beat
+        scope = r.get("scope") if r.get("scope") in style_rules.LAYERS else "house"
+        entry = {"date": str(r.get("date", "")), "scope": scope, "rule": str(r["rule"]).strip()}
         if supersedes is not None:
             entry["supersedes"] = supersedes
         added.append(entry)
@@ -136,7 +138,8 @@ def append_proposed_rules(beat: str, new_rules: list[dict]) -> int:
             "# Proposed style rules awaiting editorial review.\n"
             "# Populated automatically by tools/extract_learning.py (via GitHub Actions on push\n"
             f"# to {beats.feedback_dir(beat)}/). Review and promote/edit in the dashboard's 'Proposed style\n"
-            f"# rules' section — accepted rules move to {beats.style_rules(beat)}.\n"
+            f"# rules' section — accepted rules move to {beats.core_style_rules()} (scope: core)\n"
+            f"# or {beats.style_rules(beat)} (scope: house).\n"
             + yaml.dump(pending, allow_unicode=True, sort_keys=False)
         )
         path = beats.local(beats.proposed_style_rules(beat))
@@ -168,11 +171,7 @@ def propose_style_rules(beat: str, feedback_list: list[dict]) -> str:
 
     existing_rules = load_style_rules(beat)
     pending_rules = load_proposed_rules(beat)
-    existing_text = (
-        "\n".join(f"- [{r.get('id', '?')}] {r['rule']}" for r in existing_rules)
-        if existing_rules
-        else "(none yet)"
-    )
+    existing_text = style_rules.prompt_text(existing_rules, numbered=True) or "(none yet)"
     pending_text = (
         "\n".join(f"- {r['rule']}" for r in pending_rules)
         if pending_rules
@@ -204,13 +203,21 @@ def propose_style_rules(beat: str, feedback_list: list[dict]) -> str:
         "- Changes that are just different, not demonstrably better",
         "- Rules already covered, unchanged, by the existing or pending lists below",
         "",
+        "Scope: give every rule a `scope`. Use core for a principle of good writing that",
+        "would hold for any publication (structure, clarity, directness, attribution,",
+        "sentence construction). Use house for this publication's own convention: how it",
+        "writes dates, numbers, currencies, spellings, names and terms, and anything",
+        "specific to its subject or region. If unsure, use house.",
+        "",
         "Revisions: each existing rule below is shown with its id in brackets, e.g. [12].",
         "If a diff or note shows the editor doing something a current rule would forbid or",
         "not cover — narrowing it, widening it, reversing it, or replacing vague wording with",
         "a precise version — propose the revised rule with a `supersedes: <id>` field naming",
         "the rule it replaces, rather than treating this as a fresh, unrelated rule or ignoring",
         "it as a duplicate. Only set supersedes when the new rule is meant to replace the old",
-        "one's guidance outright; omit it entirely for a genuinely new rule.",
+        "one's guidance outright; omit it entirely for a genuinely new rule. A house rule",
+        "may supersede a core rule: it then overrides that core rule for this publication",
+        "only.",
         "",
         f"Existing (accepted) rules:\n{existing_text}",
         "",
@@ -225,6 +232,7 @@ def propose_style_rules(beat: str, feedback_list: list[dict]) -> str:
         "rule text routinely contains quote marks or colons, which break quoted YAML",
         "scalars. Format:",
         '- date: "YYYY-MM-DD"',
+        "  scope: core  # or house",
         "  rule: |",
         "    ...",
         "  supersedes: 12  # omit this line entirely unless this rule replaces existing rule [12]",
