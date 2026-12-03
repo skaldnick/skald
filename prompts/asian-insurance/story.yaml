@@ -118,5 +118,9 @@ output_format: |
       source_ids: [...]
 
 input: |
-  Today's stories:
+  Today's stories. Most items include the full text of the article; write from
+  it, and keep every fact in your story to what the article or summary says. Where
+  the article text is unavailable, write only what the summary supports — a
+  single short paragraph is fine.
+
   {stories}

@@ -7,4 +7,5 @@ gradio
 python-dotenv
 pyyaml
 requests
+trafilatura
 tweepy

@@ -13,7 +13,7 @@ from generator.client import cached_block, log_cache_usage
 MODEL = "claude-haiku-4-5-20251001"
 # Warnings quote the offending text, so a story with several breaches can run
 # long — 512 proved tight enough to risk truncation (see stop_reason check below).
-MAX_TOKENS = 1024
+MAX_TOKENS = 2048
 
 
 def _system_prompt(style_rules: list[dict]) -> str:

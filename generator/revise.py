@@ -8,6 +8,7 @@ which the dashboard shows in place of the raw warning."""
 import json
 import os
 import re
+from datetime import datetime
 
 import anthropic
 
@@ -18,6 +19,8 @@ from generator.client import (
     _rejected_section,
     build_system_prompt,
     cached_block,
+    date_context,
+    format_entry,
     log_cache_usage,
     load_prompts,
     load_style_rules,
@@ -104,16 +107,38 @@ original. If truly nothing could be fixed, return the original text unchanged wi
 "changes" entry explaining why.""")
 
 
-def revise_story(story: dict, warnings: list[str], house_style_system: str, client: anthropic.Anthropic | None = None) -> dict | None:
+def _source_texts(story: dict, entries: list[dict] | None) -> str:
+    """The fetched article text of the feed entries a story cites, so a fix can
+    be checked against the source instead of guessed."""
+    urls = _source_urls(story.get("sources", ""))
+    texts = [
+        f"[{e['source']}] {e['title']}\n{e['text']}"
+        for e in entries or [] if e["url"] in urls and e.get("text")
+    ]
+    if not texts:
+        return ""
+    return "\n\nSource article text (the facts the story must stay within):\n\n" + "\n\n".join(texts)
+
+
+def revise_story(
+    story: dict,
+    warnings: list[str],
+    house_style_system: str,
+    client: anthropic.Anthropic | None = None,
+    entries: list[dict] | None = None,
+) -> dict | None:
     """Rewrite a single story to address the given warnings. Returns
-    {headline, standfirst, body, editorial_note, changes} or None on failure."""
+    {headline, standfirst, body, editorial_note, changes} or None on failure.
+    `entries` supplies the cited sources' article text, where fetched."""
     client = client or anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
     user_prompt = (
+        date_context() + "\n\n"
         f"Headline: {story.get('headline', '')}\n\n"
         f"Standfirst: {story.get('standfirst', '')}\n\n"
         f"Body:\n{story.get('body', '')}\n\n"
         f"Editorial note: {story.get('editorial_note', '')}\n\n"
         "Issues to fix:\n" + "\n".join(f"- {w}" for w in warnings)
+        + _source_texts(story, entries)
     )
     try:
         message = client.messages.create(
@@ -177,11 +202,10 @@ def generate_replacement(
     style_rules = load_style_rules(beat_name)
     house_style_system = build_system_prompt(system, style_rules)
 
-    candidates_text = "\n\n".join(
-        f"ID: {i}\nSource: {e['source']}\nTitle: {e['title']}\nURL: {e['url']}\nSummary: {e['summary']}\nPublished: {e['published']}"
-        for i, e in unused
-    )
+    # Shortlisted-but-unused entries carry their fetched article text
+    candidates_text = "\n\n".join(format_entry(i, e) for i, e in unused)
     user_prompt = (
+        date_context() + "\n\n"
         f"The following story was removed from today's briefing: {rejection_reason}\n\n"
         + story_prompt["selection_criteria"]
         + _covered_section(recently_covered)
@@ -270,6 +294,7 @@ def generate_web_replacement(
         if excluded_urls else ""
     )
     user_prompt = (
+        date_context() + "\n\n"
         f"The following story was removed from today's briefing: {rejection_reason}\n\n"
         + story_prompt["selection_criteria"]
         + _covered_section(recently_covered)
@@ -318,10 +343,13 @@ def _used_source_urls(stories: list[dict]) -> set[str]:
     return used_urls
 
 
-def _apply_fix(story: dict, warnings: list[str], house_style_system: str, client: anthropic.Anthropic) -> list[str] | None:
+def _apply_fix(
+    story: dict, warnings: list[str], house_style_system: str, client: anthropic.Anthropic,
+    entries: list[dict] | None = None,
+) -> list[str] | None:
     """Run revise_story() and write the fixed text back onto `story`. Returns the
     change summary, or None if the fix call failed (story left untouched)."""
-    fixed = revise_story(story, warnings, house_style_system, client=client)
+    fixed = revise_story(story, warnings, house_style_system, client=client, entries=entries)
     if not fixed:
         return None
     for field in ("headline", "standfirst", "body", "editorial_note"):
@@ -356,6 +384,14 @@ def _replace_story(
     used_urls = _used_source_urls(stories)
     discarded: list[str] = []
     accepted = None
+    # The briefing's other stories count as covered: without this a stale story
+    # was replaced with a second write-up of a report another story in the same
+    # briefing already covered (2026-12-03 test run, two Fitch stories)
+    others = [s.get("headline", "").strip() for s in stories if s is not story and s.get("headline")]
+    if others:
+        recently_covered = (recently_covered or []) + [
+            {"date": datetime.now().strftime("%Y-%m-%d") + " (today's briefing)", "stories": others}
+        ]
 
     tiers = [
         ("today's feed", lambda excluded: generate_replacement(
@@ -404,7 +440,7 @@ def _replace_story(
     remaining = _inconclusive(rv.get("warnings") or [])
     resolved = True
     if warnings:
-        changes = _apply_fix(replacement, warnings, house_style_system, client)
+        changes = _apply_fix(replacement, warnings, house_style_system, client, entries)
         if changes is None:
             resolved = False
             summary.append("Auto-fix of the replacement failed to run. Its flagged issues remain.")
@@ -447,7 +483,7 @@ def revise_briefing(
 
         all_warnings = v_warnings + sc_warnings
         if all_warnings:
-            changes = _apply_fix(story, all_warnings, house_style_system, client)
+            changes = _apply_fix(story, all_warnings, house_style_system, client, entries)
             if changes is not None:
                 story["revision"] = {
                     "replaced": False,
