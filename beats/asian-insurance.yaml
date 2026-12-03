@@ -27,6 +27,33 @@ sources:
     name: Insurance Business Asia
     tier: primary
 
+  # Google Alerts (News, English, as-it-happens). Links are google.com/url
+  # redirects, unwrapped to the real article by resolve_display_sources()
+  - url: https://www.google.co.uk/alerts/feeds/10307432568024476394/8417901251529635208
+    name: "Google Alert — reinsurance Asia"
+    tier: google_alert
+  - url: https://www.google.co.uk/alerts/feeds/10307432568024476394/4721102309916586846
+    name: "Google Alert — Lloyd's OR MGA Singapore insurance"
+    tier: google_alert
+  - url: https://www.google.co.uk/alerts/feeds/10307432568024476394/10616288633461244634
+    name: "Google Alert — insurer Singapore OR Hong Kong"
+    tier: google_alert
+  - url: https://www.google.co.uk/alerts/feeds/10307432568024476394/8493085426165834718
+    name: "Google Alert — insurer Japan OR Korea OR Taiwan"
+    tier: google_alert
+  - url: https://www.google.co.uk/alerts/feeds/10307432568024476394/2601043507183726114
+    name: "Google Alert — insurer Australia OR New Zealand"
+    tier: google_alert
+  - url: https://www.google.co.uk/alerts/feeds/10307432568024476394/12614565849062561936
+    name: "Google Alert — insured losses typhoon OR cyclone OR flood OR earthquake"
+    tier: google_alert
+  - url: https://www.google.co.uk/alerts/feeds/10307432568024476394/6014583514499256340
+    name: "Google Alert — AM Best OR Fitch OR Moody's insurance Asia"
+    tier: google_alert
+  - url: https://www.google.co.uk/alerts/feeds/10307432568024476394/6081848397851893142
+    name: "Google Alert — insurance regulator India OR Indonesia OR Malaysia"
+    tier: google_alert
+
   # Regulators (most Asian regulators' RSS feeds are dead or block automated
   # readers; Google Alerts on the regulators' names cover the rest)
   - url: https://www.fsa.go.jp/fsaEnNewsList_rss2.xml

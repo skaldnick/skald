@@ -71,7 +71,7 @@ def _split_title_publisher(title: str) -> tuple[str, str | None]:
     return title, None
 
 
-_GENERIC_SUBDOMAINS = {"www", "app", "m", "amp", "web", "go", "news"}
+_GENERIC_SUBDOMAINS = {"www", "app", "m", "amp", "web", "go", "news", "en", "english", "finance"}
 
 
 def _domain_label(url: str) -> str:
