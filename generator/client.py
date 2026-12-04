@@ -433,6 +433,98 @@ def save_draft(beat_name: str, data: dict) -> Path:
     return path
 
 
+TITLE_MODEL = "claude-haiku-4-5-20251001"
+X_CHAR_LIMIT = 280
+# The {link} placeholder in a draft's social_post becomes this many characters
+# once the dashboard swaps in the briefing URL (story.yaml's output_format).
+DRAFT_LINK_CHARS = 45
+
+
+def write_briefing_title(client, headlines: list[str], beat_label: str) -> str:
+    """A 4-8 word briefing title for these headlines. Shared by the dashboard's
+    Re-generate button and refresh_title_and_social() below."""
+    headlines_text = "\n".join(f"- {h}" for h in headlines)
+    resp = client.messages.create(
+        model=TITLE_MODEL,
+        max_tokens=60,
+        system=(
+            f"You write concise briefing titles for a {beat_label} newsletter. "
+            "Format: 4–8 words, semicolons separating topics. No quotes, no trailing punctuation. "
+            "Example shape: 'Company results; regulator rule change; product delay', with the real names. "
+            "Never editorialise about the feed itself (e.g. 'Thin feed', 'Quiet day') — describe the news, not the day."
+        ),
+        messages=[{"role": "user", "content": f"Generate a briefing title for these approved story headlines:\n\n{headlines_text}"}],
+    )
+    return resp.content[0].text.strip()
+
+
+def write_social_post(client, headlines: list[str], beat_label: str, text_budget: int, link_note: str) -> str:
+    """The text of an X post about these headlines, without the link and with no
+    trailing full stop. link_note tells the model what the caller appends."""
+    headlines_text = "\n".join(f"- {h}" for h in headlines)
+    if len(headlines) == 1:
+        # A single story is where the model has been seen padding the post with
+        # invented "Plus:" items, so that option is taken out of the prompt entirely.
+        system = (
+            f"You write social posts for X (Twitter) for a {beat_label} newsletter. "
+            f"Write no more than {text_budget} characters — {link_note} "
+            "There is exactly ONE approved story today. Write the entire post about that single story only. "
+            "Do not add a 'Plus:' section or any other clause. Do not mention, tease, or imply any other story, "
+            "company, country, or regulation under any circumstance — even if it would make the post feel fuller. "
+            "Never flag or apologise for there being only one story (e.g. 'thin' day) — a single strong story "
+            "stands on its own. No hashtags. No trailing punctuation. Output only the post text, nothing else."
+        )
+    else:
+        system = (
+            f"You write social posts for X (Twitter) for a {beat_label} newsletter. "
+            f"Write no more than {text_budget} characters — {link_note} "
+            "Lead with the most interesting story. You MUST mention only stories from the approved headline list "
+            "below — never invent, imply, or tease any topic, company, country, or regulation that is not one of "
+            "the listed headlines, even to fill out a 'Plus:' clause. You may tease 2-3 of the listed headlines with "
+            "'Plus:'. Never flag or apologise for the number of stories. No hashtags. No trailing punctuation. "
+            "Output only the post text, nothing else."
+        )
+    resp = client.messages.create(
+        model=TITLE_MODEL,
+        max_tokens=100,
+        system=system,
+        messages=[{"role": "user", "content": f"Write an X social post for a briefing covering these stories:\n\n{headlines_text}"}],
+    )
+    return resp.content[0].text.strip().rstrip(".")
+
+
+def refresh_title_and_social(briefing: dict, beat_name: str) -> None:
+    """Rewrite the title and social post from the final headlines when revise.py
+    replaced a story. Both come from the drafting call, so they otherwise still
+    name the dropped story: the 2026-12-04 Asian Insurance briefing was published
+    with "Delta CEO confirmed" in its title after that story had been replaced as
+    a duplicate. A failed call keeps the old text and says so in status_reasons."""
+    stories = briefing.get("stories") or []
+    if not any((s.get("revision") or {}).get("replaced") for s in stories):
+        return
+    headlines = [(s.get("headline") or "").strip() for s in stories]
+    headlines = [h for h in headlines if h]
+    if not headlines:
+        return
+    client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
+    label = beats.label(beat_name)
+    try:
+        briefing["title"] = write_briefing_title(client, headlines, label)
+        text = write_social_post(
+            client, headlines, label, X_CHAR_LIMIT - DRAFT_LINK_CHARS - 2,
+            "a link to the briefing is appended after it.",
+        )
+        briefing["social_post"] = f"{text}. {{link}}"
+        print(f"Title rewritten after a replacement: {briefing['title']}")
+    except Exception as e:
+        print(f"Warning: could not rewrite the title after a replacement: {e}")
+        briefing["status"] = "needs_review"
+        briefing.setdefault("status_reasons", []).append(
+            "A story was replaced, but the title and social post could not be rewritten: "
+            "they may still mention the dropped story. Click Re-generate before publishing."
+        )
+
+
 def run_beat(beat_name: str) -> Path:
     """The full daily pipeline for one beat: fetch, filter, generate, style-check,
     verify, revise, save. Returns the saved draft's path."""
@@ -472,6 +564,7 @@ def run_beat(beat_name: str) -> Path:
 
     # Again after revise: fixes and replacements can reintroduce a wrong weekday
     fix_briefing_weekdays(briefing)
+    refresh_title_and_social(briefing, beat_name)
 
     path = save_draft(beat_name, briefing)
     print(f"Draft saved to {path}")
