@@ -1,0 +1,301 @@
+title: 'Munich Re cat loss data; Five V buys into strata MGA; Korea delivery insurance;
+  Delta CEO confirmed
+
+  '
+social_post: 'Munich Re says Asia-Pacific took nearly 70% of 2026 tropical cyclone
+  losses — but the total was far below average. Plus Five V Capital buys into Australia''s
+  biggest strata MGA, and more. {link}
+
+  '
+stories:
+- headline: Munich Re puts 2026 tropical cyclone insured losses well below five-year
+    average
+  standfirst: Asia-Pacific accounted for nearly 70% of global tropical cyclone losses
+    in 2026, but insured losses of US$6.5bn were a fraction of the five-year average.
+  body: 'Tropical cyclones worldwide caused an estimated US$25 billion in total losses
+    through November 30, 2026, of which around US$6.5 billion was insured, according
+    to preliminary figures from Munich Re published on Wednesday (December 2). The
+    inflation-adjusted five-year averages are US$101 billion in total losses and US$41
+    billion insured, while the ten-year averages are US$110 billion and US$43 billion
+    respectively.
+
+
+    Asia-Pacific bore the heaviest share, accounting for nearly 70% of losses in 2026.
+    In the north-west Pacific, storm activity was elevated: 27 named storms including
+    15 typhoons and ten super typhoons, against 30-year averages of 24.5, 15 and 8.7
+    respectively. Accumulated cyclone energy exceeded the long-term annual average
+    by almost half, indicating stronger and longer-lasting storms, but many reached
+    peak intensity over open water and weakened before making landfall.
+
+
+    Super Typhoon Dolphin was the costliest 2026 tropical cyclone in the northern
+    hemisphere, generating total losses exceeding US$4.8 billion after striking Okinawa
+    and making landfall on China''s eastern coast. Roughly 20% of its losses were
+    insured. Munich Re attributed the relatively benign loss year to one of the strongest
+    El Nino events since 1950, which suppressed North Atlantic hurricane activity
+    but drove more intense cyclone seasons in both the north-east and north-west Pacific.
+    The US National Oceanic and Atmospheric Administration considers it likely El
+    Nino will remain strong to very strong in early 2027, with the event forecast
+    to end by mid-2027 at the latest.'
+  editorial_note: Munich Re's preliminary full-year tropical cyclone loss figures
+    are a key reference point for Asia-Pacific property catastrophe reinsurance pricing
+    discussions ahead of the January 1 renewals.
+  sources: '[El Niño makes its mark](https://asiainsurancereview.com/News/ViewNewsLetterArticle/id/97767/type/eDaily/El-Ni-o-makes-its-mark)
+    — Asia Insurance Review | [El Niño makes its mark on the 2026 tropical cyclone
+    season](https://www.munichre.com/en/insights/natural-disaster-and-climate-change/2026-tropical-cyclone-season-summary.html)
+    — Munich Re'
+  date_fixes:
+  - '"Tuesday" changed to "Wednesday": December 2, 2026 was a Wednesday'
+  style_check:
+    compliant: false
+    warnings:
+    - 'Rule [5]: ''Both figures are far below the inflation-adjusted five-year averages''
+      — this sentence opens by flagging significance explicitly before explaining
+      the substantive point. Lead directly with the figures and their comparison.'
+    - 'Rule [32]: In the body, ''US$25 billion'', ''US$6.5 billion'', ''US$101 billion'',
+      ''US$41 billion'', ''US$110 billion'', ''US$43 billion'', ''US$4.8 billion''
+      should be spelled out as ''million'', ''billion'', ''trillion'' in full. Abbreviations
+      (m, bn, tn) are only for headlines and standfirsts.'
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    warnings: []
+  revision:
+    replaced: false
+    resolved: true
+    summary:
+    - Rewrote the second sentence of paragraph one to remove the explicit significance-flagging
+      opener ('Both figures are far below') and instead present the comparison figures
+      directly, per rule 5.
+    - All currency figures in the body already used the full word 'billion' — confirmed
+      no abbreviations (bn) were present in body text, so no changes needed for rule
+      32.
+    remaining: []
+- headline: Five V Capital acquires stake in Australia's largest private strata MGA
+  standfirst: The deal sees co-founder Rod James and the estate of Tony Maxwell bought
+    out of Strata Community Insurance, with managing director Paul Keating and management
+    continuing alongside the new investor.
+  body: 'Five V Capital, a Sydney-based private equity firm with an office in New
+    Zealand, has acquired a stake in Strata Community Insurance (SCI), Australia''s
+    largest privately owned strata underwriting agency. Financial terms were not disclosed.
+    The transaction, which is expected to close in early 2027, sees Five V purchase
+    the holdings of co-founder Rod James and the estate of Tony Maxwell.
+
+
+    SCI was founded in 2014 and provides cover for more than 50,000 strata communities
+    through a national broker network, employing 166 people across five offices. Allianz
+    remains the agency''s exclusive insurer under a long-term agreement. Paul Keating,
+    managing director and co-founder, continues in his role alongside CEO Shaun Feely,
+    with the leadership, underwriting and claims teams unchanged.
+
+
+    Five V manages more than A$3.5 billion (US$2.3 billion) on behalf of investors
+    and focuses on mid-market businesses. Nick Larkin of Five V said the firm would
+    invest behind the existing team to accelerate growth, citing rising demand as
+    more Australians live in strata-titled properties.'
+  editorial_note: Private equity entry into an Australian specialty MGA with scale
+    in strata — a line with well-documented capacity and pricing challenges — is relevant
+    to brokers and underwriters across APAC.
+  sources: '[Private equity group takes SCI shareholding - Insurance News](https://www.insurancenews.com.au/the-broker/private-equity-group-takes-sci-shareholding)
+    — insuranceNEWS.com.au'
+  style_check:
+    compliant: false
+    warnings:
+    - Standfirst opens by naming the organisation from the headline ('The private
+      equity firm') without immediately stating the substantive point. Should open
+      with the action or consequence, not a delayed identification. [rule 1]
+    - Body text uses 'US$3.5 billion' but house style rule [96] requires 'US$3.5bn'
+      in body text when expressing currency amounts with these abbreviations. [rule
+      96]
+    - Standfirst does not name the specific stakes or consequences — it should name
+      SCI or the strata insurance market affected by this acquisition. [rule 40]
+  verification:
+    verified: false
+    stale: false
+    duplicate: false
+    warnings:
+    - Draft states 'Five V manages more than US$3.5 billion'; source states 'manages
+      more than $3.5 billion' with no USD designation. For Australian company in Australian
+      reporting, currency appears to be AUD, not USD.
+  revision:
+    replaced: false
+    resolved: true
+    summary:
+    - Corrected currency from 'US$3.5 billion' to 'A$3.5 billion (US$2.3 billion)'
+      as the source is an Australian firm reporting in AUD, with approximate USD conversion
+      added per house style.
+    - Rewrote standfirst to open with the substantive action rather than naming 'The
+      private equity firm', and to name SCI explicitly per rules 1 and 40.
+    - Changed 'with offices in New Zealand' to 'with an office in New Zealand' to
+      match source ('an office in New Zealand').
+    - 'Note: The USD conversion of A$3.5 billion is approximate based on prevailing
+      exchange rates; editors should verify the exact figure.'
+    remaining: []
+- headline: South Korea shifts delivery insurance compliance burden to platforms
+  standfirst: Platforms contracting with uninsured riders face fines of up to KRW
+    5m (US$3,600) under an extended mandate that took effect on Thursday (December
+    3).
+  body: 'South Korea has extended its compulsory commercial-use vehicle insurance
+    requirement to all active delivery riders, with liability for compliance falling
+    on the platforms and businesses that engage them rather than on individual workers.
+    The obligation, which had applied only to new drivers since June 3, took effect
+    for the full existing delivery workforce on Thursday (December 3) under the amended
+    Act on the Development of the Logistics Industry.
+
+
+    Platforms that maintain contracts with uninsured riders without valid reason face
+    fines of up to KRW 5 million (US$3,600). New delivery workers must also complete
+    a three-hour traffic safety course before signing any contract, with the same
+    penalty applying to businesses that fail to verify completion. The Ministry of
+    Land, Infrastructure and Transport confirmed the extended mandate on Wednesday
+    (December 2) and said it plans to introduce an automated verification system in
+    the second half of 2027.
+
+
+    Riders enrolled in the Delivery Service Mutual Aid Association''s mutual aid plan
+    can reduce premiums by up to 11% through qualifying actions such as completing
+    a riding practice course, installing a front licence plate and fitting a digital
+    tachograph. The regulation follows similar moves across the region: Hong Kong
+    gazetted the Digital Platform Workers Compensation Bill on November 27, Singapore''s
+    Platform Workers Act took effect in January 2025 and Malaysia''s Gig Workers Act
+    came into force on March 31, 2026.'
+  editorial_note: The compliance structure — placing liability on platforms rather
+    than riders — has direct implications for commercial motor and employer liability
+    programmes across Asia-Pacific, where gig-economy regulation is spreading rapidly.
+  sources: '[Delivery platforms face new insurance liability in Korea](https://www.insurancebusinessmag.com/asia/news/auto-motor/delivery-platforms-face-new-insurance-liability-in-korea-599821.aspx)
+    — Insurance Business Asia'
+  date_fixes:
+  - '"Wednesday" changed to "Thursday": December 3, 2026 was a Thursday'
+  - '"Wednesday" changed to "Thursday": December 3, 2026 was a Thursday'
+  - '"Tuesday" changed to "Wednesday": December 2, 2026 was a Wednesday'
+  style_check:
+    compliant: false
+    warnings:
+    - 'In the body, ''approximately US$3,600'' should use a conversion in brackets
+      per rule [94]: ''KRW 5 million (US$3,600)'' not ''KRW 5 million (approximately
+      US$3,600)'' — the word ''approximately'' should not appear in the conversion'
+    - The phrase 'this year' in the final sentence violates rule [17]; use the specific
+      date 'March 31, 2025' instead of 'March 31 this year'
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    warnings: []
+  revision:
+    replaced: false
+    resolved: true
+    summary:
+    - Removed 'approximately' from the US dollar conversion in the body's second paragraph
+      so it reads 'KRW 5 million (US$3,600)' per house style rule on currency conversions.
+    - Replaced 'March 31 this year' with 'March 31, 2026' to comply with rule against
+      vague temporal references; source confirms the date is 2026.
+    remaining: []
+- headline: Hong Kong's four financial regulators issue joint cyber fraud warning
+    after data breaches
+  standfirst: Data breaches at institutions across multiple sectors, including insurers,
+    have prompted HKMA, SFC, IA and MPFA to urge the public to guard against targeted
+    scams and frauds.
+  body: 'Hong Kong''s four financial regulators – the Hong Kong Monetary Authority
+    (HKMA), the Securities and Futures Commission (SFC), the Insurance Authority (IA)
+    and the Mandatory Provident Fund Schemes Authority (MPFA) – issued a joint statement
+    on Wednesday (December 2) warning the public about targeted fraud following a
+    wave of data breaches across multiple sectors.
+
+
+    The statement said cybersecurity incidents globally have resulted in data breaches
+    at institutions across various sectors, including in Hong Kong, and that the trend
+    is expected to persist as threat actors increasingly misuse emerging technologies.
+    Stolen data, which may include personal and financial information, can be used
+    to launch targeted scams, the regulators said, with bad actors potentially impersonating
+    service providers or financial institutions to deceive victims into disclosing
+    sensitive information or making payments.
+
+
+    The joint statement followed measures announced by the Hong Kong government on
+    November 30 to strengthen cyber defences, personal data protection, post-incident
+    handling and public education. The four regulators urged the public to activate
+    multi-factor authentication, verify unsolicited communications through official
+    channels and report any unauthorised transactions or suspected fraud immediately.
+    Regulated financial institutions are required to maintain robust, multi-layered
+    cybersecurity controls and treat customers fairly when handling such cases, the
+    statement said. The regulators also encouraged financial institutions to strengthen
+    ecosystem collaboration, including via their cross-sector Cyber Intelligence Sharing
+    Platform.'
+  editorial_note: Based on a joint statement issued on December 2, 2026 by HKMA, SFC,
+    IA and MPFA. The source statement addresses data breaches across multiple sectors
+    including Hong Kong but does not name specific affected insurers or give a count
+    of breached institutions. This is a fresh regulatory and cyber story with direct
+    relevance to Hong Kong's commercial insurance market. Not previously covered in
+    the briefing.
+  sources: '[Hong Kong: Insurance Authority joins financial regulators in cyber fraud
+    warning](https://asiainsurancereview.com/News/ViewNewsLetterArticle/id/97790/type/eDaily/Hong-Kong-Insurance-Authority-joins-financial-regulators-in-cyber-fraud-warning)
+    — Asiainsurancereview | [At Least Seven Hong Kong Insurers Hit by Hackers as Four
+    Regulators Jointly Warn Public ...](https://finance.biggo.com/news/0317bec8-a52e-4037-9b4c-8ee3f50dcb16)
+    — Biggo | [Hong Kong: Insurance Authority joins financial regulators in cyber
+    fraud warning](https://www.asiainsurancereview.com/News/ViewNewsLetterArticle/id/97790/Type/eDaily/Hong-Kong-Insurance-Authority-joins-financial-regulators-in-cyber-fraud-warning)
+    — Asiainsurancereview | [HKMA, SFC, IA and MPFA Urge Public to Guard Against Scams
+    and Frauds Following Data Breaches](https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261202-5/)
+    — Hong Kong Monetary Authority, Securities and Futures Commission, Insurance Authority,
+    Mandatory Provident Fund Schemes Authority | [HKMA, SFC, IA and MPFA Urge Public
+    to Guard Against Scams and Frauds Following Data Breaches](https://www.info.gov.hk/gia/general/202612/02/P2026120100540.htm)
+    — Hong Kong Monetary Authority, Securities and Futures Commission, Insurance Authority,
+    Mandatory Provident Fund Schemes Authority'
+  style_check:
+    compliant: false
+    warnings:
+    - Headline starts with a proper noun 'Hong Kong' — should follow rule [90] which
+      requires sentence case with capitalisation only for the first word and proper
+      nouns, but the headline structure is acceptable; however, the headline does
+      not name the source/organisation of the finding as required by rule [56] — it
+      should attribute the warning to the regulators in the headline
+    - Standfirst opens by naming the affected parties (insurers) rather than opening
+      with the substantive point or action as required by rule [1] — should open with
+      'Data breaches at seven Hong Kong insurers...' or similar to lead with the action,
+      not the list of companies
+    - Standfirst uses 'at least seven insurers including' with a named list, which
+      violates rule [25] — do not state a specific count when examples are introduced
+      with 'including', as the phrasing signals the list is not exhaustive
+    - Body text uses 'At least seven Hong Kong insurers' in the opening sentence,
+      which repeats the phrasing from the standfirst too closely and violates rule
+      [7] — the body must be self-contained and not rely on the standfirst's phrasing
+    - Body text includes '(re)insurance' but rule [89] applies only to industry/market/business
+      descriptions — here 'Hong Kong's (re)insurance sector' uses it correctly, so
+      this is compliant
+    - The phrase 'At least seven Hong Kong insurers have suffered' uses 'have suffered'
+      (present perfect) rather than the present continuous 'are suffering' — rule
+      [10] prefers present continuous for newly announced arrangements, though this
+      is about an ongoing breach situation rather than a newly announced partnership,
+      so this may be acceptable
+    - 'Body states ''The affected insurers include OneDegree, Zurich, FWD and Prudential,
+      according to reports'' — rule [25] again: when ''include'' is used with a named
+      list, do not state a specific count earlier in the sentence (''At least seven'')'
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    warnings: []
+  revision:
+    replaced: true
+    resolved: true
+    summary:
+    - 'Replaced: original story flagged as duplicate coverage (duplicate coverage);
+      swapped in a candidate sourced from today''s feed.'
+    - 'Fixed in the replacement: Rewrote headline to attribute the warning to the
+      four regulators per rule [56] and removed reference to ''seven insurers breached''
+      which is not supported by the source material'
+    - 'Fixed in the replacement: Rewrote standfirst to lead with the substantive action
+      rather than naming affected parties first (rule [1]), and removed the specific
+      count of seven insurers and named companies (Zurich, FWD, Prudential, OneDegree)
+      as these do not appear in the joint regulatory statement source'
+    - 'Fixed in the replacement: Rewrote body entirely to reflect only what is stated
+      in the HKMA/SFC/IA/MPFA joint statement source, removing unsourced claims about
+      seven insurers, named companies, and editorial analysis about vendor-controlled
+      breach timelines and cyber insurance cover adequacy'
+    - 'Fixed in the replacement: Attributed all findings to the joint regulatory statement
+      rather than to secondary reporting sources (Asiainsurancereview, Biggo)'
+    - 'Fixed in the replacement: Updated editorial note to clarify the story is based
+      on the regulators'' joint statement and that the source does not name specific
+      affected insurers'
+    remaining: []
+status: ready
