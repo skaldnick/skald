@@ -3,29 +3,4 @@
 # to data/asian-insurance/feedback/). Review and promote/edit in the dashboard's 'Proposed style
 # rules' section — accepted rules move to prompts/core_style_rules.yaml (scope: core)
 # or prompts/asian-insurance/style_rules.yaml (scope: house).
-- date: '2026-12-04'
-  scope: core
-  rule: When a secondary or incidental detail about an organisation (such as an additional
-    office location) would interrupt the flow of the introductory sentence, move it
-    to a later sentence where it can be introduced naturally — eg, as a relative clause
-    ("which also has an office in New Zealand") — rather than loading the first mention
-    with every available detail.
-- date: '2026-12-04'
-  scope: house
-  rule: When writing a currency code directly before a number, do not insert a space
-    between the code and the numeral — eg, "KRW5m" and "KRW5 million", not "KRW 5m"
-    or "KRW 5 million". This applies to ISO currency codes used without a symbol.
-- date: '2026-12-04'
-  scope: house
-  rule: In the standfirst, do not give a US dollar conversion in brackets after a
-    local currency amount. Include only the local currency figure in the standfirst;
-    reserve the parenthetical US dollar conversion for the body text on first mention.
-- date: '2026-12-04'
-  scope: core
-  rule: When an organisation is named in full — along with its abbreviation in parentheses
-    — in the standfirst or early in a piece, do not repeat the full spelled-out names
-    of its constituent members in the opening sentence of the body. Instead, refer
-    to the group collectively on first mention (eg, "Hong Kong's four financial regulators")
-    and defer the individual names with their abbreviations to a later point in the
-    body where they can be listed naturally (eg, in a parenthetical or subordinate
-    clause), keeping the opening sentence clean and direct.
+[]
