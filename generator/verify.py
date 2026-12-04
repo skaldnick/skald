@@ -2,8 +2,10 @@
 before it reaches the editor, catching stale sources and unsupported figures
 that slipped past selection."""
 
+import difflib
 import json
 import os
+import re
 import time
 from datetime import datetime
 
@@ -23,6 +25,9 @@ RETRY_BACKOFF_SECONDS = 5
 # cost report (2026-09-02): web search averaged ~4-5 searches per story-check with no
 # cap at all, at $10/1,000 searches billed separately from token cost.
 MAX_SEARCHES = 5
+# How closely duplicate_of must match a "Previously covered" headline. The model
+# is told to copy it exactly; this only forgives small slips (punctuation, case)
+DUPLICATE_MATCH_RATIO = 0.85
 
 
 def _system_prompt(today: str, has_covered_list: bool, beat_label: str) -> str:
@@ -33,7 +38,9 @@ def _system_prompt(today: str, has_covered_list: bool, beat_label: str) -> str:
    story. A follow-up is only distinct if it reports a genuinely new fact — a changed figure,
    a new party involved, or a subsequent stage of the same process (e.g. law passed ->
    regulator approval -> go-live) that the earlier entry did not report. This is a check
-   against the provided list, not a web search.""" if has_covered_list else ""
+   against the provided list, not a web search. Two different organisations' news of the
+   same kind (eg, two firms each appointing a CEO) is not the same story. If you flag it,
+   set "duplicate_of" to the earlier headline, copied exactly from the list.""" if has_covered_list else ""
     return f"""You are a fact-checker for a {beat_label} news briefing. Today's real-world
 date is {today} — treat this as ground truth for any date arithmetic, even if it conflicts
 with your own sense of the current date. You will be given a drafted story (headline, body,
@@ -79,12 +86,14 @@ Do your research silently, then respond with ONLY a single JSON object as your f
 message — no explanation, no preamble, no commentary, no code fences, before or after it:
 
 {{"verified": true or false, "stale": true or false, "duplicate": true or false,
+"duplicate_of": "the earlier headline this repeats, or null",
 "warnings": ["short, specific warning — e.g. Source states $10bn, draft says £10bn"]}}
 
 Set "stale" to true if and only if you flagged issue 2 (recency) above. Set "duplicate"
-to true if and only if you flagged issue 4 (duplicate coverage) above — leave it false
-if no "Previously covered" list was given. If nothing is wrong, return
-{{"verified": true, "stale": false, "duplicate": false, "warnings": []}}."""
+to true if and only if you flagged issue 4 (duplicate coverage) above, and only together
+with "duplicate_of" — leave it false if no "Previously covered" list was given. If nothing
+is wrong, return
+{{"verified": true, "stale": false, "duplicate": false, "duplicate_of": null, "warnings": []}}."""
 
 
 def _unparseable(text: str) -> dict:
@@ -116,6 +125,7 @@ def _parse_response(text: str) -> dict:
         "verified": bool(data.get("verified", False)),
         "stale": bool(data.get("stale", False)),
         "duplicate": bool(data.get("duplicate", False)),
+        "duplicate_of": str(data.get("duplicate_of") or "").strip() or None,
         "warnings": [str(w) for w in (data.get("warnings") or [])],
     }
 
@@ -123,6 +133,52 @@ def _parse_response(text: str) -> dict:
 def _covered_text(recently_covered: list[dict]) -> str:
     lines = [f"- {e['date']}: {h}" for e in recently_covered for h in e.get("stories", [])]
     return "\n".join(lines)
+
+
+def _norm(headline: str) -> str:
+    return re.sub(r"\s+", " ", headline).strip().strip('"').lower()
+
+
+def _match_covered(named: str | None, recently_covered: list[dict]) -> tuple[str, str] | None:
+    """The (date, headline) in the covered list that `named` refers to, or None."""
+    if not named:
+        return None
+    want = _norm(named)
+    best, best_ratio = None, 0.0
+    for e in recently_covered:
+        for h in e.get("stories", []):
+            ratio = difflib.SequenceMatcher(None, want, _norm(h)).ratio()
+            if ratio > best_ratio:
+                best, best_ratio = (e["date"], h), ratio
+    return best if best_ratio >= DUPLICATE_MATCH_RATIO else None
+
+
+def _check_duplicate(result: dict, recently_covered: list[dict] | None) -> dict:
+    """Only let a duplicate flag stand if it names a real earlier story. On
+    2026-12-04 a Delta Insurance CEO story was replaced as a duplicate although
+    nothing like it had been covered (the nearest entry was another insurer's CEO
+    appointment) and the checker gave no reason. A duplicate flag replaces the
+    story outright, so it needs evidence that can be checked: an unsupported one
+    becomes an inconclusive warning for the editor instead, which revise.py
+    shows but doesn't act on."""
+    if not result.get("duplicate"):
+        return result
+    match = _match_covered(result.get("duplicate_of"), recently_covered or [])
+    if match:
+        date, headline = match
+        result["duplicate_of"] = f"{date}: {headline}"
+        result["warnings"] = result["warnings"] + [f"Duplicate of {date}: {headline}"]
+        return result
+    named = result.get("duplicate_of")
+    result["duplicate"] = False
+    result["duplicate_of"] = None
+    result["warnings"] = result["warnings"] + [
+        "Could not independently verify: flagged as a possible duplicate, but "
+        + (f"the earlier story it named ({named!r}) isn't in the covered list" if named
+           else "the checker didn't name an earlier story")
+        + ". Kept rather than replaced."
+    ]
+    return result
 
 
 def verify_story(
@@ -171,7 +227,7 @@ def verify_story(
             )
             log_cache_usage("verify", message)
             text_blocks = [b.text for b in message.content if getattr(b, "type", None) == "text"]
-            return _parse_response("\n".join(text_blocks))
+            return _check_duplicate(_parse_response("\n".join(text_blocks)), recently_covered)
         except Exception as e:
             last_error = e
             if attempt < MAX_ATTEMPTS - 1:
@@ -200,6 +256,7 @@ def verify_briefing(briefing: dict, beat_name: str, recently_covered: list[dict]
             "verified": result["verified"] and not pre_existing,
             "stale": result["stale"],
             "duplicate": result["duplicate"],
+            "duplicate_of": result.get("duplicate_of"),
             "warnings": pre_existing + result["warnings"],
         }
     return briefing
