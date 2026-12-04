@@ -13,6 +13,7 @@ import yaml
 from dashboard import github_api
 from dashboard import x_api
 from generator import beats
+from generator import client as gen_client
 from generator import style_rules as rules_lib
 
 MAX_STORIES = 5
@@ -184,6 +185,16 @@ def on_load_draft(beat: str):
                     else:
                         warning_md += f"\n\n⚠️ **Not resolved:** {w}"
                 warning_md += "".join(f"\n\n⚠️ **Still flagged:** {w}" for w in revision.get("remaining") or [])
+                # The story this one replaced, and the fact-checker's stated reason,
+                # so a wrong stale/duplicate flag can be spotted (drafts from
+                # 2026-12-04 on; older ones have no replaced_story)
+                dropped = revision.get("replaced_story") or {}
+                if dropped:
+                    why = "; ".join(dropped.get("warnings") or []) or "the fact-checker gave no reason"
+                    warning_md += (
+                        f"\n\n↩︎ **Replaced story:** {dropped.get('headline', '')} "
+                        f"(flagged as {dropped.get('flag', 'a problem')}: {why})"
+                    )
             else:
                 v_warnings = (s.get("verification") or {}).get("warnings") or []
                 sc_warnings = (s.get("style_check") or {}).get("warnings") or []
@@ -683,7 +694,6 @@ def on_regenerate(beat, *args):
     if not api_key:
         return gr.update(), gr.update(), "*ANTHROPIC_API_KEY not set — enter title and social post manually.*"
     client = anthropic.Anthropic(api_key=api_key)
-    headlines_text = "\n".join(f"- {h}" for h in approved)
     # Headline + standfirst, used only to widen the hallucination-check's allowed-terms
     # pool (not fed to the model) — standfirsts carry entity/company/country names that
     # get trimmed out of the deliberately short headline, causing false-positive flags.
@@ -693,50 +703,12 @@ def on_regenerate(beat, *args):
     link_suffix = f". Today's briefing → {briefing_url(beat)}"
     beat_label = _beat_label(beat)
     text_budget = X_CHAR_LIMIT - len(link_suffix)
-    title_resp = client.messages.create(
-        model="claude-haiku-4-5-20251001",
-        max_tokens=60,
-        system=(
-            f"You write concise briefing titles for a {beat_label} newsletter. "
-            "Format: 4–8 words, semicolons separating topics. No quotes, no trailing punctuation. "
-            "Example shape: 'Company results; regulator rule change; product delay', with the real names. "
-            "Never editorialise about the feed itself (e.g. 'Thin feed', 'Quiet day') — describe the news, not the day."
-        ),
-        messages=[{"role": "user", "content": f"Generate a briefing title for these approved story headlines:\n\n{headlines_text}"}],
+    title = gen_client.write_briefing_title(client, approved, beat_label)
+    social_text = gen_client.write_social_post(
+        client, approved, beat_label, text_budget,
+        f"the caller will append a fixed {len(link_suffix)}-character link suffix "
+        f"('. Today's briefing → <url>') to reach the {X_CHAR_LIMIT} total.",
     )
-    if len(approved) == 1:
-        # A single approved story is where the model has been observed padding the post
-        # with invented "Plus:" items rather than writing about just the one story as
-        # instructed. Removing the "Plus:" option from the prompt entirely for this case
-        # is a stronger guardrail than just telling it not to use one.
-        social_system = (
-            f"You write social posts for X (Twitter) for a {beat_label} newsletter. "
-            f"Write no more than {text_budget} characters — the caller will append a fixed "
-            f"{len(link_suffix)}-character link suffix ('. Today's briefing → <url>') to reach the {X_CHAR_LIMIT} total. "
-            "There is exactly ONE approved story today. Write the entire post about that single story only. "
-            "Do not add a 'Plus:' section or any other clause. Do not mention, tease, or imply any other story, "
-            "company, country, or regulation under any circumstance — even if it would make the post feel fuller. "
-            "Never flag or apologise for there being only one story (e.g. 'thin' day) — a single strong story "
-            "stands on its own. No hashtags. No trailing punctuation. Output only the post text, nothing else."
-        )
-    else:
-        social_system = (
-            f"You write social posts for X (Twitter) for a {beat_label} newsletter. "
-            f"Write no more than {text_budget} characters — the caller will append a fixed "
-            f"{len(link_suffix)}-character link suffix ('. Today's briefing → <url>') to reach the {X_CHAR_LIMIT} total. "
-            "Lead with the most interesting story. You MUST mention only stories from the approved headline list "
-            "below — never invent, imply, or tease any topic, company, country, or regulation that is not one of "
-            "the listed headlines, even to fill out a 'Plus:' clause. You may tease 2-3 of the listed headlines with "
-            "'Plus:'. Never flag or apologise for the number of stories. No hashtags. No trailing punctuation. "
-            "Output only the post text, nothing else."
-        )
-    social_resp = client.messages.create(
-        model="claude-haiku-4-5-20251001",
-        max_tokens=100,
-        system=social_system,
-        messages=[{"role": "user", "content": f"Write an X social post for a briefing covering these stories:\n\n{headlines_text}"}],
-    )
-    social_text = social_resp.content[0].text.strip().rstrip(".")
     social = social_text + link_suffix
     unlisted = _flag_unlisted_terms(social_text, approved_context, _beat_title(beat))
     status = ""
@@ -745,7 +717,7 @@ def on_regenerate(beat, *args):
             f"*⚠️ Social post mentions terms not found in the approved headlines — "
             f"check for invented content before posting: {', '.join(unlisted)}*"
         )
-    return title_resp.content[0].text.strip(), social, status
+    return title, social, status
 
 
 # --- UI ---

@@ -486,6 +486,20 @@ def _replace_story(
         return story
 
     origin, replacement, trace_warnings = accepted
+    # Keep what was dropped and why. Without this a wrong flag can't be checked
+    # afterwards: on 2026-12-04 a Delta Insurance CEO story was replaced as a
+    # duplicate although nothing like it had been covered, and the verdict
+    # survived only as "flagged as duplicate coverage", with no reason.
+    dropped_warnings = (story.get("verification") or {}).get("warnings") or []
+    replaced_story = {
+        "headline": story.get("headline", "").strip(),
+        "sources": story.get("sources", "").strip(),
+        "flag": kind,
+        "warnings": dropped_warnings,
+    }
+    print(f"  Replaced {replaced_story['headline']!r} as {kind}. Fact-check warnings:")
+    for w in dropped_warnings or ["(none given)"]:
+        print(f"    - {w}")
     summary = [f"Replaced: original story flagged as {kind} ({reason}); swapped in a candidate sourced from {origin}."] + discarded
     rv = replacement["verification"]
     warnings = trace_warnings + _actionable(rv.get("warnings") or []) + _actionable(replacement["style_check"].get("warnings") or [])
@@ -499,7 +513,10 @@ def _replace_story(
             remaining = warnings + remaining
         else:
             summary += [f"Fixed in the replacement: {c}" for c in changes]
-    replacement["revision"] = {"replaced": True, "resolved": resolved, "summary": summary, "remaining": remaining}
+    replacement["revision"] = {
+        "replaced": True, "resolved": resolved, "summary": summary, "remaining": remaining,
+        "replaced_story": replaced_story,
+    }
     return replacement
 
 
