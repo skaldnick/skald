@@ -10,82 +10,96 @@
 - id: 26
   date: '2026-12-03'
   rule: For stories originating outside Asia-Pacific that are relevant to an Asia-Pacific
-    audience, the opening sentence (lede) should frame the story in terms of its broader or
-    global relevance — eg, 'could shape how regulators worldwide respond to X'. Mention the
-    specific geographic origin (eg, North America) in the following sentence, not the lede.
+    audience, the opening sentence (lede) should frame the story in terms of its broader
+    or global relevance — eg, 'could shape how regulators worldwide respond to X'.
+    Mention the specific geographic origin (eg, North America) in the following sentence,
+    not the lede.
 - id: 32
   date: '2026-07-29'
-  rule: In headlines and standfirsts, abbreviate million, billion and trillion to m, bn, and
-    tn respectively — eg, "10k", "$10m", "£10bn", "€10tn", and only for currency or numeric
-    amounts. In body copy, always spell out "million", "billion", and "trillion" in full.
+  rule: In headlines and standfirsts, abbreviate million, billion and trillion to
+    m, bn, and tn respectively — eg, "10k", "$10m", "£10bn", "€10tn", and only for
+    currency or numeric amounts. In body copy, always spell out "million", "billion",
+    and "trillion" in full.
 - id: 36
   date: '2026-07-30'
-  rule: Avoid foreign diacritics and accents in names and proper nouns. Use the accepted British
-    English equivalent where one exists — for example, replace the German umlaut in "Börse"
-    with "Boerse", or the Norwegian ring in "Håland" with "Haaland". Where no standard anglicisation
-    exists, use the closest unaccented rendering.
+  rule: Avoid foreign diacritics and accents in names and proper nouns. Use the accepted
+    British English equivalent where one exists — for example, replace the German
+    umlaut in "Börse" with "Boerse", or the Norwegian ring in "Håland" with "Haaland".
+    Where no standard anglicisation exists, use the closest unaccented rendering.
 - id: 43
   date: '2026-08-26'
   rule: Do not use "The" before an acronym-only organisation name such as "MAS" (Monetary
-    Authority of Singapore). Use the acronym directly as a proper noun — eg, "MAS has positioned…"
-    not "The MAS has positioned…".
+    Authority of Singapore). Use the acronym directly as a proper noun — eg, "MAS
+    has positioned…" not "The MAS has positioned…".
 - id: 49
   date: '2026-09-08'
-  rule: Do not capitalise the individual words of a proposed or informal framework name when
-    it is being described rather than cited as an official proper noun. Write "a BRICS+ digital
-    payments and open finance framework" rather than "a BRICS+ Digital Payments and Open Finance
-    Framework" unless the name has been formally adopted and capitalised by the issuing body.
+  rule: Do not capitalise the individual words of a proposed or informal framework
+    name when it is being described rather than cited as an official proper noun.
+    Write "a BRICS+ digital payments and open finance framework" rather than "a BRICS+
+    Digital Payments and Open Finance Framework" unless the name has been formally
+    adopted and capitalised by the issuing body.
 - id: 64
   date: '2026-10-13'
-  rule: 'Well-known organisations that do not need to spelled out in full include: WTO, IFC,
-    UN, OECD, IMF.'
+  rule: 'Well-known organisations that do not need to spelled out in full include:
+    WTO, IFC, UN, OECD, IMF.'
 - id: 73
   date: '2026-11-09'
-  rule: Use the percentage symbol (%) rather than spelling out "per cent" in body text. Write
-    "32%" not "32 per cent".
+  rule: Use the percentage symbol (%) rather than spelling out "per cent" in body
+    text. Write "32%" not "32 per cent".
 - id: 77
   date: '2026-11-23'
-  rule: When a specific date from the past week is given in the form "on [Month Day]", include
-    the day of the week and put the date in parentheses immediately after — eg, "on Friday
-    (November 20)" rather than "on November 20" alone — provided the day of the week is known
-    and adds useful orientation for the reader.
+  rule: When a specific date from the past week is given in the form "on [Month Day]",
+    include the day of the week and put the date in parentheses immediately after
+    — eg, "on Friday (November 20)" rather than "on November 20" alone — provided
+    the day of the week is known and adds useful orientation for the reader.
 - id: 87
   date: '2026-11-27'
-  rule: Do not use "ongoing" to describe continuing discussions or processes. Prefer "continuing"
-    — eg, "With trilogue discussions continuing" rather than "With trilogue discussions ongoing".
+  rule: Do not use "ongoing" to describe continuing discussions or processes. Prefer
+    "continuing" — eg, "With trilogue discussions continuing" rather than "With trilogue
+    discussions ongoing".
 - id: 89
   date: '2026-12-03'
-  rule: Use "(re)insurance" for the combined insurance and reinsurance industry, market or
-    businesses — eg, "the (re)insurance market", "(re)insurers", "(re)insurance capacity".
-    Write "insurance" or "reinsurance" alone only when just one of the two is meant.
+  rule: Use "(re)insurance" for the combined insurance and reinsurance industry, market
+    or businesses — eg, "the (re)insurance market", "(re)insurers", "(re)insurance
+    capacity". Write "insurance" or "reinsurance" alone only when just one of the
+    two is meant.
 - id: 90
   date: '2026-12-03'
-  rule: 'Headlines in sentence case only: capitalise the first word and proper nouns, nothing
-    else.'
+  rule: 'Headlines in sentence case only: capitalise the first word and proper nouns,
+    nothing else.'
 - id: 91
   date: '2026-12-03'
-  rule: 'Dates as month day, year, with no ordinal suffix: "March 26, 2025", not "26 March,
-    2025" or "March 26th, 2025". Omit the year for the current year: "March 26".'
+  rule: 'Dates as month day, year, with no ordinal suffix: "March 26, 2025", not "26
+    March, 2025" or "March 26th, 2025". Omit the year for the current year: "March
+    26".'
 - id: 92
   date: '2026-12-03'
   rule: Write in British English.
 - id: 93
   date: '2026-12-03'
-  rule: Do not use Oxford commas. Use an en-dash rather than an em-dash, and use dashes sparingly.
+  rule: Do not use Oxford commas. Use an en-dash rather than an em-dash, and use dashes
+    sparingly.
 - id: 94
   date: '2026-12-03'
-  rule: 'For currencies other than the US dollar, give the local amount first, then the US
-    dollar conversion in brackets on first mention: "HK$1.2 billion (US$154 million)". Use
-    the ISO code where the symbol is ambiguous: "SGD", "AUD", "INR", "EUR".'
+  rule: 'For currencies other than the US dollar, give the local amount first, then
+    the US dollar conversion in brackets on first mention: "HK$1.2 billion (US$154
+    million)". Use the ISO code where the symbol is ambiguous: "SGD", "AUD", "INR",
+    "EUR".'
 - id: 95
   date: '2026-12-03'
-  rule: 'Regional terms: "Asean" (not "ASEAN"), "APAC" or "Asia-Pacific", "Gift City" (India''s
-    International Financial Services Centre), "Lloyd''s".'
+  rule: 'Regional terms: "Asean" (not "ASEAN"), "APAC" or "Asia-Pacific", "Gift City"
+    (India''s International Financial Services Centre), "Lloyd''s".'
 - id: 96
   date: '2026-12-03'
   rule: Always write US dollar amounts as "US$" — "US$2.4 billion" in body text, "US$2.4bn"
     in headlines and standfirsts — never "$" or "USD".
 - id: 97
   date: '2026-12-03'
-  rule: Use the US spelling "specialty" for the specialty insurance market ("specialty lines",
-    "specialty insurer"). It is the market convention, and an exception to British English.
+  rule: Use the US spelling "specialty" for the specialty insurance market ("specialty
+    lines", "specialty insurer"). It is the market convention, and an exception to
+    British English.
+- id: 100
+  date: '2026-12-04'
+  rule: When writing a currency code directly before a number, do not insert a space
+    between the code and the numeral — eg, "KRW5m" and "KRW5 million", not "KRW 5m"
+    or "KRW 5 million". This applies to ISO currency codes used without a symbol.
