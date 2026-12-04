@@ -359,3 +359,15 @@
     book". Use "Asia Pacific" (no hyphen) when the term functions as a standalone
     noun — eg, "across Asia Pacific", "head of Asia Pacific". Apply this distinction
     consistently throughout headlines, standfirsts and body text.
+- id: 99
+  date: '2026-12-04'
+  rule: When a secondary or incidental detail about an organisation (such as an additional
+    office location) would interrupt the flow of the introductory sentence, move it
+    to a later sentence where it can be introduced naturally — eg, as a relative clause
+    ("which also has an office in New Zealand") — rather than loading the first mention
+    with every available detail.
+- id: 101
+  date: '2026-12-04'
+  rule: In the standfirst, do not give a US dollar conversion in brackets after a
+    local currency amount. Include only the local currency figure in the standfirst;
+    reserve the parenthetical US dollar conversion for the body text on first mention.
