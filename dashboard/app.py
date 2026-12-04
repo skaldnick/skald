@@ -185,6 +185,16 @@ def on_load_draft(beat: str):
                     else:
                         warning_md += f"\n\n⚠️ **Not resolved:** {w}"
                 warning_md += "".join(f"\n\n⚠️ **Still flagged:** {w}" for w in revision.get("remaining") or [])
+                # The story this one replaced, and the fact-checker's stated reason,
+                # so a wrong stale/duplicate flag can be spotted (drafts from
+                # 2026-12-04 on; older ones have no replaced_story)
+                dropped = revision.get("replaced_story") or {}
+                if dropped:
+                    why = "; ".join(dropped.get("warnings") or []) or "the fact-checker gave no reason"
+                    warning_md += (
+                        f"\n\n↩︎ **Replaced story:** {dropped.get('headline', '')} "
+                        f"(flagged as {dropped.get('flag', 'a problem')}: {why})"
+                    )
             else:
                 v_warnings = (s.get("verification") or {}).get("warnings") or []
                 sc_warnings = (s.get("style_check") or {}).get("warnings") or []
