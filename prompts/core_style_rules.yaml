@@ -258,14 +258,14 @@
     the quote off as a standalone paragraph so the attribution and the substance are
     both clearly readable.
 - id: 65
-  date: '2026-10-13'
-  rule: Avoid repeating the specific country or organisation name as the grammatical
-    subject of consecutive sentences when a pronoun or descriptive noun phrase ("the
-    Gulf state", "the central bank") serves clearly. After naming a country or organisation,
-    use a referring expression ("The Gulf state", "the regulator", "the body") on
-    the next reference within the same paragraph to avoid mechanical repetition of
-    the proper noun. Use the same technique to avoid starting consecutive paragraphs
-    with the same country or organisation name.
+  date: '2026-12-08'
+  rule: Do not open a paragraph with the subject's name when it has just been used
+    as the subject of the immediately preceding paragraph and a construction beginning
+    with a descriptive noun phrase is available. For example, prefer "One of the world's
+    largest private infrastructure investors, Brookfield sees…" over "Brookfield,
+    one of the world's largest private infrastructure investors, sees…" when "Brookfield"
+    has already led the previous paragraph. This avoids mechanical repetition of the
+    proper noun as a paragraph opener.
 - id: 66
   date: '2026-10-19'
   rule: Do not use a possessive standalone acronym when the full name has not yet
