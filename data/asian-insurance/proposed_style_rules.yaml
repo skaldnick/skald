@@ -3,4 +3,28 @@
 # to data/asian-insurance/feedback/). Review and promote/edit in the dashboard's 'Proposed style
 # rules' section — accepted rules move to prompts/core_style_rules.yaml (scope: core)
 # or prompts/asian-insurance/style_rules.yaml (scope: house).
-[]
+- date: '2026-12-08'
+  scope: core
+  rule: When two closely related stories (such as two ratings affirmations from the
+    same agency) are combined into a single piece, the headline must reflect both
+    subjects — eg, "AM Best affirms ratings for China Re and Mongolian Re" rather
+    than focusing only on the first. Do not let the headline imply a narrower scope
+    than the story covers.
+- date: '2026-12-08'
+  scope: core
+  rule: When combining two related stories into one piece, the standfirst must represent
+    both subjects proportionally, naming a key data point or development for each
+    — eg, "China Re's risk-adjusted capitalisation at end-2025 underpins the state-backed
+    reinsurer's balance sheet, while Mongolian Re has posted 30% average annual premium
+    growth since 2018." Do not let the standfirst cover only the first subject as
+    if the second does not exist.
+- date: '2026-12-08'
+  scope: core
+  rule: Do not open a paragraph with the subject's name when it has just been used
+    as the subject of the immediately preceding paragraph and a construction beginning
+    with a descriptive noun phrase is available. For example, prefer "One of the world's
+    largest private infrastructure investors, Brookfield sees…" over "Brookfield,
+    one of the world's largest private infrastructure investors, sees…" when "Brookfield"
+    has already led the previous paragraph. This avoids mechanical repetition of the
+    proper noun as a paragraph opener.
+  supersedes: 65
