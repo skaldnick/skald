@@ -1,0 +1,259 @@
+title: 'GIC Re cat bond debut; Indonesia insurance reform; Malaysia adviser rules
+
+  '
+social_post: 'GIC Re enters cat bond market via Lloyd''s Syndicate 1947. Plus: Indonesia''s
+  OJK lays out five-pillar insurance reform, Malaysia proposes new adviser categories
+  and Zurich reshuffles ANZ leadership. Today''s briefing: {link}
+
+  '
+stories:
+- headline: GIC Re enters cat bond market with US$125m debut issuance for Lloyd's
+    syndicate
+  standfirst: The five-year multi-peril deal, issued through Bermuda special purpose
+    insurer 1947 Re, covers US storms, European windstorms and Japanese earthquakes
+    for the Indian reinsurer's Lloyd's Syndicate 1947.
+  body: 'General Insurance Corporation of India (GIC Re) is targeting at least US$125
+    million from its first catastrophe bond, providing annual aggregate retrocession
+    to its Lloyd''s Syndicate 1947 through to late 2031, according to Artemis.bm.
+
+
+    The 1947 Re (Series 2026-1) issuance comprises two tranches. A US$75 million Class
+    A tranche carries an initial attachment probability of 1.95%, an expected loss
+    of 1.57% and spread price guidance of 2.75% to 3.25%. A riskier US$50 million
+    Class B tranche has an attachment probability of 3.59%, an expected loss of 2.69%
+    and guidance of 4.5% to 5.25%. Both tranches use an industry-loss index trigger
+    with franchise deductibles for each peril class.
+
+
+    The cat bond covers US named storms, North American earthquakes, European windstorms
+    and Japanese earthquakes. GIC Re is among 16 first-time cat bond sponsors whose
+    deals have settled so far in 2026, a record for debuts in a single year, according
+    to Artemis.'
+  editorial_note: A debut cat bond from India's sole domestic reinsurer, placed through
+    its Lloyd's syndicate, is a material development for the Asia-Pacific ILS market
+    and shows how Asian reinsurers are accessing capital markets for retrocession.
+  sources: '[GIC Re makes its global CAT bond debut](https://www.asiainsurancereview.com/News/ViewNewsLetterArticle/id/97841/Type/eDaily/GIC-Re-makes-its-global-CAT-bond-debut)
+    — Asia Insurance Review | [GIC Re targets first cat bond for its Lloyd''s syndicate,
+    $125m 1947 Re Ltd. Series 2026-1](https://www.artemis.bm/news/gic-re-targets-first-cat-bond-for-its-lloyds-syndicate-125m-1947-re-ltd-series-2026-1/)
+    — Artemis.bm'
+  style_check:
+    compliant: false
+    warnings:
+    - 'Standfirst: ''The five-year multi-peril deal through Bermuda vehicle 1947 Re''
+      — the entity name should be ''1947 Re'' not introduced as ''Bermuda vehicle
+      1947 Re'' on first mention; this awkward construction violates rule [37] which
+      requires the parent company and action to lead, then the product name as secondary
+      identification. The standfirst should clarify that GIC Re is issuing the bond,
+      not introduce a Bermuda vehicle as the subject.'
+    - 'Body: ''Artemis noted GIC Re is one of a record number of first-time sponsors
+      entering the cat bond market in 2026, with 16 debuts already settled this year''
+      — this uses ''one of a record number'' phrasing that hedges significance (rule
+      [22]). Instead, state the trend directly: ''GIC Re is among 16 first-time cat
+      bond sponsors to enter the market in 2026'' or similar.'
+    - 'Body: ''European windstorm'' in the final paragraph should read ''European
+      windstorms'' to match the plural used in the standfirst and to be consistent
+      with how the other perils are listed (US named storms, North American earthquakes,
+      Japanese earthquakes).'
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    duplicate_of: null
+    warnings: []
+  revision:
+    replaced: false
+    resolved: true
+    summary:
+    - 'Standfirst: Rewrote to remove the awkward ''Bermuda vehicle 1947 Re'' construction;
+      now leads with the deal description and identifies 1947 Re as a Bermuda special
+      purpose insurer in a subordinate clause, per rule [37].'
+    - 'Body (paragraph 3): Replaced ''one of a record number of first-time sponsors''
+      hedging phrasing with direct statement of the trend: ''GIC Re is among 16 first-time
+      cat bond sponsors whose deals have settled so far in 2026, a record for debuts
+      in a single year'', per rule [22].'
+    - 'Body (paragraph 3): Changed ''European windstorm'' to ''European windstorms''
+      (plural) for consistency with standfirst and other perils listed.'
+    remaining: []
+- headline: Indonesia's OJK advances five-pillar insurance reform to rebuild public
+    confidence
+  standfirst: A proposed policyholder guarantee programme, tighter capital requirements
+    and a new risk-based capital framework due in 2027 are among the measures following
+    insurer failures that have shaken consumer trust.
+  body: 'Indonesia''s Financial Services Authority (OJK) is pushing ahead with a five-pillar
+    reform programme designed to prevent insurer failures and protect policyholders
+    when they occur. OJK chairman Friderica Widyasari Dewi outlined the programme
+    during a working meeting with the House of Representatives'' Commission XI in
+    Jakarta on Monday (December 7).
+
+
+    The five pillars are: capital strengthening in two stages across 2026 and 2028;
+    tighter corporate governance and risk management standards; improved oversight
+    of agents, brokers and consumer-facing products including investment-linked, health
+    and credit insurance; alignment with international standards, including PSAK 117
+    accounting rules already in force and a new risk-based capital framework targeted
+    for initial implementation in 2027; and a policyholder guarantee programme paired
+    with stronger resolution mechanisms for distressed insurers. The international
+    alignment pillar also supports Indonesia''s OECD accession process.
+
+
+    "When policyholders face uncertainty over benefit payments, the public may also
+    become more reluctant to purchase insurance or even simply maintain the policies
+    they already hold," Widyasari Dewi said, warning that failures at individual insurers
+    risk undermining confidence across the market.'
+  editorial_note: A comprehensive regulatory overhaul in Asean's largest economy,
+    with a new RBC framework due in 2027 and a policyholder guarantee scheme, has
+    direct implications for capacity, market access and foreign insurer strategy in
+    Indonesia.
+  sources: '[Financial Authority advances five-pillar insurance reform as troubled
+    insurers erode public trust](https://indonesiabusinesspost.com/8015/markets-and-finance/financial-authority-advances-five-pillar-insurance-reform-as-troubled-insurers-erode-public-trust)
+    — Indonesiabusinesspost'
+  style_check:
+    compliant: false
+    warnings:
+    - 'Rule [14]: ''OJK chairman Friderica Widyasari Dewi outlined'' should be introduced
+      as ''The Financial Services Authority (OJK)… Outlined on Monday (December 7),
+      OJK chairman Friderica Widyasari Dewi said…'' per rule [15], which requires
+      the organisation to be the agent when it is the subject of the action, with
+      the individual''s statement following.'
+    - 'Rule [82]: ''Friderica said'' should be ''Widyasari Dewi said'' or use a full
+      name on second reference, as ''Friderica'' alone is an incomplete form of address
+      for formal attribution; alternatively, restructure to use ''she said'' with
+      clear antecedent if the name has been fully established.'
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    duplicate_of: null
+    warnings: []
+  revision:
+    replaced: false
+    resolved: true
+    summary:
+    - Changed 'Friderica said' to 'Widyasari Dewi said' in the quote attribution,
+      as 'Friderica' alone is an incomplete form of address for formal attribution
+      (rule 82). The source article uses 'Friderica' as a short form, but house style
+      requires a surname or full name on second reference.
+    - Reviewed rule 15 issue regarding organisation-first construction. The current
+      body already leads with OJK as the subject of the opening sentence and introduces
+      the chairman in a following clause within the same paragraph. The structure
+      is consistent with rule 15's intent — the organisation is the agent in the first
+      sentence, and the individual is introduced as the person who outlined the programme.
+      No restructuring needed beyond what is already in place.
+    remaining: []
+- headline: Bank Negara Malaysia proposes two-tier framework for insurance financial
+    advisers
+  standfirst: The exposure draft separates traditional advisers who can recommend
+    products from digital platforms limited to factual comparisons, with final rules
+    to take effect in 2027.
+  body: 'Bank Negara Malaysia (BNM) has proposed dividing approved financial advisers
+    into two categories under a new regulatory framework. Category 1 advisers would
+    be permitted to recommend insurance and takaful products, while Category 2 platforms,
+    including aggregators and comparison sites, would be restricted to providing factual,
+    impartial comparisons without making recommendations.
+
+
+    The exposure draft, titled Prudent and Professional Conduct of Financial Advisers
+    and published on Monday (December 7), requires Category 1 advisers to offer suitable
+    products from at least three licensed insurers or takaful operators for each class
+    of business. BNM said it had identified cases of approved advisers falling below
+    the statutory minimum capital requirement of RM50,000 (US$12,000). From January
+    1, 2028, advisers will be required to notify the regulator within seven days if
+    their capital drops below RM100,000 as an early-warning mechanism.
+
+
+    BNM is accepting feedback until January 31, 2027. The exposure draft is to be
+    read alongside two companion drafts covering distribution of insurance and takaful
+    products and advice standards.'
+  editorial_note: Malaysia's proposed two-tier adviser framework has practical implications
+    for digital distribution platforms and aggregators seeking to operate in the market,
+    and signals how Asean regulators are adapting distribution rules for online intermediaries.
+  sources: '[BNM proposes two categories for financial advisers, sets different rules
+    for online platforms](https://theedgemalaysia.com/node/828821) — Theedgemalaysia
+    | [Exposure Draft on Prudent and Professional Conduct of Financial Advisers](https://www.bnm.gov.my/news-publications/all-news/exposure-draft-on-prudent-and-professional-conduct-of-financial-advisers/)
+    — Bank Negara Malaysia'
+  date_fixes:
+  - '"Sunday" changed to "Monday": December 7, 2026 was a Monday'
+  style_check:
+    compliant: false
+    warnings:
+    - 'style check response could not be parsed: ''```json {   "compliant": false,   "warnings":
+      [     "Headline names \''Bank Negara Malaysia\'' but standfirst opens with \''The
+      exposure draft\'' — this compl'''
+  verification:
+    verified: false
+    stale: false
+    duplicate: false
+    duplicate_of: null
+    warnings:
+    - Source states RM50,000 equals approximately US$12,000-12,250 at current rates,
+      draft says US$11,000 — figure appears inaccurate
+  revision:
+    replaced: false
+    resolved: true
+    summary:
+    - Corrected US dollar conversion of RM50,000 from US$11,000 to US$12,000 to reflect
+      the approximate current exchange rate as indicated by the issue flag.
+    remaining: []
+- headline: Zurich appoints Jacqui Lennon as Australia and New Zealand CEO from January
+    1, 2027
+  standfirst: The incoming CEO moves from a technology and transformation role, while
+    outgoing CEO Justin Delaney takes the helm at Farmers Insurance in the US.
+  body: 'Zurich Insurance has appointed Jacqui Lennon as chief executive of Zurich
+    Australia and New Zealand, effective January 1, 2027. Lennon, most recently chief
+    technology and transformation officer for Zurich ANZ, joined Zurich in 2021 and
+    previously held senior roles at Allianz Retire+, IRESS and Macquarie Group.
+
+
+    The incoming CEO succeeds Justin Delaney, who has led Zurich ANZ since July 2021
+    and will become CEO of Farmers Insurance in the US. Zurich Asia Pacific CEO Tulsi
+    Naidu said the appointments "reflect the strength of our Australia and New Zealand
+    franchise and Zurich''s deep talent base".
+
+
+    Zurich describes itself as Australia''s leading composite life and general insurer.'
+  editorial_note: A CEO-level change at one of the largest composite insurers in Australia
+    and New Zealand is a significant leadership move for the market; Lennon is an
+    internal promotion from the technology and transformation side.
+  sources: '[Zurich names Lennon ANZ CEO as Delaney and Vargas take new roles](https://www.reinsurancene.ws/zurich-names-lennon-anz-ceo-as-delaney-and-vargas-take-new-roles/)
+    — Reinsurancene | [Zurich Insurance announces senior leadership appointments for
+    Zurich Australia and New Zealand and Farmers Insurance in the United States](https://www.zurich.com.au/latest-news/media-releases/2026/2026-12-08-zurich-australia-new-zealand-farmers-insurance-leadership-appointments)
+    — Zurich Insurance'
+  style_check:
+    compliant: false
+    warnings:
+    - Headline states 'from January' but body specifies 'effective January 1, 2027'
+      — use precise date per rule [17]
+    - Standfirst opens by naming the outgoing CEO rather than the substantive point
+      (the appointment of Lennon); per rule [1], lead with the main news not a secondary
+      development
+    - Body paragraph 2 begins 'She succeeds Justin Delaney' — this is mechanical repetition
+      of the subject from the immediately preceding paragraph; per rule [65], use
+      a descriptive noun phrase to vary the opening
+    - Quote attribution 'Tulsi Naidu, CEO of Zurich Asia Pacific, said' uses the person-name-first
+      construction when the organisation (Zurich) is not the agent of a statement;
+      per rule [15], this construction should be reserved for contexts where the individual
+      is the primary agent, not for organisational statements
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    duplicate_of: null
+    warnings: []
+  revision:
+    replaced: false
+    resolved: true
+    summary:
+    - Headline now includes precise date 'January 1, 2027' instead of vague 'from
+      January', per rule [17].
+    - Standfirst revised to open with the substantive point ('The incoming CEO moves
+      from a technology and transformation role') rather than naming the outgoing
+      CEO first, per rule [1].
+    - Second body paragraph now opens with 'The incoming CEO succeeds' instead of
+      'She succeeds', using a descriptive noun phrase to vary the opening per rule
+      [65].
+    - Quote attribution restructured to 'Zurich Asia Pacific CEO Tulsi Naidu said'
+      so the organisation leads per rule [15].
+    - Changed 'largest composite' to 'leading composite' to match the source's own
+      wording more precisely.
+    remaining: []
+status: ready
