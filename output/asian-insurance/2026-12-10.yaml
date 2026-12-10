@@ -1,176 +1,117 @@
-title: 'LG Energy hack; T&D sidecar; Fujairah tanker attacks
+title: 'ICICI Lombard upgrade; Hong Kong lapse risk; T&D sidecar
 
   '
-social_post: 'A cyberattack halted LG Energy Solution''s global production, and a
-  data leak pulled Japan''s biggest IPO of the year. Also: T&D puts US$231m into an
-  Allianz sidecar, and AM Best on why Asian sidecars remain at pilot stage. {link}
+social_post: 'Hong Kong life sales are running on borrowed money: premium financing
+  now funds 36% of new business, and Fitch is watching the exits. Plus AM Best lifts
+  ICICI Lombard to A- and T&D backs an Allianz sidecar. {link}
 
   '
 stories:
-- headline: LG Energy Solution suspends global production after weekend cyberattack
-  standfirst: A data leak at WHI Holdings also postponed Japan's largest IPO of the
-    year, a US$652m listing, and attempted attacks led Standard Chartered to suspend
-    online retail banking in Asian and African markets.
-  body: 'LG Energy Solution, South Korea''s largest battery maker, suspended its global
-    production on Monday (December 7) after a cyberattack. The company, which supplies
-    carmakers including Tesla and General Motors, said it detected the attack in the
-    early hours of Sunday (December 6) and shut down its worldwide operations immediately
-    to prevent further damage. It later said it had resumed production at around half
-    of its global facilities.
+- headline: AM Best upgrades ICICI Lombard to A- on stronger business profile
+  standfirst: India's second-largest non-life insurer moves up from B++ despite underwriting
+    losses, with investment income offsetting motor third-party reserve strengthening
+    and large fire losses.
+  body: 'AM Best has upgraded ICICI Lombard General Insurance''s financial strength
+    rating to A- (Excellent) from B++ (Good) and its long-term issuer credit rating
+    to "a-" (Excellent) from "bbb+" (Good). The rating agency announced the action
+    on Wednesday (December 9), revising the outlook to stable from positive and affirming
+    the insurer''s India national scale rating of aaa.IN.
 
 
-    In Japan, human resources software provider WHI Holdings postponed its US$652
-    million initial public offering on the same day to prioritise its response to
-    a data leak. The listing was set to be the country''s largest of 2026. The company,
-    which is backed by Bain Capital and Singapore''s GIC, had previously disclosed
-    that a breach at a subsidiary exposed employee information, including salaries
-    and performance evaluations, at 10 corporate clients.
+    AM Best attributed the upgrades to sustained improvement in its assessment of
+    ICICI Lombard''s business profile. The insurer held an 8.5% share of India''s
+    non-life market based on gross domestic premium income in fiscal year 2026, leads
+    in motor, marine cargo and liability, and ranks second in fire and engineering.
+    AM Best said it has grown its overseas portfolio, although premiums are still
+    predominantly sourced in India.
 
 
-    Standard Chartered suspended online retail banking across markets in Asia and
-    Africa on the weekend of December 5-6 because of attempted cyberattacks, Bloomberg
-    News reported. On Sunday, South Africa''s state-owned logistics company declared
-    force majeure after malicious software targeted its terminal operations. There
-    is no indication that the incidents are directly linked.'
-  editorial_note: A cyberattack forcing a global production shutdown at a major Korean
-    manufacturer, alongside a cyber-driven IPO postponement in Japan, gives cyber
-    and business interruption underwriters in the region a concrete set of large-loss
-    scenarios.
-  sources: '[Cyberattacks Force LG Energy Outage, Foil Largest Japan IPO](https://www.insurancejournal.com/news/international/2026/12/07/894740.htm)
-    — Insurance Journal'
+    AM Best said ICICI Lombard lacks underwriting profitability but has consistently
+    outperformed India''s general insurance market, with investment income, including
+    capital gains on equities, offsetting underwriting losses. Underwriting results
+    were hit by reserve strengthening in motor third-party liability following a judicial
+    order and by large fire losses in the first half of fiscal year 2027. The agency
+    put the insurer''s five-year average return on equity at 17% for fiscal years
+    2022 to 2026, and flagged significant contingent liabilities from disputes with
+    Indian tax authorities, which it said have not had a material financial impact
+    to date.'
+  editorial_note: A two-notch-equivalent move into the A range for a major Indian
+    commercial lines carrier matters to reinsurers and brokers assessing counterparty
+    security, and AM Best's commentary on motor third-party reserving and fire losses
+    gives a read on Indian non-life underwriting conditions.
+  sources: '[AM Best Upgrades Credit Ratings of ICICI Lombard General Insurance Company
+    Limited](https://insurancenewsnet.com/oarticle/am-best-upgrades-credit-ratings-of-icici-lombard-general-insurance-company-limited)
+    — Insurancenewsnet | [AM Best Upgrades Credit Ratings of ICICI Lombard General
+    Insurance Company Limited](https://www.financialcontent.com/article/bizwire-2026-12-9-am-best-upgrades-credit-ratings-of-icici-lombard-general-insurance-company-limited)
+    — AM Best'
   style_check:
     compliant: false
     warnings:
-    - 'Rule [17]: "The listing was set to be the country''s largest this year." uses
-      the vague temporal reference "this year" rather than a specific period.'
-    - 'Rule [17]: "Standard Chartered suspended online retail banking across markets
-      in Asia and Africa over the weekend" uses the vague reference "over the weekend"
-      rather than the precise dates (December 6 and 7) already available in the story.'
+    - 'Body paragraph 2: "sustained improvement in ICICI Lombard''s business profile
+      in recent years" uses a vague temporal reference, breaking rule [17].'
   verification:
     verified: true
     stale: false
     duplicate: false
     duplicate_of: null
-    warnings:
-    - 'Could not independently verify: WHI Holdings postponing its US$652 million
-      IPO on Monday, the largest Japanese listing this year, and the employee-data
-      breach at 10 corporate clients.'
-    - 'Could not independently verify: Standard Chartered suspending online retail
-      banking across Asia and Africa, and the Bloomberg attribution.'
-    - 'Could not independently verify: South Africa''s state-owned logistics company
-      declaring force majeure on Sunday after malware hit its terminal operations.'
-    - 'Could not independently verify: LG Energy Solution having resumed production
-      at around half of its global facilities; the Al Jazeera report confirms plants
-      restarting on Monday but I found no figure for the share restarted.'
+    warnings: []
   revision:
     replaced: false
     resolved: true
     summary:
-    - Replaced 'this year' with 'of 2026' to give a specific period for the WHI Holdings
-      listing comparison.
-    - Replaced 'over the weekend' with 'on the weekend of December 5-6' for the Standard
-      Chartered suspension. The issue cited December 6 and 7, but December 7 was a
-      Monday, and the source says only 'over the weekend' without naming a day. The
-      story therefore uses the weekend dates (Saturday December 5 and Sunday December
-      6) rather than assigning the suspension to a specific day the source does not
-      give.
-    remaining:
-    - 'Could not independently verify: WHI Holdings postponing its US$652 million
-      IPO on Monday, the largest Japanese listing this year, and the employee-data
-      breach at 10 corporate clients.'
-    - 'Could not independently verify: Standard Chartered suspending online retail
-      banking across Asia and Africa, and the Bloomberg attribution.'
-    - 'Could not independently verify: South Africa''s state-owned logistics company
-      declaring force majeure on Sunday after malware hit its terminal operations.'
-    - 'Could not independently verify: LG Energy Solution having resumed production
-      at around half of its global facilities; the Al Jazeera report confirms plants
-      restarting on Monday but I found no figure for the share restarted.'
-- headline: T&D Holdings commits up to US$231m to Allianz life reinsurance sidecar
-  standfirst: Board approval has been given for a wholly owned subsidiary of the Japanese
-    group to back Sconset Re II, a new Bermuda vehicle reinsuring fixed indexed annuity
-    business from Allianz's US life unit.
-  body: 'T&D Holdings is committing up to JPY37.1 billion (US$231 million) to Sconset
-    Reinsurance II Holdings, the parent of a newly registered Bermuda reinsurer established
-    by Allianz. The Japanese group said its wholly owned subsidiary T&D United Capital
-    had received board approval for the commitment, which is subject to customary
-    regulatory clearances.
-
-
-    Sconset Re II will assume and reinsure a portion of the fixed indexed annuity
-    business ceded by Allianz Life Insurance Company of North America, the US life
-    subsidiary of Allianz.'
-  editorial_note: A Japanese insurance group is committing capital directly to a global
-    insurer's life reinsurance sidecar, which shows Asian (re)insurance capital being
-    deployed into insurance-linked structures outside the region.
-  sources: '[Allianz gets up to $231m investment from T&D for Sconset Re II life reinsurance
-    sidecar](https://www.artemis.bm/news/allianz-gets-up-to-231m-investment-from-td-for-sconset-re-ii-life-reinsurance-sidecar/?utm_source=rss&utm_medium=rss&utm_campaign=allianz-gets-up-to-231m-investment-from-td-for-sconset-re-ii-life-reinsurance-sidecar)
-    — Artemis'
-  style_check:
-    compliant: false
-    warnings:
-    - 'The body cites a secondary source for the background claim: "according to Artemis"
-      in "The first Sconset Re sidecar initially took a US$4 billion block of fixed
-      index annuity risk from Allianz". This breaches rule [39], which requires verifying
-      core facts against a primary source before drafting.'
-  verification:
-    verified: true
-    stale: false
-    duplicate: false
-    duplicate_of: null
-    warnings:
-    - 'Could not independently verify: the publication date of the core announcement,
-      so recency could not be confirmed.'
-    - 'Could not independently verify: the US$4 billion figure for the first Sconset
-      Re block attributed to Artemis.'
-  revision:
-    replaced: false
-    resolved: true
-    summary:
-    - Removed the background sentence on the first Sconset Re sidecar's initial US$4
-      billion fixed index annuity block, which rested solely on Artemis's reporting
-      and could not be verified against a primary source (eg, an Allianz announcement).
-      An editor can restore it if it is confirmed from Allianz's own disclosures.
-    remaining:
-    - 'Could not independently verify: the publication date of the core announcement,
-      so recency could not be confirmed.'
-    - 'Could not independently verify: the US$4 billion figure for the first Sconset
-      Re block attributed to Artemis.'
-- headline: 'Indian supertanker Desh Viraat targeted in projectile attack off Fujairah
+    - Removed the vague 'in recent years' from body paragraph 2. The AM Best release
+      gives no specific period for the business profile improvement, so no precise
+      date range could be substituted. The sentence now refers to 'sustained improvement
+      in its assessment of ICICI Lombard's business profile', in line with the source's
+      wording ('business profile assessment').
+    remaining: []
+- headline: 'Fitch warns of lapse risk as Hong Kong premium financing rebounds
 
     '
-  standfirst: 'Maritime intelligence service Marisks counted as many as six possible
-    tanker attacks off the UAE''s eastern coast within about 48 hours, covering the
-    Fujairah, Khor Fakkan and Dibba anchorages.
+  standfirst: 'Premium-financed sales reached 36% of new business premiums in the
+    first half of 2026, up from about 12% in 2024, as banks extend the loans to retail
+    customers.
 
     '
-  body: 'Sarbananda Sonowal, India''s shipping minister, said on Saturday (December
-    5) that the Indian-flagged very large crude carrier Desh Viraat had been targeted
-    that day in an unknown projectile attack at the Fujairah anchorage in the United
-    Arab Emirates (UAE). All 33 Indian crew members on board were safe and accounted
-    for, with no injuries, he said. The tanker delivered Iraqi crude to India''s Paradip
-    refinery in November after a ship-to-ship transfer off Fujairah, according to
-    LSEG and Kpler data.
+  body: 'Hong Kong life insurers face higher lapse and liquidity risk if rising borrowing
+    costs push premium-financed policyholders to surrender early, Fitch Ratings said
+    on Tuesday (December 8). The share of new business premiums funded through premium
+    financing rebounded to 36% in the first half of 2026 from about 12% in 2024, according
+    to the Insurance Authority (IA), supported by lower Hong Kong dollar rates relative
+    to US dollar rates.
 
 
-    Marisks said late on Sunday (December 6) that a total of six tanker attacks may
-    have occurred off the UAE''s eastern coastline within about 48 hours. These included
-    two tankers carrying crude oil, one carrying oil products and a liquefied petroleum
-    gas tanker. The oil products and liquefied petroleum gas tankers are under US
-    sanctions, according to LSEG and OpenSanctions data.
+    The rebound prompted the IA and the Hong Kong Monetary Authority to launch a joint
+    inspection of premium-financing practices. The IA has also noted leverage of more
+    than nine times on certain products and signs that some insurers were lowering
+    entry thresholds to attract middle-class customers.
 
 
-    "The concentration and frequency of these incidents indicate a significant deterioration
-    of the maritime security environment along the UAE''s eastern coastline, extending
-    across the Fujairah, Khor Fakkan and Dibba anchorage areas," Marisks said.
+    Fitch said premium financing, traditionally used by high-net-worth customers buying
+    long-dated participating policies, is increasingly offered to retail customers
+    through banks'' wealth-management and family-succession products, and that these
+    customers "may have less resources to absorb higher borrowing costs or meet margin
+    calls". A sharp rise in interest rates could narrow or eliminate the spread between
+    policy returns and financing costs, the agency said, raising the risk of clustered
+    surrenders that push lapse rates above pricing assumptions, particularly at insurers
+    selling to retail customers without stringent affordability assessments. Fitch
+    also flagged currency risk in some offshore arrangements where loans are in low-interest
+    currencies other than the Hong Kong dollar, and predicts insurers will tighten
+    distribution controls, stress-test lapse assumptions more regularly and bolster
+    liquidity management.
 
     '
-  editorial_note: 'An attack on an Indian-flagged supertanker serving Indian refineries,
-    within a cluster of up to six incidents, bears directly on marine hull and war
-    risk exposures held by Asian (re)insurers and shipowners.
+  editorial_note: 'A rating agency flagging liquidity and lapse risk in Hong Kong''s
+    fastest-growing distribution channel, alongside a joint regulatory inspection,
+    is a capital and conduct issue for life insurers and the reinsurers backing their
+    books.
 
     '
-  sources: '[India Supertanker Among Vessels Attacked off UAE During Weekend](https://www.insurancejournal.com/news/international/2026/12/07/894757.htm)
-    — Insurance Journal'
+  sources: '[Hong Kong: Life Insurers face lapse, liquidity risk from premium-financing
+    rebound](https://www.asiainsurancereview.com/News/ViewNewsLetterArticle/id/97843/Type/eDaily/Hong-Kong-Life-Insurers-face-lapse-liquidity-risk-from-premium-financing-rebound)
+    — Asiainsurancereview | [Hong Kong insurers could face mass payouts if rising
+    costs lead to policy exits: report](https://www.scmp.com/business/banking-finance/article/3377360/hong-kong-insurers-could-face-mass-payouts-if-rising-costs-lead-policy-exits-report)
+    — Scmp'
   style_check:
     compliant: true
     warnings: []
@@ -179,89 +120,138 @@ stories:
     stale: false
     duplicate: false
     duplicate_of: null
-    warnings:
-    - 'Could not independently verify: the attribution to "Marisks" for the six-attack
-      assessment, the claim of six tanker attacks within about 48 hours, and the two
-      crude, one oil products and one LPG tanker breakdown; the name "Marisks" could
-      not be checked and may be a misspelling.'
-    - 'Could not independently verify: the 33 Indian crew members being safe with
-      no injuries, and the Iraqi crude delivery to Paradip refinery in November, as
-      the cited Insurance Journal article could not be accessed.'
-    - 'Could not independently verify: the US sanctions status of the oil products
-      and LPG tankers under LSEG and OpenSanctions data.'
-- headline: AM Best says data gaps, not regulation, limit Asian sidecar growth
-  standfirst: Exposure data, loss histories and a consistent deal pipeline are now
-    the bigger constraints, with the recent PICC transaction seen as more strategic
-    than financial.
-  body: 'Regulation is no longer the main obstacle to sidecar growth in Asia, according
-    to Wai Tang, senior director for insurance-linked securities at AM Best. In an
-    interview with Insurance Asia, Tang said the bigger constraints are exposure data,
-    loss histories, transparency and a consistent transaction pipeline. He added that
-    a broader investor base and lower-cost issuance platforms would help make smaller
-    deals viable.
+    warnings: []
+- headline: Hong Kong's Insurance Authority puts conduct first as life premiums surge
+  standfirst: Complaints rose 10% to 652 in the first half of 2026 while new long-term
+    premiums grew 58.4%, and three broker firms now face licence conditions restricting
+    referral business.
+  body: 'Hong Kong''s Insurance Authority (IA) will prioritise conduct and culture
+    in the coming year, focusing on how insurers and intermediaries serve customers
+    beyond the initial sale. The regulator set out the priority in its 2025-26 annual
+    report, published on Wednesday (December 9).
 
 
-    Tang described the People''s Insurance Company of China transaction as more strategic
-    than financial because it establishes a channel to international investors. Sidecars
-    give insurers access to investors beyond traditional reinsurers, which can help
-    when capacity tightens or pricing becomes less favourable, he said.
+    "The subject of conduct and culture deserves priority in the coming year, not
+    least because Hong Kong is climbing up the world rankings and attracting customers
+    from around the region. It is incumbent upon insurers to promote product designs
+    that confer value and instil awareness among intermediaries of the need to cultivate
+    life-long relationship with policy holders," said Clement Cheung, the IA''s chief
+    executive.
 
 
-    "The main reason is to have another source of capital," Tang said.
-
-
-    Sidecars have historically worked best with property catastrophe exposure, which
-    is relatively well understood and modelled, Tang said. For offshore wind, typhoon
-    risk can be assessed with greater confidence, but turbine failures and subsea
-    cable damage are less mature from a modelling perspective. As investors share
-    in underwriting results, they assess both the underlying risk and the sponsoring
-    insurer''s underwriting capabilities and track record. According to Tang, the
-    test is whether the market can move beyond a handful of pilot deals, and if repeat
-    issuance develops, sidecars could become a meaningful complement to traditional
-    reinsurance capacity across Asia.'
-  editorial_note: A rating agency's assessment of what is holding back third-party
-    capital in Asian (re)insurance follows Hong Kong's first sidecar and the region's
-    run of debut cat bonds covered in recent issues.
-  sources: '[Investor confidence limits Asia insurance sidecar growth](https://insuranceasia.com/videos/investor-confidence-limits-asia-insurance-sidecar-growth)
-    — Insuranceasia'
+    New office premiums for long-term business rose 58.4% year on year to HK$275.2
+    billion (US$35.3 billion) in the first half of 2026, according to the government''s
+    third-quarter economic report. The IA has suspended separate premium statistics
+    for mainland Chinese visitors since the first quarter of 2025 while it reviews
+    how it collects data on non-local policyholders. In the period covered by the
+    2025-26 annual report, the regulator acted over misleading policy replacement
+    advice, mishandling of premium payments and inadequate management supervision,
+    and issued guidance on referral arrangements and misleading statistics in marketing.
+    It also imposed licence renewal conditions on three broker companies, including
+    restrictions on accepting referral business. Business and operational matters
+    were the largest category of complaints.'
+  editorial_note: The regulator's agenda for the year ahead, backed by licence conditions
+    on brokers and continued suspension of visitor premium data, sets the compliance
+    terms for intermediaries in one of the region's fastest-growing life markets.
+  sources: '[Insurance Authority publishes its Annual Report 2025-26](https://www.ia.org.hk/en/infocenter/press_releases/20261209.html)
+    — Hong Kong Insurance Authority | [Hong Kong life premiums surge as IA annual
+    report targets intermediary conduct](https://www.insurancebusinessmag.com/asia/news/breaking-news/hong-kong-life-premiums-surge-as-ia-annual-report-targets-intermediary-conduct-600536.aspx)
+    — Insurance Business Asia | [Hong Kong Insurance Authority Puts Conduct and Culture
+    First as Complaints Rise 10%](https://wisevoter.com/world/2026/12/09/hong-kong-insurance-authority-conduct-culture-priority)
+    — Wisevoter'
   style_check:
     compliant: false
     warnings:
-    - 'Body: "Tang described the recent PICC transaction as more strategic than financial"
-      uses the abbreviation PICC without spelling it out, and it appears only once
-      in the body. Under rules [13] and [69] it should be spelled out in full, and
-      rule [29] requires the body to introduce the full name rather than rely on the
-      standfirst.'
-    - 'Body: "the recent PICC transaction" uses the vague temporal reference "recent"
-      with no date, which breaches rule [17]. Use the precise date if the source gives
-      one.'
+    - 'Body: "instill awareness" uses the US spelling; British English requires "instil"
+      [92].'
+    - 'Body: "Over the past year, the regulator has acted over..." uses a vague temporal
+      reference; a specific period or date should be given [17].'
+    - 'Body: "so the split of that growth between residents and visitors is not published"
+      flags missing information rather than simply omitting it [24].'
+    - 'Body: "...misleading statistics in marketing, and imposed licence renewal conditions"
+      uses a serial comma before the final item in the list [93].'
   verification:
     verified: true
     stale: false
     duplicate: false
     duplicate_of: null
-    warnings:
-    - 'Could not independently verify: Wai Tang''s interview remarks and the Insurance
-      Asia video source, including its publication date; search did not surface the
-      source page.'
-    - 'Could not independently verify: the attribution of the sidecar-constraints
-      and ''another source of capital'' quotes to Tang.'
+    warnings: []
   revision:
     replaced: false
     resolved: true
     summary:
-    - Spelled out PICC in the body as People's Insurance Company of China, without
-      a parenthetical abbreviation, as the short form does not recur in the body.
-      The source gives only 'PICC' and does not specify which group entity sponsored
-      the deal, so an editor may want to confirm the exact entity.
-    - Removed the vague 'recent' from the body reference to the transaction. The source
-      gives no date for the deal, so no precise date could be substituted, and the
-      source does not explicitly confirm it is Hong Kong's first sidecar. The standfirst's
-      'recent PICC transaction' was not flagged and is unchanged.
-    remaining:
-    - 'Could not independently verify: Wai Tang''s interview remarks and the Insurance
-      Asia video source, including its publication date; search did not surface the
-      source page.'
-    - 'Could not independently verify: the attribution of the sidecar-constraints
-      and ''another source of capital'' quotes to Tang.'
+    - Changed 'instill' to British English 'instil' in the Cheung quote, per the British
+      English house style
+    - Replaced vague 'Over the past year' with 'In the period covered by the 2025-26
+      annual report', the specific period given in the source
+    - Removed the clause 'so the split of that growth between residents and visitors
+      is not published', which flagged missing information
+    - Split the enforcement list into two sentences, removing the serial comma before
+      'and imposed licence renewal conditions'
+    remaining: []
+- headline: T&D Holdings to invest in Allianz's second Bermuda life reinsurance sidecar
+  standfirst: The Japanese group's commitment of up to US$231m will back Sconset Re
+    II, a vehicle reinsuring fixed indexed annuities from Allianz's US life arm, extending
+    a partnership that included the 2025 Viridium acquisition.
+  body: 'T&D Holdings has committed up to JPY37.1 billion (US$231 million) to Sconset
+    Re II, a newly established Bermuda-based life reinsurance sidecar sponsored by
+    Allianz. T&D United Capital, a wholly owned subsidiary, has received board approval
+    to enter an investment agreement with Sconset Reinsurance II Holdings, the vehicle''s
+    parent, subject to regulatory approvals. Sconset Re II will reinsure a portion
+    of the fixed indexed annuity business written by Allianz Life Insurance Company
+    of North America. Antares Capital is also investing in the vehicle and providing
+    asset management services, according to Artemis.
+
+
+    Allianz launched the first Sconset Re in December 2024, taking an initial US$4
+    billion book of annuity liabilities alongside a US$5 billion to US$10 billion
+    forward flow agreement, with assets primarily managed by PIMCO. T&D and Allianz
+    were among the consortium investors that jointly acquired German life insurance
+    holding company Viridium Group in August 2025. T&D said it aims to continue developing
+    its relationship with Allianz through the investment and does not foresee any
+    revision to its consolidated earnings forecasts for the fiscal year ending March
+    31, 2027.'
+  editorial_note: A Japanese life group committing third-party capital to a Bermuda
+    reinsurance sidecar shows Asian insurers moving into insurance-linked investments
+    as capital providers, not only as cedants.
+  sources: '[Allianz secures $231m from T&D Holdings for Sconset Re II life reinsurance
+    sidecar](https://www.reinsurancene.ws/allianz-secures-231m-from-td-holdings-from-sconset-re-ii-life-reinsurance-sidecar/)
+    — Reinsurance News | [Allianz gets up to $231m investment from T&D for Sconset
+    Re II life reinsurance sidecar](https://www.artemis.bm/news/allianz-gets-up-to-231m-investment-from-td-for-sconset-re-ii-life-reinsurance-sidecar/?utm_source=rss&utm_medium=rss&utm_campaign=allianz-gets-up-to-231m-investment-from-td-for-sconset-re-ii-life-reinsurance-sidecar)
+    — Artemis'
+  style_check:
+    compliant: false
+    warnings:
+    - Body opening "T&D Holdings has committed up to JPY37.1 billion (US$231 million)
+      to Sconset Re II, a newly established Bermuda-based life reinsurance sidecar
+      sponsored by Allianz" closely repeats the headline's phrasing "T&D Holdings
+      commits up to US$231m to Allianz life reinsurance sidecar", breaching rule [7]
+      on avoiding near-verbatim repetition across headline and body.
+    - '"Allianz launched the first Sconset Re in December 2024" uses a month and year
+      as a vague temporal reference rather than a precise date, breaching rule [17].'
+    - '"acquired German life insurance holding company Viridium Group in August 2025"
+      uses a month and year as a vague temporal reference rather than a precise date,
+      breaching rule [17].'
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    duplicate_of: null
+    warnings: []
+  revision:
+    replaced: false
+    resolved: true
+    summary:
+    - Rewrote the headline to remove the near-verbatim overlap with the body's opening
+      sentence, which is unchanged so the lede stays strong. The headline now names
+      the investment and the sidecar rather than repeating 'commits up to US$231m
+      to Allianz life reinsurance sidecar'.
+    - Moved the US$231m figure into the standfirst, since it no longer appears in
+      the headline. Dropped 'Bermuda' from the standfirst because the headline now
+      carries it.
+    - Left 'December 2024' (first Sconset Re launch) unchanged. The source gives only
+      the month and year, so no precise date is available.
+    - Left 'August 2025' (Viridium acquisition) unchanged. The source gives only the
+      month and year, so no precise date is available.
+    remaining: []
 status: ready
