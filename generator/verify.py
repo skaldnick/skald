@@ -12,7 +12,7 @@ from datetime import datetime
 import anthropic
 
 from generator import beats
-from generator.client import WEB_SEARCH_TYPE, cached_block, log_cache_usage, response_text, web_search_tool
+from generator.client import WEB_SEARCH_TYPE, _source_texts, cached_block, log_cache_usage, response_text, web_search_tool
 
 MODEL = "claude-haiku-5-5"
 # Haiku 5.5 thinks by default, and thinking counts against max_tokens
@@ -47,7 +47,10 @@ def _system_prompt(today: str, has_covered_list: bool, beat_label: str) -> str:
     return f"""You are a fact-checker for a {beat_label} news briefing. Today's real-world
 date is {today} — treat this as ground truth for any date arithmetic, even if it conflicts
 with your own sense of the current date. You will be given a drafted story (headline, body,
-cited sources). Use web search to check the following:
+cited sources), and usually the text of the cited articles themselves. Check each claim
+against that source text first: a claim the source text supports is verified and needs
+no search. Use web search for what the source text doesn't settle, and to check the
+following:
 
 1. Currency and figures — every number and currency symbol in the body must match what
    the primary source actually states. Flag any conversion or figure your search finds
@@ -76,12 +79,14 @@ cited sources). Use web search to check the following:
    substantive coverage, not a rehash of prior reporting) is still current news to this
    audience — do not flag it as stale solely because the underlying record predates the
    coverage.
-3. Unsupported claims — anything stated as fact that your search finds direct,
-   on-topic evidence contradicts. If you simply cannot locate or access the cited
-   source itself (common for articles published very recently, including today), or
-   your search only turns up tangential results that don't directly address the
-   specific claim, that is inconclusive, not a contradiction — do not assert an
-   alternative version of events as fact just because it's what you could find. Report
+3. Unsupported claims — anything stated as fact that the source text contradicts, or
+   that your search finds direct, on-topic evidence contradicts. A claim the source
+   text supports is not unsupported, even if your search finds no other coverage of
+   it: never flag it for that alone. If no source text was given for a claim and you
+   cannot locate or access the cited source (common for articles published very
+   recently, including today), or the source text doesn't contain the claim and your
+   search only turns up tangential results that don't directly address it, that is
+   inconclusive, not a contradiction — do not assert an alternative version of events as fact just because it's what you could find. Report
    this kind of warning prefixed "Could not independently verify:" so it reads as an
    open question, not a confirmed correction.
 {duplicate_check}
@@ -210,8 +215,10 @@ def verify_story(
     today: str | None = None,
     recently_covered: list[dict] | None = None,
     beat_name: str | None = None,
+    entries: list[dict] | None = None,
 ) -> dict:
-    """Fact-check a single story against the live web, and — if recently_covered is
+    """Fact-check a single story against its cited articles' fetched text
+    (from `entries`, where available) and the live web, and — if recently_covered is
     given — flag it as a likely duplicate of an already-published story. Returns
     {verified, warnings}. Never raises — failures are reported as a warning so
     generation isn't blocked."""
@@ -226,6 +233,12 @@ def verify_story(
         f"Headline: {story.get('headline', '')}\n\n"
         f"Body:\n{story.get('body', '')}\n\n"
         f"Cited sources: {story.get('sources', '')}"
+        # The articles the pipeline already fetched. Without them the checker
+        # could only search, and on Haiku 5.5 every story drew "Could not
+        # independently verify" flags for facts in its own cited article, often
+        # because search couldn't find or open it (2026-12-10: 11 flags in one
+        # run; 4 on one story that a re-check minutes later gave none)
+        + _source_texts(story, entries)
     )
     # The covered list (~5-6k tokens and growing — it's the full history) is the
     # same for every story in a run, so it lives in the cached system prefix
@@ -263,7 +276,10 @@ def verify_story(
     }
 
 
-def verify_briefing(briefing: dict, beat_name: str, recently_covered: list[dict] | None = None) -> dict:
+def verify_briefing(
+    briefing: dict, beat_name: str, recently_covered: list[dict] | None = None,
+    entries: list[dict] | None = None,
+) -> dict:
     """Run the verification pass over every story in a generated briefing,
     attaching a 'verification' field to each. Preserves any warnings already
     present on a story (e.g. the shared-source check in _resolve_sources)
@@ -273,6 +289,7 @@ def verify_briefing(briefing: dict, beat_name: str, recently_covered: list[dict]
     for story in briefing.get("stories", []):
         result = verify_story(
             story, client=client, today=today, recently_covered=recently_covered, beat_name=beat_name,
+            entries=entries,
         )
         pre_existing = (story.get("verification") or {}).get("warnings") or []
         story["verification"] = {
