@@ -13,7 +13,10 @@ from datetime import datetime
 import anthropic
 
 from generator.client import (
+    MAX_TOKENS,
     MODEL,
+    OPUS_EFFORT,
+    OPUS_FALLBACK,
     _build_source_links,
     _covered_section,
     _rejected_section,
@@ -24,13 +27,13 @@ from generator.client import (
     log_cache_usage,
     load_prompts,
     load_style_rules,
+    response_text,
     web_search_tool,
 )
 from generator import beats
 from generator.style_check import check_story
 from generator.verify import verify_story
 
-MAX_TOKENS = 2048
 _NON_ACTIONABLE_MARKERS = ("failed to run", "could not be parsed", "could not independently verify")
 
 
@@ -151,11 +154,13 @@ def revise_story(
         message = client.messages.create(
             model=MODEL,
             max_tokens=MAX_TOKENS,
+            output_config={"effort": OPUS_EFFORT},
             system=_fix_system_prompt(house_style_system),
             messages=[{"role": "user", "content": user_prompt}],
+            **OPUS_FALLBACK,
         )
         log_cache_usage("revise_fix", message)
-        data = _unparseable_json(message.content[0].text)
+        data = _unparseable_json(response_text(message))
         if data is None:
             print(f"Warning: revision response could not be parsed for {story.get('headline', '')!r}")
             return None
@@ -224,11 +229,13 @@ def generate_replacement(
         message = client.messages.create(
             model=MODEL,
             max_tokens=MAX_TOKENS,
+            output_config={"effort": OPUS_EFFORT},
             system=_replacement_system_prompt(house_style_system),
             messages=[{"role": "user", "content": user_prompt}],
+            **OPUS_FALLBACK,
         )
         log_cache_usage("revise_replace", message)
-        data = _unparseable_json(message.content[0].text)
+        data = _unparseable_json(response_text(message))
         if data is None or data.get("no_candidate"):
             return None
         # Resolve only against the unused candidates, not the full entry list —
@@ -312,13 +319,14 @@ def generate_web_replacement(
         message = client.messages.create(
             model=MODEL,
             max_tokens=MAX_TOKENS,
+            output_config={"effort": OPUS_EFFORT},
             system=_web_replacement_system_prompt(house_style_system, beats.label(beat_name)),
             tools=[web_search_tool(beat_name)],
             messages=[{"role": "user", "content": user_prompt}],
+            **OPUS_FALLBACK,
         )
         log_cache_usage("revise_web_replace", message)
-        text_blocks = [b.text for b in message.content if getattr(b, "type", None) == "text"]
-        data = _unparseable_json("\n".join(text_blocks))
+        data = _unparseable_json(response_text(message))
         if data is None or data.get("no_candidate"):
             return None
         source_url = str(data.get("source_url", ""))

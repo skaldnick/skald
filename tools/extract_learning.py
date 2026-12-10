@@ -42,6 +42,7 @@ ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 
 from generator import beats, style_rules  # noqa: E402
+from generator.client import response_text  # noqa: E402
 
 
 def _try_github_feedback(beat: str, date_str: str) -> dict | None:
@@ -244,11 +245,13 @@ def propose_style_rules(beat: str, feedback_list: list[dict]) -> str:
     load_dotenv(ROOT / ".env", override=True)
     client = anthropic.Anthropic()
     message = client.messages.create(
-        model="claude-sonnet-4-6",
-        max_tokens=1024,
+        model="claude-sonnet-5-5",
+        # Sonnet 5.5 thinks by default, and thinking counts against max_tokens
+        max_tokens=16000,
+        output_config={"effort": "high"},
         messages=[{"role": "user", "content": prompt}],
     )
-    return message.content[0].text.strip()
+    return response_text(message).strip()
 
 
 def main():

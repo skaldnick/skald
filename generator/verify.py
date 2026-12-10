@@ -12,10 +12,13 @@ from datetime import datetime
 import anthropic
 
 from generator import beats
-from generator.client import cached_block, log_cache_usage, web_search_tool
+from generator.client import WEB_SEARCH_TYPE, cached_block, log_cache_usage, response_text, web_search_tool
 
-MODEL = "claude-haiku-4-5-20251001"
-MAX_TOKENS = 1024
+MODEL = "claude-haiku-5-5"
+# Haiku 5.5 thinks by default, and thinking counts against max_tokens
+MAX_TOKENS = 8192
+# Shared with trace.py. Medium is the model's default, set explicitly
+EFFORT = "medium"
 STALE_DAYS = 5
 MAX_ATTEMPTS = 3
 RETRY_BACKOFF_SECONDS = 5
@@ -197,7 +200,7 @@ def verify_story(
     beat_label = beats.label(beat_name) if beat_name else "business"
     search_tool = (
         web_search_tool(beat_name, MAX_SEARCHES) if beat_name
-        else {"type": "web_search_20250305", "name": "web_search", "max_uses": MAX_SEARCHES}
+        else {"type": WEB_SEARCH_TYPE, "name": "web_search", "max_uses": MAX_SEARCHES}
     )
     user_prompt = (
         f"Headline: {story.get('headline', '')}\n\n"
@@ -221,13 +224,13 @@ def verify_story(
             message = client.messages.create(
                 model=MODEL,
                 max_tokens=MAX_TOKENS,
+                output_config={"effort": EFFORT},
                 system=[cached_block(system_text)],
                 tools=[search_tool],
                 messages=[{"role": "user", "content": user_prompt}],
             )
             log_cache_usage("verify", message)
-            text_blocks = [b.text for b in message.content if getattr(b, "type", None) == "text"]
-            return _check_duplicate(_parse_response("\n".join(text_blocks)), recently_covered)
+            return _check_duplicate(_parse_response(response_text(message)), recently_covered)
         except Exception as e:
             last_error = e
             if attempt < MAX_ATTEMPTS - 1:
