@@ -80,11 +80,11 @@
   rule: Do not use Oxford commas. Use an en-dash rather than an em-dash, and use dashes
     sparingly.
 - id: 94
-  date: '2026-12-03'
-  rule: 'For currencies other than the US dollar, give the local amount first, then
-    the US dollar conversion in brackets on first mention: "HK$1.2 billion (US$154
-    million)". Use the ISO code where the symbol is ambiguous: "SGD", "AUD", "INR",
-    "EUR".'
+  date: '2026-12-10'
+  rule: Write Japanese yen amounts with the "¥" symbol, not the ISO code "JPY". For
+    example, write "¥37.1 billion (US$231 million)", not "JPY37.1 billion". Keep the
+    local amount first and the US dollar conversion in brackets on first mention,
+    as for other non-US currencies.
 - id: 95
   date: '2026-12-03'
   rule: 'Regional terms: "Asean" (not "ASEAN"), "APAC" or "Asia-Pacific", "Gift City"
@@ -103,3 +103,9 @@
   rule: When writing a currency code directly before a number, do not insert a space
     between the code and the numeral — eg, "KRW5m" and "KRW5 million", not "KRW 5m"
     or "KRW 5 million". This applies to ISO currency codes used without a symbol.
+- id: 102
+  date: '2026-12-10'
+  rule: Select stories with an eye to the balance of the briefing. Do not run two
+    stories on the same narrow topic from the same market, such as two Hong Kong life
+    insurance stories, in a single briefing. Keep the stronger story and reject or
+    deprioritise the other.
