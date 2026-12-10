@@ -171,7 +171,10 @@ def on_load_draft(beat: str):
             s = stories[i]
             revision = s.get("revision") or {}
             revision_summary = revision.get("summary") or []
-            if revision_summary:
+            # Any revision, even one with no summary lines: since 2026-12-10 a fix
+            # can end with no changes (every flag judged not needed), and the raw
+            # warnings must not come back in that case
+            if revision:
                 # A resolved revision's summary lines are fixes (✓). An unresolved
                 # one's are problems that remain (⚠️), never shown under a tick.
                 # Drafts from before 2026-11-24 mixed unfixed replacement flags
