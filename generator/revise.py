@@ -84,26 +84,49 @@ def _fix_system_prompt(house_style_system: str) -> list[dict]:
     return _with_house_style(house_style_system, """## Task
 You will be given a previously drafted story and a list of specific issues raised by
 fact-checking and house-style review. Rewrite ONLY what's necessary to fix each listed
-issue — preserve the wording, structure and every fact that isn't flagged. If an issue
-can't actually be addressed by rewriting (e.g. it requires information you don't have),
-leave the related text unchanged and say so plainly in the change summary rather than
-guessing. In particular, only change a specific fact (a date, quarter, figure, name)
-when the issue states clearly, with evidence, what the correct value is — an issue that
-only expresses uncertainty ("may not match", "could not confirm") is not evidence of
-what the right value is, and substituting your own guess risks replacing a correct fact
-with a wrong one. Leave those unchanged and note in "changes" that it could not be
-confirmed either way. Never change a date to fit a weekday: the date comes from the
-source, and weekdays are checked and corrected automatically after this step.
+issue — preserve the wording, structure and every fact that isn't flagged. Only change
+a specific fact (a date, quarter, figure, name) when the issue states clearly, with
+evidence, what the correct value is — an issue that only expresses uncertainty ("may
+not match", "could not confirm") is not evidence of what the right value is, and
+substituting your own guess risks replacing a correct fact with a wrong one. Never
+change a date to fit a weekday: the date comes from the source, and weekdays are
+checked and corrected automatically after this step.
 
-Respond with ONLY a single JSON object as your final message — no explanation, no
-preamble, no commentary, no code fences, before or after it:
-
-{"headline": "...", "standfirst": "...", "body": "...", "editorial_note": "...",
- "changes": ["short bullet describing what changed and why — e.g. Corrected PSP count to 8 per official announcement"]}
+Respond with a JSON object: the story's "headline", "standfirst", "body" and
+"editorial_note" (rewritten, or unchanged where nothing needed fixing), and every
+listed issue accounted for in exactly one of three lists:
+- "changes": an edit you actually made, and why (eg, "Corrected PSP count to 8 per
+  official announcement"). Never list something you left as it was here.
+- "unresolved": an issue that may be real but that you couldn't fix, eg, it needs
+  information you don't have, or the right value can't be confirmed either way. The
+  editor sees these as still open, so say what remains to be checked.
+- "not_needed": an issue you left alone because the text is already right, eg, the
+  rule doesn't apply, or the source gives only a month, so there is no more precise
+  date to use. The editor doesn't see these.
 
 Keep paragraph breaks in the body and a single-sentence standfirst, consistent with the
-original. If truly nothing could be fixed, return the original text unchanged with a
-"changes" entry explaining why.""")
+original.""")
+
+
+# Structured output for the fix call. Before 2026-12-10 everything went in one
+# "changes" list, so issues the fixer deliberately left alone ("Left 'December
+# 2024' unchanged") showed in the dashboard as "✓ Auto-corrected" lines.
+# Trade-off, measured 2026-12-10: the API adds the schema ahead of the system
+# prompt, so the fix call no longer reads the drafting call's cached house-style
+# block; the first fix of a run writes its own copy (about US$0.04), and the
+# rest read it. Kept for the parse guarantee, as story bodies are full of quotes
+FIX_OUTPUT_FORMAT = {
+    "type": "json_schema",
+    "schema": {
+        "type": "object",
+        "properties": {
+            **{f: {"type": "string"} for f in ("headline", "standfirst", "body", "editorial_note")},
+            **{f: {"type": "array", "items": {"type": "string"}} for f in ("changes", "unresolved", "not_needed")},
+        },
+        "required": ["headline", "standfirst", "body", "editorial_note", "changes", "unresolved", "not_needed"],
+        "additionalProperties": False,
+    },
+}
 
 
 def revise_story(
@@ -114,7 +137,8 @@ def revise_story(
     entries: list[dict] | None = None,
 ) -> dict | None:
     """Rewrite a single story to address the given warnings. Returns
-    {headline, standfirst, body, editorial_note, changes} or None on failure.
+    {headline, standfirst, body, editorial_note, changes, unresolved, not_needed}
+    or None on failure.
     `entries` supplies the cited sources' article text, where fetched."""
     client = client or anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
     user_prompt = (
@@ -130,7 +154,7 @@ def revise_story(
         message = client.messages.create(
             model=MODEL,
             max_tokens=MAX_TOKENS,
-            output_config={"effort": OPUS_EFFORT},
+            output_config={"effort": OPUS_EFFORT, "format": FIX_OUTPUT_FORMAT},
             system=_fix_system_prompt(house_style_system),
             messages=[{"role": "user", "content": user_prompt}],
             **OPUS_FALLBACK,
@@ -145,7 +169,7 @@ def revise_story(
             "standfirst": str(data.get("standfirst", story.get("standfirst", ""))),
             "body": str(data.get("body", story.get("body", ""))),
             "editorial_note": str(data.get("editorial_note", story.get("editorial_note", ""))),
-            "changes": [str(c) for c in (data.get("changes") or [])],
+            **{k: [str(c) for c in (data.get(k) or [])] for k in ("changes", "unresolved", "not_needed")},
         }
     except Exception as e:
         print(f"Warning: revision pass failed for {story.get('headline', '')!r}: {e}")
@@ -338,14 +362,17 @@ def _apply_fix(
     story: dict, warnings: list[str], house_style_system: str, client: anthropic.Anthropic,
     entries: list[dict] | None = None,
 ) -> list[str] | None:
-    """Run revise_story() and write the fixed text back onto `story`. Returns the
-    change summary, or None if the fix call failed (story left untouched)."""
+    """Run revise_story() and write the fixed text back onto `story`. Returns
+    {changes, unresolved, not_needed}, or None if the fix call failed (story
+    left untouched). Callers show `changes` as the revision summary, add
+    `unresolved` to the editor's still-open flags, and keep `not_needed` in the
+    draft without showing it."""
     fixed = revise_story(story, warnings, house_style_system, client=client, entries=entries)
     if not fixed:
         return None
     for field in ("headline", "standfirst", "body", "editorial_note"):
         story[field] = fixed[field]
-    return fixed["changes"] or ["Applied fixes for flagged issues."]
+    return {k: fixed[k] for k in ("changes", "unresolved", "not_needed")}
 
 
 def _trace_candidate(
@@ -490,17 +517,20 @@ def _replace_story(
     warnings = trace_warnings + _actionable(rv.get("warnings") or []) + _actionable(replacement["style_check"].get("warnings") or [])
     remaining = _inconclusive(rv.get("warnings") or [])
     resolved = True
+    not_needed = []
     if warnings:
-        changes = _apply_fix(replacement, warnings, house_style_system, client, entries)
-        if changes is None:
+        fix = _apply_fix(replacement, warnings, house_style_system, client, entries)
+        if fix is None:
             resolved = False
             summary.append("Auto-fix of the replacement failed to run. Its flagged issues remain.")
             remaining = warnings + remaining
         else:
-            summary += [f"Fixed in the replacement: {c}" for c in changes]
+            summary += [f"Fixed in the replacement: {c}" for c in fix["changes"]]
+            remaining = fix["unresolved"] + remaining
+            not_needed = fix["not_needed"]
     replacement["revision"] = {
         "replaced": True, "resolved": resolved, "summary": summary, "remaining": remaining,
-        "replaced_story": replaced_story,
+        "not_needed": not_needed, "replaced_story": replaced_story,
     }
     return replacement
 
@@ -537,13 +567,14 @@ def revise_briefing(
 
         all_warnings = v_warnings + sc_warnings
         if all_warnings:
-            changes = _apply_fix(story, all_warnings, house_style_system, client, entries)
-            if changes is not None:
+            fix = _apply_fix(story, all_warnings, house_style_system, client, entries)
+            if fix is not None:
                 story["revision"] = {
                     "replaced": False,
                     "resolved": True,
-                    "summary": changes,
-                    "remaining": _inconclusive(v.get("warnings") or []),
+                    "summary": fix["changes"],
+                    "remaining": fix["unresolved"] + _inconclusive(v.get("warnings") or []),
+                    "not_needed": fix["not_needed"],
                 }
             else:
                 story["revision"] = {
