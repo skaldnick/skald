@@ -42,6 +42,23 @@ preamble, no commentary, no code fences, before or after it:
 If nothing is wrong, return {{"compliant": true, "warnings": []}}."""
 
 
+# Structured output: the API guarantees the reply matches this schema. Before
+# it (2026-12-10), warnings that quoted the offending text with an unescaped
+# double quote broke the JSON, on 4 of the first 6 Asian Insurance drafts
+OUTPUT_FORMAT = {
+    "type": "json_schema",
+    "schema": {
+        "type": "object",
+        "properties": {
+            "compliant": {"type": "boolean"},
+            "warnings": {"type": "array", "items": {"type": "string"}},
+        },
+        "required": ["compliant", "warnings"],
+        "additionalProperties": False,
+    },
+}
+
+
 def _unparseable(text: str) -> dict:
     snippet = text.strip().replace("\n", " ")[:150]
     return {"compliant": False, "warnings": [f"style check response could not be parsed: {snippet!r}"]}
@@ -88,7 +105,7 @@ def check_story(story: dict, style_rules: list[dict], client: anthropic.Anthropi
         message = client.messages.create(
             model=MODEL,
             max_tokens=MAX_TOKENS,
-            output_config={"effort": EFFORT},
+            output_config={"effort": EFFORT, "format": OUTPUT_FORMAT},
             # Identical for every story in a run, so it caches (~3.7k tokens,
             # well over Haiku 5.5's 512-token minimum)
             system=[cached_block(_system_prompt(style_rules))],

@@ -99,6 +99,26 @@ is wrong, return
 {{"verified": true, "stale": false, "duplicate": false, "duplicate_of": null, "warnings": []}}."""
 
 
+# Structured output: the API guarantees the reply matches this schema (it works
+# alongside web search). Before it (2026-12-10), a warning quoting text with an
+# unescaped double quote, or narration between searches, broke the JSON
+OUTPUT_FORMAT = {
+    "type": "json_schema",
+    "schema": {
+        "type": "object",
+        "properties": {
+            "verified": {"type": "boolean"},
+            "stale": {"type": "boolean"},
+            "duplicate": {"type": "boolean"},
+            "duplicate_of": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+            "warnings": {"type": "array", "items": {"type": "string"}},
+        },
+        "required": ["verified", "stale", "duplicate", "duplicate_of", "warnings"],
+        "additionalProperties": False,
+    },
+}
+
+
 def _unparseable(text: str) -> dict:
     snippet = text.strip().replace("\n", " ")[:150]
     return {
@@ -224,7 +244,7 @@ def verify_story(
             message = client.messages.create(
                 model=MODEL,
                 max_tokens=MAX_TOKENS,
-                output_config={"effort": EFFORT},
+                output_config={"effort": EFFORT, "format": OUTPUT_FORMAT},
                 system=[cached_block(system_text)],
                 tools=[search_tool],
                 messages=[{"role": "user", "content": user_prompt}],
