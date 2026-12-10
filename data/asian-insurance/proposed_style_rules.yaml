@@ -3,4 +3,16 @@
 # to data/asian-insurance/feedback/). Review and promote/edit in the dashboard's 'Proposed style
 # rules' section — accepted rules move to prompts/core_style_rules.yaml (scope: core)
 # or prompts/asian-insurance/style_rules.yaml (scope: house).
-[]
+- date: '2026-12-10'
+  scope: house
+  rule: Select stories with an eye to the balance of the briefing. Do not run two
+    stories on the same narrow topic from the same market, such as two Hong Kong life
+    insurance stories, in a single briefing. Keep the stronger story and reject or
+    deprioritise the other.
+- date: '2026-12-10'
+  scope: house
+  rule: Write Japanese yen amounts with the "¥" symbol, not the ISO code "JPY". For
+    example, write "¥37.1 billion (US$231 million)", not "JPY37.1 billion". Keep the
+    local amount first and the US dollar conversion in brackets on first mention,
+    as for other non-US currencies.
+  supersedes: 94
