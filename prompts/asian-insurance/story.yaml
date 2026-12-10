@@ -14,6 +14,12 @@ selection_criteria: |
   business in the region, or because an Asia-based publication reported it: if
   the story itself says nothing about Asia-Pacific, skip it.
 
+  The insurance angle must be in the source itself: an insured-loss estimate,
+  claims, coverage or policy terms, a market or rating response, or a named
+  insurer, reinsurer, broker or regulator acting on it. A cyberattack, accident
+  or conflict with no reported insurance dimension is not a story for this beat,
+  however large, even if it plainly has insurance implications.
+
   Prioritise stories that:
   - Signal a regulatory or policy shift with practical implications (eg, capital
     regimes, licensing, market opening, captive and ILS regimes, distribution rules)

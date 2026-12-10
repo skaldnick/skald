@@ -20,6 +20,8 @@ from generator.client import (
     _build_source_links,
     _covered_section,
     _rejected_section,
+    _source_texts,
+    _source_urls,
     build_system_prompt,
     cached_block,
     date_context,
@@ -54,13 +56,6 @@ def _inconclusive(warnings: list[str]) -> list[str]:
     story has a `revision`, the dashboard shows that instead of the raw warnings,
     so they're carried into `revision.remaining` to keep them visible."""
     return [w for w in warnings if "could not independently verify" in w.lower()]
-
-
-def _source_urls(sources_md: str) -> set[str]:
-    """Extract cited URLs from a story's `sources` markdown string (the format
-    _build_source_links produces), since source_ids no longer exist once a
-    story's sources have been resolved."""
-    return set(re.findall(r"\((https?://[^)]+)\)", sources_md or ""))
 
 
 def _unparseable_json(text: str) -> dict | None:
@@ -109,25 +104,6 @@ preamble, no commentary, no code fences, before or after it:
 Keep paragraph breaks in the body and a single-sentence standfirst, consistent with the
 original. If truly nothing could be fixed, return the original text unchanged with a
 "changes" entry explaining why.""")
-
-
-def _source_texts(story: dict, entries: list[dict] | None) -> str:
-    """The fetched article text of the feed entries a story cites, so a fix can
-    be checked against the source instead of guessed."""
-    urls = _source_urls(story.get("sources", ""))
-    texts = []
-    for e in entries or []:
-        if e["url"] not in urls:
-            continue
-        if e.get("text"):
-            texts.append(f"[{e['source']}] {e['title']}\n{e['text']}")
-        original = e.get("original") or {}
-        if original.get("text"):
-            texts.append(f"[Original: {original['originator']} {original['kind']}] "
-                         f"{original.get('title', '')}\n{original['text']}")
-    if not texts:
-        return ""
-    return "\n\nSource article text (the facts the story must stay within):\n\n" + "\n\n".join(texts)
 
 
 def revise_story(
@@ -471,6 +447,7 @@ def _replace_story(
         candidate["style_check"] = check_story(candidate, style_rules, client=client)
         candidate["verification"] = verify_story(
             candidate, client=client, recently_covered=recently_covered, beat_name=beat_name,
+            entries=entries,
         )
         cv = candidate["verification"]
         if cv.get("stale") or cv.get("duplicate"):

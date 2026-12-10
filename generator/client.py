@@ -274,6 +274,33 @@ def _parse_yaml_response(text: str) -> dict:
     return data
 
 
+def _source_urls(sources_md: str) -> set[str]:
+    """Extract cited URLs from a story's `sources` markdown string (the format
+    _build_source_links produces), since source_ids no longer exist once a
+    story's sources have been resolved."""
+    return set(re.findall(r"\((https?://[^)]+)\)", sources_md or ""))
+
+
+def _source_texts(story: dict, entries: list[dict] | None) -> str:
+    """The fetched article text of the feed entries a story cites, so a fix (in
+    revise.py) or a fact-check (in verify.py) works from what the source says
+    instead of guessing or searching for it."""
+    urls = _source_urls(story.get("sources", ""))
+    texts = []
+    for e in entries or []:
+        if e["url"] not in urls:
+            continue
+        if e.get("text"):
+            texts.append(f"[{e['source']}] {e['title']}\n{e['text']}")
+        original = e.get("original") or {}
+        if original.get("text"):
+            texts.append(f"[Original: {original['originator']} {original['kind']}] "
+                         f"{original.get('title', '')}\n{original['text']}")
+    if not texts:
+        return ""
+    return "\n\nSource article text (the facts the story must stay within):\n\n" + "\n\n".join(texts)
+
+
 def _build_source_links(ids: list[int], by_id: dict[int, dict], headline: str = "") -> tuple[str, set[str]]:
     """Resolve a list of numeric source_ids against the {id: entry} map into a
     `sources` markdown string, deduping a story's own repeated/duplicate-URL
@@ -596,7 +623,7 @@ def run_beat(beat_name: str) -> Path:
 
     print("Verifying stories...")
     recently_covered = load_recently_covered(beat_name)
-    briefing = verify_briefing(briefing, beat_name, recently_covered=recently_covered)
+    briefing = verify_briefing(briefing, beat_name, recently_covered=recently_covered, entries=filtered_entries)
 
     print("Applying fixes and replacements...")
     briefing = revise_briefing(
