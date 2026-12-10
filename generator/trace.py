@@ -32,11 +32,10 @@ from urllib.parse import urlparse
 import anthropic
 
 from generator import beats
-from generator.client import log_cache_usage, web_search_tool
-from generator.verify import MODEL, STALE_DAYS
+from generator.client import log_cache_usage, response_text, web_search_tool
+from generator.verify import EFFORT, MAX_TOKENS, MODEL, STALE_DAYS
 from ingester.article import fetch_article_text
 
-MAX_TOKENS = 1024
 MAX_SEARCHES = 3
 MAX_ATTEMPTS = 2
 RETRY_BACKOFF_SECONDS = 5
@@ -115,10 +114,12 @@ def trace_entry(entry: dict, beat_name: str, client: anthropic.Anthropic) -> dic
             message = client.messages.create(
                 model=MODEL,
                 max_tokens=MAX_TOKENS,
+                output_config={"effort": EFFORT},
                 system=SYSTEM_PROMPT,
                 tools=[web_search_tool(beat_name, MAX_SEARCHES)],
                 messages=[{"role": "user", "content": _user_prompt(entry)}],
             )
+            text = response_text(message)
             break
         except Exception as e:
             if attempt == MAX_ATTEMPTS - 1:
@@ -126,7 +127,7 @@ def trace_entry(entry: dict, beat_name: str, client: anthropic.Anthropic) -> dic
                 return None
             time.sleep(RETRY_BACKOFF_SECONDS)
     log_cache_usage("trace", message)
-    data = _parse("\n".join(b.text for b in message.content if getattr(b, "type", None) == "text"))
+    data = _parse(text)
     if not data or not data.get("is_secondary") or not data.get("originator"):
         return None
 

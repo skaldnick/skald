@@ -8,13 +8,16 @@ import os
 
 import anthropic
 
-from generator.client import cached_block, log_cache_usage
+from generator.client import cached_block, log_cache_usage, response_text
 from generator.style_rules import prompt_text
 
-MODEL = "claude-haiku-4-5-20251001"
+MODEL = "claude-haiku-5-5"
+# Medium is the model's default, set explicitly
+EFFORT = "medium"
 # Warnings quote the offending text, so a story with several breaches can run
 # long — 512 proved tight enough to risk truncation (see stop_reason check below).
-MAX_TOKENS = 2048
+# Haiku 5.5 thinks by default, and thinking counts against max_tokens
+MAX_TOKENS = 8192
 
 
 def _system_prompt(style_rules: list[dict]) -> str:
@@ -85,9 +88,9 @@ def check_story(story: dict, style_rules: list[dict], client: anthropic.Anthropi
         message = client.messages.create(
             model=MODEL,
             max_tokens=MAX_TOKENS,
-            # Identical for every story in a run. At ~3.7k tokens it's just under
-            # Haiku 4.5's 4096-token caching minimum, so this is a no-op until the
-            # rules grow or the model changes — harmless (no write premium) until then.
+            output_config={"effort": EFFORT},
+            # Identical for every story in a run, so it caches (~3.7k tokens,
+            # well over Haiku 5.5's 512-token minimum)
             system=[cached_block(_system_prompt(style_rules))],
             messages=[{"role": "user", "content": user_prompt}],
         )
@@ -98,7 +101,7 @@ def check_story(story: dict, style_rules: list[dict], client: anthropic.Anthropi
             # consistent with this check's philosophy (see docstring).
             print(f"Warning: style check response truncated for {story.get('headline', '')!r} — failing open")
             return {"compliant": True, "warnings": []}
-        return _parse_response(message.content[0].text)
+        return _parse_response(response_text(message))
     except Exception as e:
         print(f"Warning: style check failed for {story.get('headline', '')!r}: {e}")
         return {"compliant": True, "warnings": []}

@@ -15,8 +15,20 @@ from ingester.fetcher import filter_already_covered
 load_dotenv(Path(__file__).parent.parent / ".env", override=True)
 
 ROOT = Path(__file__).parent.parent
-MODEL = "claude-opus-4-6"
-MAX_TOKENS = 8192
+MODEL = "claude-opus-5-5"
+# Opus 5.5 always thinks (it can't be turned off), and thinking tokens count
+# against max_tokens, so every Opus call gets the same generous cap. Effort is
+# the only depth control (the model's default is medium). Every Opus call uses
+# the same level, since they share the cached house-style system block.
+MAX_TOKENS = 16000
+OPUS_EFFORT = "high"
+# Server-side fallback: if Opus 5.5 declines a request (stop_reason "refusal"),
+# the API re-runs it on another model inside the same call. Passed as raw
+# header/body so it works on any installed SDK version.
+OPUS_FALLBACK = {
+    "extra_headers": {"anthropic-beta": "server-side-fallback-2026-07-01"},
+    "extra_body": {"fallbacks": "default"},
+}
 MAX_PARSE_ATTEMPTS = 3
 # Candidates the model shortlists from headlines and summaries before their full
 # text is fetched. Comfortably more than the 3-5 stories a briefing uses, so the
@@ -72,10 +84,27 @@ def load_recently_rejected(beat_name: str, days: int = 28) -> list[dict]:
     return [e for e in entries if e["date"] >= cutoff]
 
 
+# The dynamic-filtering web search version: the model filters results in code
+# before they enter its context, which cuts the input tokens search results cost.
+WEB_SEARCH_TYPE = "web_search_20260318"
+
+
+def response_text(message) -> str:
+    """The text of a response. 5.5 models think by default, so a response can
+    open with a thinking block (and web search adds tool blocks): only text
+    blocks are the answer. A declined request raises, so each caller's existing
+    failure path handles it instead of parsing an empty string."""
+    if message.stop_reason == "refusal":
+        details = getattr(message, "stop_details", None)
+        category = getattr(details, "category", None) if details else None
+        raise RuntimeError(f"Model declined the request (refusal, category {category})")
+    return "".join(b.text for b in message.content if getattr(b, "type", None) == "text")
+
+
 def web_search_tool(beat_name: str, max_uses: int | None = None) -> dict:
     """The web_search server tool, with the beat's excluded domains blocked so a
     fact-check or replacement search can never surface them."""
-    tool = {"type": "web_search_20250305", "name": "web_search"}
+    tool = {"type": WEB_SEARCH_TYPE, "name": "web_search"}
     if max_uses:
         tool["max_uses"] = max_uses
     blocked = beats.excluded_domains(beat_name)
@@ -88,9 +117,9 @@ def cached_block(text: str) -> dict:
     """A system text block marked as a prompt-cache breakpoint. Caching is a
     prefix match, so whatever precedes this marker must be byte-identical
     across calls for a hit — keep per-call content (the story, the warnings)
-    in the user message, after it. Prefixes below the model's minimum (4096
-    tokens on Opus 4.6 and Haiku 4.5) silently don't cache; no error, no
-    write premium."""
+    in the user message, after it. Prefixes below the model's minimum (512
+    tokens on the 5.5 models) silently don't cache; no error, no write
+    premium."""
     return {"type": "text", "text": text, "cache_control": {"type": "ephemeral"}}
 
 
@@ -102,7 +131,10 @@ def log_cache_usage(label: str, message) -> None:
     print(
         f"  [{label}] input={u.input_tokens} "
         f"cache_write={u.cache_creation_input_tokens or 0} "
-        f"cache_read={u.cache_read_input_tokens or 0}"
+        f"cache_read={u.cache_read_input_tokens or 0} "
+        # Output includes thinking on the 5.5 models, so this is where a change
+        # in effort level shows up in cost
+        f"output={u.output_tokens}"
     )
 
 
@@ -332,13 +364,15 @@ def shortlist_entries(
     try:
         message = client.messages.create(
             model=MODEL,
-            max_tokens=300,
+            max_tokens=MAX_TOKENS,
+            output_config={"effort": OPUS_EFFORT},
             # Same cached house-style block as the drafting call that follows
             system=[cached_block(system_prompt)],
             messages=[{"role": "user", "content": _shortlist_prompt(story, entries, recently_covered, recently_rejected)}],
+            **OPUS_FALLBACK,
         )
         log_cache_usage("shortlist", message)
-        text = message.content[0].text
+        text = response_text(message)
         data = json.loads(text[text.find("{"):text.rfind("}") + 1])
         ids = [i for i in data.get("ids", []) if isinstance(i, int) and 1 <= i <= len(entries)]
         ids = list(dict.fromkeys(ids))[:SHORTLIST_SIZE]
@@ -388,11 +422,13 @@ def generate_briefing(beat_name: str, entries: list[dict]) -> tuple[dict, list[d
         message = client.messages.create(
             model=MODEL,
             max_tokens=MAX_TOKENS,
+            output_config={"effort": OPUS_EFFORT},
             # Same house-style block revise.py opens its system prompt with, so
             # its fix/replacement calls read this entry instead of re-writing it
             # (when they start within the 5-minute TTL), as do parse retries.
             system=[cached_block(system_prompt)],
             messages=[{"role": "user", "content": user_prompt}],
+            **OPUS_FALLBACK,
         )
         log_cache_usage("generate", message)
         if message.stop_reason == "max_tokens":
@@ -405,7 +441,7 @@ def generate_briefing(beat_name: str, entries: list[dict]) -> tuple[dict, list[d
                 "a partial draft."
             )
         try:
-            data = _parse_yaml_response(message.content[0].text)
+            data = _parse_yaml_response(response_text(message))
         except (yaml.YAMLError, ValueError) as e:
             # The model occasionally drops the required `|` block-scalar indicator
             # on a free-text field (confirmed 2026-08-25: a colon inside social_post
@@ -433,7 +469,11 @@ def save_draft(beat_name: str, data: dict) -> Path:
     return path
 
 
-TITLE_MODEL = "claude-haiku-4-5-20251001"
+TITLE_MODEL = "claude-haiku-5-5"
+# Haiku 5.5 thinks by default and thinking counts against max_tokens, so the
+# short title and post calls get room for it, at low effort since they're simple.
+TITLE_MAX_TOKENS = 2048
+TITLE_EFFORT = "low"
 X_CHAR_LIMIT = 280
 # The {link} placeholder in a draft's social_post becomes this many characters
 # once the dashboard swaps in the briefing URL (story.yaml's output_format).
@@ -446,7 +486,8 @@ def write_briefing_title(client, headlines: list[str], beat_label: str) -> str:
     headlines_text = "\n".join(f"- {h}" for h in headlines)
     resp = client.messages.create(
         model=TITLE_MODEL,
-        max_tokens=60,
+        max_tokens=TITLE_MAX_TOKENS,
+        output_config={"effort": TITLE_EFFORT},
         system=(
             f"You write concise briefing titles for a {beat_label} newsletter. "
             "Format: 4–8 words, semicolons separating topics. No quotes, no trailing punctuation. "
@@ -455,7 +496,7 @@ def write_briefing_title(client, headlines: list[str], beat_label: str) -> str:
         ),
         messages=[{"role": "user", "content": f"Generate a briefing title for these approved story headlines:\n\n{headlines_text}"}],
     )
-    return resp.content[0].text.strip()
+    return response_text(resp).strip()
 
 
 def write_social_post(client, headlines: list[str], beat_label: str, text_budget: int, link_note: str) -> str:
@@ -486,11 +527,12 @@ def write_social_post(client, headlines: list[str], beat_label: str, text_budget
         )
     resp = client.messages.create(
         model=TITLE_MODEL,
-        max_tokens=100,
+        max_tokens=TITLE_MAX_TOKENS,
+        output_config={"effort": TITLE_EFFORT},
         system=system,
         messages=[{"role": "user", "content": f"Write an X social post for a briefing covering these stories:\n\n{headlines_text}"}],
     )
-    return resp.content[0].text.strip().rstrip(".")
+    return response_text(resp).strip().rstrip(".")
 
 
 def refresh_title_and_social(briefing: dict, beat_name: str) -> None:
