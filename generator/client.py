@@ -131,7 +131,10 @@ def log_cache_usage(label: str, message) -> None:
     print(
         f"  [{label}] input={u.input_tokens} "
         f"cache_write={u.cache_creation_input_tokens or 0} "
-        f"cache_read={u.cache_read_input_tokens or 0}"
+        f"cache_read={u.cache_read_input_tokens or 0} "
+        # Output includes thinking on the 5.5 models, so this is where a change
+        # in effort level shows up in cost
+        f"output={u.output_tokens}"
     )
 
 
