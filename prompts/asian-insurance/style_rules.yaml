@@ -109,3 +109,24 @@
     stories on the same narrow topic from the same market, such as two Hong Kong life
     insurance stories, in a single briefing. Keep the stronger story and reject or
     deprioritise the other.
+- id: 103
+  date: '2026-12-11'
+  rule: Skip stories that are banking-focused, such as deposit insurance schemes and
+    deposit insurers, rather than traditional (re)insurance. Select stories about
+    insurance and reinsurance carriers, brokers, regulation of the (re)insurance market
+    and related risk transfer. Reject or deprioritise stories whose subject is banking-sector
+    protection.
+- id: 104
+  date: '2026-12-11'
+  rule: Write Korean won amounts with the ISO code "KRW" directly before the number,
+    not as "won" after it. Write "KRW27.3 trillion (US$20.7 billion)", not "27.3 trillion
+    won (US$20.7 billion)". Keep the local amount first and the US dollar conversion
+    in brackets on first mention.
+- id: 105
+  date: '2026-12-11'
+  rule: Give a US dollar conversion in brackets after the first mention of a foreign
+    currency amount in body text, even when the amount is a range endpoint within
+    a comparison. Write "cutting minimum capital from ¥1 billion (US$6.2 million)
+    to about ¥10 million". Convert only the first local-currency figure; later figures
+    in the same sentence do not need a conversion. Do not convert local currency amounts
+    in headlines or standfirsts.
