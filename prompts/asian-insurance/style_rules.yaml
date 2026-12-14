@@ -123,10 +123,24 @@
     won (US$20.7 billion)". Keep the local amount first and the US dollar conversion
     in brackets on first mention.
 - id: 105
-  date: '2026-12-11'
-  rule: Give a US dollar conversion in brackets after the first mention of a foreign
-    currency amount in body text, even when the amount is a range endpoint within
-    a comparison. Write "cutting minimum capital from ¥1 billion (US$6.2 million)
-    to about ¥10 million". Convert only the first local-currency figure; later figures
-    in the same sentence do not need a conversion. Do not convert local currency amounts
-    in headlines or standfirsts.
+  date: '2026-12-14'
+  rule: When giving a US dollar conversion for a foreign currency amount, convert
+    only on first mention. Use the mid-market rate and round the converted figure
+    sensibly to avoid false precision, for example "US$6 million" rather than an exact-looking
+    figure to the last digit, but do not use hedging terms like "about", ie "about
+    US$6 million". Just give the figure.
+- id: 106
+  date: '2026-12-14'
+  rule: Skip stories about relatively small fines or penalties that have no international
+    relevance or wider implications. Select enforcement stories only where the case
+    has cross-border relevance, sets a precedent or signals a broader regulatory shift.
+- id: 107
+  date: '2026-12-14'
+  rule: Skip stories for which the source material is too short or lacks enough detail
+    to support a substantive briefing item. Reject or deprioritise thin items rather
+    than padding them out.
+- id: 108
+  date: '2026-12-14'
+  rule: Write Indian rupee amounts with the ISO code "INR" directly before the number,
+    with no space, for example "INR5 billion" in body text. Keep the local amount
+    first and the US dollar conversion in brackets on first mention in the body.
