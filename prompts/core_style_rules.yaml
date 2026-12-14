@@ -371,3 +371,8 @@
   rule: In the standfirst, do not give a US dollar conversion in brackets after a
     local currency amount. Include only the local currency figure in the standfirst;
     reserve the parenthetical US dollar conversion for the body text on first mention.
+- id: 109
+  date: '2026-12-14'
+  rule: Keep the opening paragraph focused on the story's main subject. Cut incidental
+    details about separate, unrelated incidents or entities unless they are needed
+    to understand the main story.
