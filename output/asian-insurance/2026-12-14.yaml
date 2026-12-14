@@ -1,0 +1,298 @@
+title: IRDAI fines HDFC Ergo; AM Best affirms Korean Re; ICA urges cyber cover; Zurich
+  Hong Kong data leak
+social_post: 'IRDAI fines HDFC Ergo ₹20m over excess premiums and disguised commission.
+  Plus: AM Best affirms Korean Re as its overseas book hits 45% of revenue, and Zurich
+  Hong Kong customer data allegedly listed for US$600 on the dark web. {link}'
+stories:
+- headline: IRDAI fines HDFC Ergo ₹20m over excess premiums and disguised commission
+  standfirst: Bank-sold cover for loan customers was priced up to 70% above filed
+    rates, and the regulator has ordered refunds on policies dating back to 2017-18.
+  body: 'The Insurance Regulatory and Development Authority of India (IRDAI) has fined
+    HDFC Ergo General Insurance ₹20 million (about US$225,000) and ordered it to refund
+    excess premiums charged to loan customers who bought cover through HDFC Bank.
+    The order, dated Friday (December 11), imposes two separate penalties of ₹10 million
+    each.
+
+
+    Under the Sarv Suraksha Plan, sold through HDFC Bank as corporate agent, HDFC
+    Ergo charged premiums 70% above filed rates for gold and personal loan customers
+    and 20% above filed rates for security loan customers, IRDAI found. The premium
+    was bundled into the loan amount, so policyholders were not made aware of it at
+    the time of sale, and the insurer took no action against its corporate agent.
+    IRDAI directed HDFC Ergo, under Section 102 of the Insurance Act, 1938, to review
+    all such policies sold from 2017-18 onwards and refund the excess premium within
+    six months.
+
+
+    The second penalty relates to ₹447.6 million (about US$5 million) that HDFC Ergo
+    paid HDFC Bank as joint promotional charges in 2017-18 and 2018-19. IRDAI said
+    the payments amounted to disguised commission in breach of its 2016 regulations
+    on payments to agents and intermediaries. The penalties must be paid from the
+    shareholders'' account within 45 days. The order followed a show cause notice
+    issued on October 1, 2024, on findings from an onsite inspection between August
+    26 and 30, 2019.
+
+
+    The regulator proposed reforms in September that would cap commission costs across
+    products, and has set up a six-member committee to review more than 215,000 submissions
+    on the plan.'
+  editorial_note: A fresh enforcement order against a major general insurer over bancassurance
+    pricing and disguised commission, landing while IRDAI's commission-cap overhaul
+    is under review.
+  sources: '[IRDAI fines HDFC Ergo ₹2 crore; orders refund of excess premiums to loan
+    customers](https://www.livemint.com/industry/irdai-fines-hdfc-ergo-2-crore-orders-refund-of-excess-premiums-to-loan-customers-11797144642379.html)
+    — Mint'
+  style_check:
+    compliant: false
+    warnings:
+    - '"₹447.6 million that HDFC Ergo paid HDFC Bank" gives no US dollar conversion
+      in brackets on first mention, breaking rule [105].'
+    - '"The regulator proposed reforms in September" is a vague temporal reference
+      with no precise date, breaking rule [17].'
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    duplicate_of: null
+    warnings:
+    - 'Could not independently verify: the US$225,000 conversion of ₹20 million is
+      not stated in the source text and depends on the exchange rate used.'
+  revision:
+    replaced: false
+    resolved: true
+    summary:
+    - Added a US dollar conversion (about US$5 million) after ₹447.6 million on first
+      mention, using the same exchange rate implied by the existing ₹20 million (about
+      US$225,000) conversion.
+    remaining:
+    - 'Could not independently verify: the US$225,000 conversion of ₹20 million is
+      not stated in the source text and depends on the exchange rate used.'
+    not_needed:
+    - '"The regulator proposed reforms in September": the source gives only the month
+      for the commission-cap proposals, with no specific date, so the month name alone
+      is the most precise reference available.'
+- headline: AM Best affirms Korean Re as overseas book hits 45% of revenue
+  standfirst: Growth in South Korea's coinsurance market and tighter terms on low-margin
+    life and health contracts support the agency's view of solid underwriting profit
+    at the country's only domestic reinsurer.
+  body: 'AM Best affirmed the A (Excellent) financial strength rating and a+ long-term
+    issuer credit rating of Korean Reinsurance Company (Korean Re) on Thursday (December
+    10), with a stable outlook. The agency assessed Korean Re''s risk-adjusted capitalisation
+    at the strongest level and said it should remain there, supported by controlled
+    growth in underwriting risk and a stable stream of earnings.
+
+
+    Korean Re posted a return on equity of 9% and a net/net non-life combined ratio
+    of 92.2% in 2025, as calculated by AM Best, and had an adjusted financial leverage
+    ratio of 9.6% at the end of September. AM Best said underwriting profit fundamentals
+    should remain solid, supported by portfolio changes in recent years and disciplined
+    underwriting. To counter profit volatility in its life and health business, the
+    reinsurer is reducing underperforming contracts and improving terms on low-margin
+    contracts.
+
+
+    The dominant and only domestic reinsurer in South Korea, Korean Re ranked as the
+    eighth-largest IFRS 17 reporting reinsurer globally by gross insurance service
+    revenue in 2025. Its overseas book, which it has been expanding particularly in
+    the Americas and Europe, accounted for about 45% of that revenue. AM Best said
+    the company is well positioned to capture new business in South Korea''s growing
+    coinsurance market, which is also enlarging its investment asset base.'
+  editorial_note: A rating view on the region's largest domestic reinsurer, showing
+    the scale of its overseas book and the repricing of its life and health portfolio.
+  sources: '[AM Best expects Korean Re to sustain underwriting profits](https://insuranceasia.com/insurance/news/am-best-expects-korean-re-sustain-underwriting-profits)
+    — Insurance Asia | [AM Best Affirms Credit Ratings of Korean Reinsurance Company](https://finance.yahoo.com/markets/stocks/articles/am-best-affirms-credit-ratings-143100117.html)
+    — AM Best'
+  style_check:
+    compliant: false
+    warnings:
+    - 'Body paragraph 2: "adjusted financial leverage ratio of 9.6% as of September"
+      uses a month name alone for a financial metric without a specific date or period,
+      breaking rule [17].'
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    duplicate_of: null
+    warnings: []
+  revision:
+    replaced: false
+    resolved: true
+    summary:
+    - Changed 'as of September' to 'at the end of September' so the leverage ratio
+      is tied to a specific reporting point rather than a bare month name. The source
+      gives only 'as of September 2026', so no exact day was added, and the year is
+      omitted as the current year.
+    remaining: []
+    not_needed: []
+- headline: ICA urges small businesses to consider cyber cover after week of attacks
+  standfirst: Australia had about 28,000 insured cyber risks in the year to June 2026,
+    according to APRA figures, against more than 2.8m actively trading businesses.
+  body: 'The Insurance Council of Australia (ICA) on Friday (December 11) urged small
+    and medium-sized enterprises to review their cyber resilience and consider whether
+    cyber insurance should form part of their protection, following a series of cyber
+    attacks on major Australian organisations that week.
+
+
+    Figures from the Australian Prudential Regulation Authority show approximately
+    28,000 cyber risks were insured in the year to June 2026, although comprehensive
+    data on SME coverage is limited. Set against more than 2.8 million actively trading
+    businesses, the ICA said the figures point to a significant protection gap. It
+    said advances in AI allow attacks to be automated, making smaller organisations
+    as likely targets as larger ones, and called for greater government investment
+    in practical cyber security education and resilience programmes for small businesses.
+
+
+    ICA CEO Andrew Hall said: "Most small businesses wouldn''t think of operating
+    without insurance for fire or theft, yet relatively few are protected against
+    cybercrime, which can be just as damaging to their operations."'
+  editorial_note: The industry body puts regulator data on Australia's thin cyber
+    take-up on the record after a week of high-profile attacks, sizing the SME protection
+    gap for carriers and brokers.
+  sources: '[Australian small businesses urged to strengthen cyber resilience as attacks
+    escalate: ICA](https://www.reinsurancene.ws/australian-small-businesses-urged-to-strengthen-cyber-resilience-as-attacks-escalate-ica/)
+    — Reinsurance News | [Cyber resilience critical for Australian small businesses](https://insurancecouncil.com.au/resource/cyber-resilience-critical-for-australian-small-businesses/)
+    — Insurance Council of Australia'
+  style_check:
+    compliant: false
+    warnings:
+    - Standfirst opens with the digits "About 28,000 cyber risks", breaking rule [8],
+      which says to avoid starting a standfirst with digits.
+    - Standfirst uses "2.8 million actively trading businesses", breaking house rule
+      [32], which requires "million" to be abbreviated to "m" in headlines and standfirsts
+      ("2.8m").
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    duplicate_of: null
+    warnings: []
+  revision:
+    replaced: false
+    resolved: true
+    summary:
+    - Recast the standfirst to open with "Australia" rather than the digits "About
+      28,000", in line with the rule against starting a standfirst with digits.
+    - Abbreviated "2.8 million" to "2.8m" in the standfirst, per the house rule on
+      headline and standfirst figures.
+    remaining: []
+    not_needed: []
+- headline: Heungkuk Fire & Marine trims subordinated bond issue to US$60m
+  standfirst: Weak investor demand forced a smaller deal, with the 10-year notes priced
+    at 6.30% and proceeds earmarked to lift the South Korean insurer's K-ICS solvency
+    ratio to 202.59%.
+  body: Heungkuk Fire & Marine Insurance has cut a subordinated bond issue to US$60
+    million after weak investor demand, (Re)in Asia reported, citing the South Korean
+    non-life insurer's filing on the pricing and bookbuilding result. The 10-year
+    notes were priced at 6.30%. Heungkuk projects the proceeds will raise its solvency
+    ratio under the Korean Insurance Capital Standard to 202.59%.
+  editorial_note: 'Replacement for the dropped Peak Re/S&P item. Chosen because it
+    shows a capital raise by a Korean non-life insurer under solvency pressure and
+    a signal of investor appetite for Korean insurer subordinated debt. The source
+    is paywalled. Only the teaser was available (headline, 10-year tenor, 6.30% coupon,
+    projected K-ICS ratio of 202.59%), so the story is kept to one paragraph. Before
+    publication, check these points: (1) the original target size of the issue, (2)
+    the won amount behind the US$60 million figure, (3) the pricing and filing date,
+    and (4) the precise wording on weak demand, which comes from (Re)in Asia''s headline
+    rather than quoted filing text. The story is distinct from today''s AM Best/Korean
+    Re item and from the December 11 FSS K-ICS story. An editor could add the industry-average
+    K-ICS context once the reporting period is confirmed. Other candidates were considered
+    and rejected for the following reasons. The Redion NZ licence is personal-lines
+    travel. The QBE cyber forecast dates from November 25 and is an opinion piece,
+    and cyber is already covered twice today. The AIA appointment is a life/HNW unit
+    role below the people-move threshold. Several other items were too thin to write
+    from.'
+  sources: '[Heungkuk Fire & Marine trims subordinated bond issue to US$60m after
+    weak demand](https://reinasia.com/heungkuk-fire-marine-trims-subordinated-bond-issue-to-us60m-after-weak-demand/)
+    — Reinasia'
+  style_check:
+    compliant: true
+    warnings: []
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    duplicate_of: null
+    warnings:
+    - 'Could not independently verify: the draft says the figures come from Heungkuk''s
+      filing on the pricing and bookbuilding result, but the source text does not
+      mention a filing.'
+  revision:
+    replaced: true
+    resolved: true
+    summary:
+    - 'Replaced: original story flagged as stale (Core event appears to be S&P''s
+      first-time A- rating assignment for Peak Re AG, which a search result dates
+      to October 28, 2026, about 47 days before December 14, 2026; the Insurance Asia
+      piece may be later coverage of it; Source text gives the $20m collateral conversion
+      without specifying US dollars; draft''s US$20 million is a reasonable reading
+      but not stated in the source); swapped in a candidate sourced from today''s
+      feed.'
+    remaining:
+    - 'Could not independently verify: the draft says the figures come from Heungkuk''s
+      filing on the pricing and bookbuilding result, but the source text does not
+      mention a filing.'
+    not_needed: []
+    replaced_story:
+      headline: S&P projects 10% annual premium growth for Peak Re's Swiss unit
+      sources: '[Peak Re AG faces earnings risks despite growth plans: S&P](https://insuranceasia.com/insurance/news/peak-re-ag-faces-earnings-risks-despite-growth-plans-sp)
+        — Insurance Asia'
+      flag: stale
+      warnings:
+      - Core event appears to be S&P's first-time A- rating assignment for Peak Re
+        AG, which a search result dates to October 28, 2026, about 47 days before
+        December 14, 2026; the Insurance Asia piece may be later coverage of it
+      - Source text gives the $20m collateral conversion without specifying US dollars;
+        draft's US$20 million is a reasonable reading but not stated in the source
+- headline: Zurich Hong Kong customer data allegedly listed for US$600 on dark web
+  standfirst: The listing claims to cover 5m records, following similar dark web sales
+    involving Hong Kong Metropolitan University and the city's accountants' institute.
+  body: Cybersecurity firm Dracosec Research has found personal data of Zurich Insurance
+    Hong Kong customers, covering at least nine data types, offered for sale on the
+    dark web for US$600. Chris Chan Jin-lung, Dracosec's CEO, told the South China
+    Morning Post on Sunday (December 13) that his firm had received notifications
+    of the sale, which allegedly covers five million records, and of a separate sale
+    of data on nearly 4,000 clients of frozen meat retailer Koonhing Food. The case
+    follows similar dark web sales of data from Hong Kong Metropolitan University
+    and the Hong Kong Institute of Certified Public Accountants, priced at between
+    US$300 and US$600, amid a surge in AI-powered automated attacks in the city. The
+    Post said it had sought comment from Zurich Insurance Hong Kong.
+  editorial_note: An alleged breach at a named insurer moves on the Hong Kong data
+    breach story covered on December 4 (when the city's four financial regulators
+    issued a joint cyber fraud warning); the source is thin and unconfirmed by Zurich,
+    so it is kept to one attributed paragraph for an editor to follow up.
+  sources: '[Data of Zurich Insurance customers in Hong Kong allegedly offered for
+    US$600 on dark web](https://www.scmp.com/news/hong-kong/society/article/3377926/data-5-million-zurich-insurance-customers-hong-kong-being-sold-dark-web)
+    — Scmp'
+  style_check:
+    compliant: false
+    warnings:
+    - 'Standfirst: "five million records" breaks house rule [32], which requires "m"
+      for million in standfirsts and headlines (e.g. "five m records").'
+    - 'Body opening: "Personal data of Zurich Insurance Hong Kong customers... is
+      being offered for sale on the dark web" is a passive opening that delays the
+      actor, which breaks rule [27].'
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    duplicate_of: null
+    warnings:
+    - 'Could not independently verify: the claim that the Post sought comment from
+      Zurich Insurance Hong Kong does not appear in the provided source text excerpt.'
+  revision:
+    replaced: false
+    resolved: true
+    summary:
+    - 'Standfirst: changed "five million records" to "5m records" to apply the house
+      abbreviation for million in standfirsts. The suggested form "five m records"
+      would not follow the house style examples ("10k", "$10m"), which pair the abbreviation
+      with digits.'
+    - 'Body opening: recast the passive first sentence so that the actor leads it
+      ("Cybersecurity firm Dracosec Research has found personal data... offered for
+      sale"). This keeps the source''s attribution that the cybersecurity firm made
+      the finding, and leaves the facts unchanged.'
+    remaining:
+    - 'Could not independently verify: the claim that the Post sought comment from
+      Zurich Insurance Hong Kong does not appear in the provided source text excerpt.'
+    not_needed: []
+status: ready
