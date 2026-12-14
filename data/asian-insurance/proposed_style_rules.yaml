@@ -3,31 +3,4 @@
 # to data/asian-insurance/feedback/). Review and promote/edit in the dashboard's 'Proposed style
 # rules' section — accepted rules move to prompts/core_style_rules.yaml (scope: core)
 # or prompts/asian-insurance/style_rules.yaml (scope: house).
-- date: '2026-12-14'
-  scope: house
-  rule: Skip stories about relatively small fines or penalties that have no international
-    relevance or wider implications. Select enforcement stories only where the case
-    has cross-border relevance, sets a precedent or signals a broader regulatory shift.
-- date: '2026-12-14'
-  scope: house
-  rule: Skip stories for which the source material is too short or lacks enough detail
-    to support a substantive briefing item. Reject or deprioritise thin items rather
-    than padding them out.
-- date: '2026-12-14'
-  scope: house
-  rule: When giving a US dollar conversion for a foreign currency amount, convert
-    only on first mention. Use the mid-market rate and round the converted figure
-    sensibly to avoid false precision, for example "about US$6 million" rather than
-    an exact-looking figure to the last digit.
-  supersedes: 105
-- date: '2026-12-14'
-  scope: house
-  rule: Write Indian rupee amounts with the ISO code "INR" directly before the number,
-    with no space, for example "INR5 billion" in body text. Keep the local amount
-    first and the US dollar conversion in brackets on first mention in the body.
-- date: '2026-12-14'
-  scope: core
-  rule: Keep the opening paragraph focused on the story's main subject. Cut incidental
-    details about separate, unrelated incidents or entities, such as a different company's
-    data sale reported in the same source, unless they are needed to understand the
-    main story.
+[]
