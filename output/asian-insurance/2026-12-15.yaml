@@ -1,0 +1,208 @@
+title: 'Lockton buys into Kyoritsu; Woolworths cyber hit; APRA data
+
+  '
+social_post: 'Lockton buys a third of Kyoritsu, in a Japanese market where brokers
+  write 1.1% of non-life premiums. Also: Woolworths calls its insurers after an A$180m
+  cyber hit, and APRA data shows general insurer profit down 28%. {link}
+
+  '
+stories:
+- headline: Lockton takes 33.4% stake in Japan's Kyoritsu Insurance Brokers
+  standfirst: The renamed Kyoritsu Lockton Insurance Brokers will serve about 5,000
+    corporate clients in a market where brokers write 1.1% of non-life premiums.
+  body: 'Lockton has agreed to acquire a 33.4% stake in Kyoritsu Insurance Brokers
+    of Japan, a Tokyo-based corporate intermediary and risk consulting business. Its
+    parent, The Kyoritsu Co, keeps the remaining 66.6%. Subject to regulatory approval,
+    the broker will operate as Kyoritsu Lockton Insurance Brokers from January 1,
+    2027. It has about 5,000 corporate clients, including around 400 listed companies,
+    and 11 offices from Sapporo to Fukuoka. Lockton also plans a separate joint venture
+    in Japan in which it will hold a majority stake and Kyoritsu will participate.
+
+
+    Chris Brown, international CEO at Lockton, said:
+
+
+    "Kyoritsu has been central to how we serve clients in Japan for many years, and
+    this investment is the natural next step in that relationship. Bringing Kyoritsu''s
+    local expertise and client relationships together with Lockton''s global reach
+    and specialist capabilities puts us in a stronger position to help clients manage
+    increasingly complex risks, in Japan and around the world."
+
+
+    Brokers account for 1.1% of Japan''s non-life direct net premiums, according to
+    the General Insurance Association of Japan''s Fact Book 2026. Japan''s Financial
+    Services Agency issued business improvement orders against Tokio Marine, MS&AD
+    and Sompo in December 2023 over corporate premium price-fixing, and the 2026 amendments
+    to the Insurance Business Act are intended to widen the role of independent brokers.
+    Aon Solutions Japan obtained a broker licence in January, and Howden entered Japan
+    with Howden Re Japan in July 2024. Lockton reported revenue of around US$4.5 billion
+    for its 2026 financial year, with organic growth of 11%.'
+  editorial_note: A global broker is buying into Japan's corporate market as regulatory
+    reform after the 2023 cartel case opens the market to independent intermediaries,
+    and Lockton follows Aon and Howden in moving in.
+  sources: '[Lockton acquires 33.4% stake in Japan''s Kyoritsu Insurance Brokers](https://www.reinsurancene.ws/lockton-acquires-33-4-stake-in-japans-kyoritsu-insurance-brokers/)
+    — Reinsurance News | [Lockton acquires stake in Japan''s Kyoritsu as global brokers
+    race for position](https://www.insurancebusinessmag.com/asia/news/breaking-news/lockton-acquires-stake-in-japans-kyoritsu-as-global-brokers-race-for-position-601054.aspx)
+    — Insurance Business Asia | [Lockton makes strategic Japan move through local
+    broker investment](https://www.intelligentinsurer.com/lockton-makes-strategic-japan-move-through-local-broker-investment)
+    — Intelligent Insurer'
+  style_check:
+    compliant: false
+    warnings:
+    - 'Body: "Aon Solutions Japan obtained a broker licence in January" uses a vague
+      temporal reference without a year or specific date, breaking rule [17].'
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    duplicate_of: null
+    warnings: []
+  revision:
+    replaced: false
+    resolved: true
+    summary: []
+    remaining: []
+    not_needed:
+    - The source gives only the month for Aon Solutions Japan's licence (January 2026),
+      with no specific day, so the month alone is the most precise reference available.
+      As 2026 is the current year, house style omits the year, so "in January" is
+      already correct.
+- headline: Woolworths notifies insurers as cyber incidents cut sales by A$180m
+  standfirst: Online shopping in Australia and New Zealand remains shut with no reopening
+    date, and further hits to sales and earnings are on the way.
+  body: 'Woolworths Group has notified its insurers after cyber incidents reduced
+    group sales by A$180 million (US$117 million) up to December 13. The retailer
+    disclosed the figure to the Australian Securities Exchange on Monday (December
+    14). About A$140 million of the shortfall was in its Australian Food business,
+    and Woolworths said there would be further effects on sales and earnings.
+
+
+    The group shut online shopping in Australia and New Zealand after the second incident
+    began on Tuesday (December 8). It also reported disruption at stores and distribution
+    centres in both countries, and has isolated affected systems. Online shopping
+    remained closed at the time of the update, and Woolworths gave no date for reopening.'
+  editorial_note: A quantified business interruption loss at one of Australia's largest
+    retailers, with insurers formally notified, gives the region's cyber market a
+    live large-loss event to watch.
+  sources: '[Woolworths notifies insurers after A$180m cyber sales hit](https://buttondown.com/bisbjerg/archive/woolworths-notifies-insurers-after-a180m-cyber/)
+    — Buttondown'
+  style_check:
+    compliant: false
+    warnings:
+    - 'Body: "about A$180 million (US$117 million)" uses the hedging term "about"
+      with a currency figure that has a US dollar conversion, which breaks rule [105].'
+    - 'Body: "Online shopping remained closed at the time of the update, and Woolworths
+      gave no date for reopening." flags an absence of information, which breaks rule
+      [24].'
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    duplicate_of: null
+    warnings: []
+  revision:
+    replaced: false
+    resolved: true
+    summary:
+    - Removed the hedging term 'about' before 'A$180 million (US$117 million)', since
+      house style bars hedging on figures given with a US dollar conversion. The source
+      describes the A$180 million as approximate, so the editor may wish to check
+      whether that matters.
+    remaining: []
+    not_needed:
+    - 'Left ''Online shopping remained closed at the time of the update, and Woolworths
+      gave no date for reopening'' unchanged. The rule against flagging missing information
+      covers notes about gaps in the source. This sentence reports a fact from Woolworths''
+      disclosure, as relayed by the source: the company gave no reopening date. That
+      fact is material to the size of the business interruption loss.'
+- headline: Australian general insurers' net profit falls 28.1%, APRA data shows
+  standfirst: Claims expenses rose 10.1% against revenue growth of 4.5%, and investment
+    results fell by a third.
+  body: 'Australian direct general insurers'' combined net profit fell 28.1% to A$2.66
+    billion (US$1.7 billion) in the 12 months to June 30, 2026, as incurred claims
+    expenses grew more than twice as fast as insurance revenue. The figures come from
+    annual institution-level statistics published by the Australian Prudential Regulation
+    Authority (APRA) on Monday (December 14).
+
+
+    Insurance revenue rose 4.5% to A$45.25 billion, while incurred claims expenses
+    rose 10.1% to A$30.65 billion. The combined insurance service result fell 23.4%
+    to A$2.93 billion from A$3.83 billion, and investment results fell 32.9% to A$1.86
+    billion. Gross written premiums rose 3.4% to A$46.48 billion from A$44.96 billion.
+
+
+    AAI Limited, Suncorp''s underwriting entity, wrote the most premium at A$13.25
+    billion, up 5.3%, but its net profit fell 26.6% to A$834.9 million. IAG''s Insurance
+    Australia Limited wrote A$8.47 billion, down 27.8% from A$11.75 billion. Insurance
+    Manufacturers of Australia increased premiums by 5.3% to A$6.29 billion and net
+    profit by 13.8% to A$667.3 million. APRA said premium figures include state and
+    territory fire service and other levies, and that transactions between related
+    entities are not eliminated. The aggregate figures cover Australian-authorised
+    insurers'' total operations, including overseas business, and exclude Lloyd''s
+    Australian operations.'
+  editorial_note: Regulator data showing claims growth outpacing revenue across Australia's
+    direct general insurers is a market-wide read on underwriting margins ahead of
+    the 2027 renewals.
+  sources: '[Annual general insurance institution-level statistics](https://www.apra.gov.au/news-and-publications/annual-general-insurance-institution-level-statistics)
+    — APRA | [Australian insurers take profit hit across general and health cover](https://insuranceasia.com/insurance/news/australian-insurers-take-profit-hit-across-general-and-health-cover)
+    — Insurance Asia'
+  style_check:
+    compliant: true
+    warnings: []
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    duplicate_of: null
+    warnings:
+    - 'Conversion check: the body''s US$1.7b matches Insurance Asia''s figure, but
+      Insurance Asia''s stated rate of US$1 = A$1.5 gives about US$1.77b for A$2.66b,
+      so the US$ figure may be inconsistent with the rate and should be checked before
+      publication.'
+  revision:
+    replaced: false
+    resolved: true
+    summary: []
+    remaining: []
+    not_needed:
+    - 'US$1.7 billion conversion: Insurance Asia''s ''US$1 = A$1.5'' label is a rounded
+      figure. Its own conversions throughout the article imply a rate nearer A$1.54
+      (eg, A$46.48 billion to US$30.2 billion, A$45.25 billion to US$29.4 billion).
+      At that rate, A$2.66 billion is about US$1.73 billion, so US$1.7 billion is
+      a correctly rounded conversion consistent with the source and the house rule
+      on avoiding false precision.'
+- headline: ARPC raises selected cyclone pool base rates, cuts high-band wind rates
+  standfirst: The 2027 rates are projected to add A$20.5m, or 2.7%, to the pool's
+    annual premium, below the 2.9% rise proposed in October.
+  body: The Australian Reinsurance Pool Corporation (ARPC) has raised selected base
+    reinsurance rates for its cyclone pool for 2027 and cut rates in its high wind
+    bands. ARPC projects the revised rates will lift the pool's annual premium by
+    A$20.5 million (US$13 million), or 2.7%. ARPC proposed a 2.9% increase in cyclone
+    pool premiums on October 2, with cuts for high-risk properties.
+  editorial_note: This moves the October consultation on to final 2027 pricing for
+    the government-backed cyclone reinsurance pool, with a smaller overall rise than
+    proposed.
+  sources: '[ARPC raises select cyclone pool base reinsurance rates, cuts high-band
+    wind rates for 2027](https://reinasia.com/arpc-raises-select-cyclone-pool-base-reinsurance-rates-cuts-high-band-wind-rates-for-2027/)
+    — Reinasia'
+  style_check:
+    compliant: true
+    warnings: []
+  verification:
+    verified: true
+    stale: false
+    duplicate: false
+    duplicate_of: null
+    warnings:
+    - Source gives US$13.22m for the A$20.5m figure; draft rounds to US$13 million,
+      which is acceptable but less precise
+  revision:
+    replaced: false
+    resolved: true
+    summary: []
+    remaining: []
+    not_needed:
+    - 'US$13 million conversion left as is: house style requires rounding conversions
+      sensibly to avoid false precision, and US$13 million is a correct rounding of
+      the source''s US$13.22m.'
+status: ready
