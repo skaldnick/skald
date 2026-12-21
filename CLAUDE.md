@@ -1,5 +1,13 @@
 # Skald — Claude Code Context
 
+> **Archived 2026-12-21.** Skald is no longer in production and no new briefings
+> are generated: the generation workflow is disabled in GitHub Actions. The
+> payments beat ran April 13 to December 2, 2026, and asian-insurance December 3
+> to December 14, 2026. The code, prompts and editorial history stay for reference.
+>
+> **This repo is public.** Nothing about clients, client work or commercial plans
+> goes here: not in code, docs, commit messages, issues or PRs.
+
 ## What this project is
 Skald is an AI-driven content pipeline producing daily European payments 
 and open banking briefings. It ingests free news feeds, generates drafts 
@@ -125,7 +133,9 @@ replaces its contents, and pushes. The workflow can also be triggered manually f
 Actions tab. There is no separate local `hf-space/` repo to maintain.
 
 ## Current status
-Full cloud pipeline operational. First briefing published April 13, 2026.
+Archived 2026-12-21 (see the notice at the top). The pipeline ran in the cloud from
+the first briefing on April 13, 2026 until December 14, 2026. The sections below
+describe it as it ran.
 
 ### Cloud architecture
 1. **GitHub Actions** (`generate.yml`) — scheduled 07:30 UK time, Mon–Fri (split into UTC-fixed BST/GMT cron lines since GitHub Actions cron has no timezone support), plus manual workflow_dispatch (used by the HuggingFace Space dashboard's "Trigger generation" button); runs `python -m generator.client`, which chains generate → style-check → verify → revise (see Components built below) before committing the draft to `output/payments/YYYY-MM-DD.yaml`.
