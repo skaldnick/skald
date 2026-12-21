@@ -1,8 +1,10 @@
 # Skald
 
-An AI-driven content pipeline with a human editorial feedback loop, producing daily briefings. Built as a portfolio demonstration of prompt engineering discipline, editorial feedback loops and a systematic path from human-edited to automated publication.
+An AI-driven content pipeline with a human editorial feedback loop, which produced daily briefings. Built as a portfolio demonstration of prompt engineering discipline, editorial feedback loops and a systematic path from human-edited to automated publication.
 
-**Live output:** [vikingmedia.org/skald](https://vikingmedia.org/skald)
+> **Archived.** Skald is no longer in production, and no new briefings are generated. Its first beat, European payments and open banking, ran from April 13 to December 2, 2026. A second beat, Asian insurance, ran from December 3 to December 14, 2026. The generation workflow is disabled; the code, prompts and editorial history stay here for reference.
+
+**Archive:** [vikingmedia.org/skald](https://vikingmedia.org/skald), and [how Skald works](https://vikingmedia.org/skald/workflow/)
 
 ---
 
